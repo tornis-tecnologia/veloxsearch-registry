@@ -15,6 +15,12 @@ records do not start as a `log` line (journald, kmsg); its expectation is
 A stream whose backend has no `ingest_pipeline` or no test/ directory is
 reported as "no test" (a warning, not a failure) so coverage is visible.
 
+Normalized streams (spec §16) run as the deployment runs them: the agent's
+stamps are added to each input document, then the package pipeline (with the
+identity processors the compiler prepends) and the family's @final pipeline
+from base/. Their expectations are complete documents (exact match), and the
+actual output must also pass the envelope and vocabulary rules (R26–R29).
+
 Usage: OPENSEARCH_URL=https://admin:pw@localhost:9200 scripts/pipeline_test.py [package dirs...]
        --update   rewrite the .expected.json files from the simulate output
 """
@@ -30,8 +36,44 @@ import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import v2lib as L  # noqa: E402
+import normlib as N  # noqa: E402
+import render as R  # noqa: E402
 
 FIXED_TS = "2026-01-01T00:00:00.000Z"
+TEST_HOST = "test-host"
+AGENT_STAMPS = {
+    "otel": {"resource.attributes.host.name": TEST_HOST, "resource.attributes.os.type": "linux"},
+    "ocsf": {"device.hostname": TEST_HOST},
+}
+
+
+def put(url: str, path: str, body: dict):
+    req = urllib.request.Request(url.rstrip("/") + path, data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"}, method="PUT")
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    try:
+        with urllib.request.urlopen(req, context=ctx, timeout=60):
+            pass
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"PUT {path} returned HTTP {e.code}: {e.read().decode(errors='replace')[:800]}")
+
+
+def install_normalized(url: str, pkg: L.Package, st: L.Stream) -> dict:
+    """Install the stream's pipelines as the core would; return the inline
+    pipeline that chains them (package, then final)."""
+    nm = N.names(pkg.id, pkg.version, st.id, st.doc)
+    objs = R.compile_backend_normalized(pkg, st, None)
+    for key, body in objs.items():
+        path, _, note = key.partition(" ")
+        if not path.startswith("_ingest/pipeline/"):
+            continue
+        if note == "(base)":
+            body = json.loads((N.BASE / body["$base"]).read_text())
+            body.pop("_meta", None)
+        put(url, "/" + path, body)
+    return {"processors": [{"pipeline": {"name": nm["pipeline"]}}, {"pipeline": {"name": nm["final_pipeline"]}}]}
 
 
 def simulate(url: str, pipeline: dict, docs: list[dict]) -> list[dict]:
@@ -108,7 +150,9 @@ def main():
             if not cases:
                 untested.append(label)
                 continue
-            pipeline = L.load_json(st.dir / be["ingest_pipeline"])
+            fam = N.family(st.doc)
+            normalized = fam in ("otel", "ocsf")
+            pipeline = install_normalized(url, pkg, st) if normalized else L.load_json(st.dir / be["ingest_pipeline"])
             for case in cases:
                 if case.name.endswith(".in.json"):
                     # already-structured input (a journal entry, a kmsg record)
@@ -118,6 +162,8 @@ def main():
                     lines = [ln for ln in case.read_text().splitlines() if ln.strip()]
                     docs = [{"log": ln, "@timestamp": FIXED_TS} for ln in lines]
                     exp_file = case.with_suffix(".expected.json")
+                if normalized:
+                    docs = [{"@timestamp": FIXED_TS, "observedTime": FIXED_TS, **AGENT_STAMPS[fam], **d} for d in docs]
                 got = simulate(url, pipeline, docs)
                 if args.update:
                     exp_file.write_text(json.dumps(got, indent=2, ensure_ascii=False) + "\n")
@@ -133,6 +179,14 @@ def main():
                 for i, (e, g) in enumerate(zip(expected, got)):
                     if "__error__" in g and "__error__" not in e:
                         failures.append(f"{label}/{case.name}#{i}: pipeline error: {g['__error__'].get('reason')}")
+                        continue
+                    if normalized:
+                        if e != g:
+                            failures.append(f"{label}/{case.name}#{i}: output differs from the expected document: "
+                                            + "; ".join(subset(e, g) + [f"{k}: unexpected" for k in g if k not in e])[:600])
+                        rules = (N.check_otel_doc(g, pkg.id, pkg.version) if fam == "otel"
+                                 else N.check_ocsf_doc(g, N.ocsf_classes(st.doc), pkg.id, pkg.version))
+                        failures += [f"{label}/{case.name}#{i}: {r}" for r in rules]
                         continue
                     for d in subset(e, g):
                         failures.append(f"{label}/{case.name}#{i}: {d}")

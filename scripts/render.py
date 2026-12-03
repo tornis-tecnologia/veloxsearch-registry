@@ -27,6 +27,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import v2lib as L  # noqa: E402
+import normlib as N  # noqa: E402
 
 DEFAULT_CONTEXT = {
     "deployment": "demo",
@@ -173,7 +174,9 @@ def compile_policy(pkg: L.Package, activation: dict | None, ctx: dict, cat: L.Ca
         if FB_VERSION and s.get("since") and L.semver_key(s["since"]) > L.semver_key(FB_VERSION):
             continue  # stream not available on this agent's Fluent Bit
         tag = L.stream_tag(pkg.id, st.id)
-        artifact = L.artifact_name(st.id, pkg.id, pkg.version)
+        fam = N.family(s)
+        nm = N.names(pkg.id, pkg.version, st.id, s) if fam else None
+        artifact = nm["data_stream"] if nm else L.artifact_name(st.id, pkg.id, pkg.version)
         refs = {
             "stream_tag": tag, "artifact": artifact, "state_dir": ctx["state_dir"],
             "integration": pkg.id, "stream": st.id, "package_version": pkg.version,
@@ -265,8 +268,17 @@ def compile_policy(pkg: L.Package, activation: dict | None, ctx: dict, cat: L.Ca
                 apply_bindings(d.get("fields") or [], vals, body, f"{where}.processors.{d['id']}")
                 chain.append({"name": d["plugin"], **body})
 
-        # identity metadata
+        # identity metadata. Normalized streams (spec §16): the agent stamps
+        # where the record comes from; the package pipeline stamps which
+        # package normalized it (instrumentationScope / metadata.product).
         meta = {"velox.integration": pkg.id, "velox.stream": st.id, "velox.package_version": pkg.version}
+        if fam == "otel":
+            meta = {"resource.attributes.host.name": "${VELOX_HOST_NAME}",
+                    "resource.attributes.os.type": "${VELOX_OS_TYPE}"}
+        elif fam == "ocsf":
+            meta = {"device.hostname": "${VELOX_HOST_NAME}"}
+        elif fam == "raw":
+            meta = {}
         if et == "metrics":
             chain.append({"name": "labels", "insert": [f"{k.replace('.', '_')} {v}" for k, v in meta.items()]})
         else:
@@ -296,6 +308,9 @@ def compile_policy(pkg: L.Package, activation: dict | None, ctx: dict, cat: L.Ca
                 "index": artifact, "write_operation": "create", "suppress_type_name": "on",
                 "trace_error": "on",
             }
+            if nm and nm["family"] != "raw":
+                # the pipeline of this policy's package version (decision 19)
+                out["pipeline"] = nm["pipeline"]
             if o.get("path"):
                 out["path"] = o["path"]
         doc["pipeline"]["outputs"].append(out)
@@ -322,6 +337,113 @@ def set_path(obj: dict, dotted: str, value):
     cur[parts[-1]] = value
 
 
+def backend_assets(st: L.Stream, sa: dict | None):
+    """The stream's template, pipeline and lifecycle with the operator's
+    backend values applied (template settings, toggles, params, lifecycle)."""
+    be = st.doc["backend"]
+    vals = field_values(be.get("fields") or [], (sa or {}).get("backend"))
+    tpl = L.load_json(st.dir / be["index_template"])
+    pipe = L.load_json(st.dir / be["ingest_pipeline"]) if be.get("ingest_pipeline") else None
+    life = dict(be.get("lifecycle") or {})
+    for f in be.get("fields") or []:
+        n = f["name"]
+        if n not in vals or not visible(f, vals):
+            continue
+        b, v = f["bind"], vals[n]
+        if "template" in b:
+            set_path(tpl["template"], b["template"], v)
+        elif "lifecycle" in b:
+            life[b["lifecycle"]] = v
+        elif "pipeline_toggle" in b and pipe and v is False:
+            pipe["processors"] = [p for p in pipe["processors"]
+                                  if next(iter(p.values())).get("tag") != b["pipeline_toggle"]]
+        elif "pipeline_param" in b and pipe:
+            tag, param = b["pipeline_param"].split(".", 1)
+            for p in pipe["processors"]:
+                body = next(iter(p.values()))
+                if body.get("tag") == tag:
+                    set_path(body, param, v)
+    return tpl, pipe, life
+
+
+def ism_policy(life: dict, description: str, data_stream_prefix: str) -> dict:
+    actions = []
+    # OpenSearch ISM names the rollover thresholds by their lower bound;
+    # a mechanical "min_" + key gave min_max_size, which ISM refuses.
+    ism = {"rollover_max_size": "min_size", "rollover_max_age": "min_index_age",
+           "rollover_max_docs": "min_doc_count"}
+    roll = {ism[k]: v for k, v in life.items() if k in ism}
+    if roll:
+        actions.append({"rollover": roll})
+    states = [{"name": "hot", "actions": actions, "transitions": []}]
+    if life.get("delete_after"):
+        states[0]["transitions"] = [{"state_name": "delete", "conditions": {"min_index_age": life["delete_after"]}}]
+        states.append({"name": "delete", "actions": [{"delete": {}}], "transitions": []})
+    return {"policy": {"description": description, "default_state": "hot", "states": states,
+                       "ism_template": [{"index_patterns": [f".ds-{data_stream_prefix}-*"], "priority": 100}]}}
+
+
+def identity_processors(pkg: L.Package, fam: str) -> list[dict]:
+    """Which package normalized the record (decision 21); first in the pipeline."""
+    if fam == "otel":
+        return [{"set": {"tag": "velox_scope_name", "field": "instrumentationScope.name", "value": N.scope_name(pkg.id)}},
+                {"set": {"tag": "velox_scope_version", "field": "instrumentationScope.version", "value": pkg.version}}]
+    return [{"set": {"tag": "velox_product_name", "field": "metadata.product.name", "value": N.scope_name(pkg.id)}},
+            {"set": {"tag": "velox_product_version", "field": "metadata.product.version", "value": pkg.version}},
+            {"set": {"tag": "velox_product_vendor", "field": "metadata.product.vendor_name", "value": "VeloxSearch"}}]
+
+
+def compile_backend_normalized(pkg: L.Package, st: L.Stream, sa: dict | None) -> dict:
+    """Backend objects of a normalized stream (spec §16.4). Base templates and
+    final pipelines come from base/ and are shared by every package."""
+    s = st.doc
+    nm = N.names(pkg.id, pkg.version, st.id, s)
+    objs = {}
+    for b in nm["base_templates"]:
+        objs[f"_component_template/{b} (base)"] = {"$base": f"component-templates/{b}.json"}
+    if nm["final_pipeline"]:
+        objs[f"_ingest/pipeline/{nm['final_pipeline']} (base)"] = {"$base": f"ingest-pipelines/{nm['final_pipeline']}.json"}
+    be = s.get("backend") or {}
+    hooks = be.get("custom_hooks", True)
+    if not be.get("index_template"):
+        return objs
+    tpl, pipe, life = backend_assets(st, sa)
+    template = copy.deepcopy(tpl["template"])
+    if nm["family"] == "ocsf":
+        aliases = N.correlation_aliases(N.ocsf_classes(s))
+        if aliases:
+            props = template.setdefault("mappings", {}).setdefault("properties", {})
+            for alias, target in aliases.items():
+                set_path(props, ".properties.".join(alias.split(".")), {"type": "alias", "path": target})
+    objs[f"_component_template/{nm['package_template']}"] = {"template": template}
+    if hooks:
+        objs[f"_component_template/{nm['custom_template']} (create if absent)"] = {"template": {}}
+        objs[f"_ingest/pipeline/{nm['custom_pipeline']} (create if absent)"] = {"processors": []}
+    if pipe is not None and nm["family"] != "raw":
+        pipe["processors"] = identity_processors(pkg, nm["family"]) + pipe["processors"]
+        if hooks:
+            pipe["processors"].append({"pipeline": {"name": nm["custom_pipeline"]}})
+        objs[f"_ingest/pipeline/{nm['pipeline']}"] = pipe
+    if life:
+        objs[f"_plugins/_ism/policies/{nm['ism_policy']}"] = ism_policy(
+            life, f"{pkg.id}/{st.id}", nm["index_template"])
+    settings = {}
+    if pipe is not None and nm["family"] != "raw":
+        settings["index.default_pipeline"] = nm["pipeline"]
+    if nm["final_pipeline"]:
+        settings["index.final_pipeline"] = nm["final_pipeline"]
+    ds = {"timestamp_field": {"name": nm["timestamp_field"]}} if nm["timestamp_field"] != "@timestamp" else {}
+    objs[f"_index_template/{nm['index_template']}"] = {
+        "index_patterns": nm["index_patterns"], "data_stream": ds, "priority": 200,
+        "composed_of": nm["base_templates"] + [nm["package_template"]] + ([nm["custom_template"]] if hooks else []),
+        "template": {"settings": settings} if settings else {},
+        "_meta": {"package": pkg.id, "version": pkg.version, "stream": st.id, "family": nm["family"]},
+    }
+    objs[f"index-pattern/{nm['index_pattern']}"] = {"title": f"{nm['index_template']}-*",
+                                                     "timeFieldName": nm["timestamp_field"]}
+    return objs
+
+
 def compile_backend(pkg: L.Package, activation: dict | None) -> dict:
     act_streams = (activation or {}).get("streams") or {}
     objs = {}
@@ -333,67 +455,37 @@ def compile_backend(pkg: L.Package, activation: dict | None) -> dict:
             continue
         if s["event_type"] == "metrics":
             continue
-        N = L.artifact_name(st.id, pkg.id, pkg.version)
+        if N.family(s):
+            objs.update(compile_backend_normalized(pkg, st, sa))
+            continue
+        N_ = L.artifact_name(st.id, pkg.id, pkg.version)
         be = s["backend"]
-        vals = field_values(be.get("fields") or [], (sa or {}).get("backend"))
-        tpl = L.load_json(st.dir / be["index_template"])
-        pipe = L.load_json(st.dir / be["ingest_pipeline"]) if be.get("ingest_pipeline") else None
-        life = dict(be.get("lifecycle") or {})
-        for f in be.get("fields") or []:
-            n = f["name"]
-            if n not in vals or not visible(f, vals):
-                continue
-            b, v = f["bind"], vals[n]
-            if "template" in b:
-                set_path(tpl["template"], b["template"], v)
-            elif "lifecycle" in b:
-                life[b["lifecycle"]] = v
-            elif "pipeline_toggle" in b and pipe and v is False:
-                pipe["processors"] = [p for p in pipe["processors"]
-                                      if next(iter(p.values())).get("tag") != b["pipeline_toggle"]]
-            elif "pipeline_param" in b and pipe:
-                tag, param = b["pipeline_param"].split(".", 1)
-                for p in pipe["processors"]:
-                    body = next(iter(p.values()))
-                    if body.get("tag") == tag:
-                        set_path(body, param, v)
-        objs[f"_component_template/{N}@package"] = {"template": tpl["template"]}
+        tpl, pipe, life = backend_assets(st, sa)
+        objs[f"_component_template/{N_}@package"] = {"template": tpl["template"]}
         if be.get("custom_hooks", True):
-            objs[f"_component_template/{N}@custom (create if absent)"] = {"template": {}}
-            objs[f"_ingest/pipeline/{N}@custom (create if absent)"] = {"processors": []}
+            objs[f"_component_template/{N_}@custom (create if absent)"] = {"template": {}}
+            objs[f"_ingest/pipeline/{N_}@custom (create if absent)"] = {"processors": []}
         if pipe is not None:
             if be.get("custom_hooks", True):
                 # No ignore_missing_pipeline: it is Elasticsearch's, OpenSearch
                 # refuses the pipeline over it, and N@custom exists (created above).
-                pipe["processors"].append({"pipeline": {"name": f"{N}@custom"}})
-            objs[f"_ingest/pipeline/{N}"] = pipe
+                pipe["processors"].append({"pipeline": {"name": f"{N_}@custom"}})
+            objs[f"_ingest/pipeline/{N_}"] = pipe
         if life:
-            actions = []
-            # OpenSearch ISM names the rollover thresholds by their lower bound;
-            # a mechanical "min_" + key gave min_max_size, which ISM refuses.
-            ism = {"rollover_max_size": "min_size", "rollover_max_age": "min_index_age",
-                   "rollover_max_docs": "min_doc_count"}
-            roll = {ism[k]: v for k, v in life.items() if k in ism}
-            if roll:
-                actions.append({"rollover": roll})
-            states = [{"name": "hot", "actions": actions, "transitions": []}]
-            if life.get("delete_after"):
-                states[0]["transitions"] = [{"state_name": "delete", "conditions": {"min_index_age": life["delete_after"]}}]
-                states.append({"name": "delete", "actions": [{"delete": {}}], "transitions": []})
-            objs[f"_plugins/_ism/policies/{N}"] = {"policy": {
-                "description": f"{pkg.id}/{st.id} v{major}", "default_state": "hot", "states": states,
-                "ism_template": [{"index_patterns": [f".ds-{N}-*"], "priority": 100}],
-            }}
-        settings = {"index.default_pipeline": N} if pipe is not None else {}
-        objs[f"_index_template/{N}"] = {
-            "index_patterns": [N], "data_stream": {}, "priority": 200,
-            "composed_of": [f"{N}@package"] + ([f"{N}@custom"] if be.get("custom_hooks", True) else []),
+            objs[f"_plugins/_ism/policies/{N_}"] = ism_policy(life, f"{pkg.id}/{st.id} v{major}", N_)
+        settings = {"index.default_pipeline": N_} if pipe is not None else {}
+        objs[f"_index_template/{N_}"] = {
+            "index_patterns": [N_], "data_stream": {}, "priority": 200,
+            "composed_of": [f"{N_}@package"] + ([f"{N_}@custom"] if be.get("custom_hooks", True) else []),
             "template": {"settings": settings} if settings else {},
         }
-        objs[f"index-pattern/{N}"] = {"title": N, "timeFieldName": "@timestamp"}
+        objs[f"index-pattern/{N_}"] = {"title": N_, "timeFieldName": "@timestamp"}
     # dashboards
-    prefix = f"veloxagent-{pkg.id}-v{major}-"
-    stream_N = {s.id: L.artifact_name(s.id, pkg.id, pkg.version) for s in pkg.streams}
+    normalized = [s for s in pkg.streams if N.family(s.doc)]
+    stored = [s for s in pkg.streams if s.doc.get("event_type") in ("logs", "traces")]
+    prefix = f"velox-{pkg.id}-" if stored and len(normalized) == len(stored) else f"veloxagent-{pkg.id}-v{major}-"
+    stream_N = {s.id: (N.names(pkg.id, pkg.version, s.id, s.doc)["index_pattern"] if N.family(s.doc)
+                       else L.artifact_name(s.id, pkg.id, pkg.version)) for s in pkg.streams}
     for rel in pkg.manifest.get("dashboards") or []:
         for line in (pkg.dir / rel).read_text().splitlines():
             if not line.strip():
