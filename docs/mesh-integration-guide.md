@@ -2,7 +2,7 @@
 
 **Para:** quem desenvolve o VeloxMesh (console + core + serviço Mesh) e o
 VeloxAgent.
-**Status:** rascunho v1, 2026-11-12. A Spec 2.0 formal está em `docs/spec/README.md`
+**Status:** rascunho v1, 2026-11-12; §14 normalização, 2026-12-03. A Spec 2.0 formal está em `docs/spec/README.md`
 e `schemas/`; onde este guia e a spec divergirem, vale a spec.
 **Base:** documento "Velox Mesh, Velox Agent e integrações"
 (https://claude.ai/artifact/6xXfT5pPYUxdjLsGHKwyEU) e ADRs 039, 068–073 do
@@ -443,6 +443,10 @@ revisão 2.1.
 
 ## 8. Instalar o backend no OpenSearch
 
+> **Streams normalizados (com `schema.family`) seguem a §14**: nomes
+> `<tipo>-<dataset>-default`, bases e pipelines finais de `base/`. Esta seção
+> vale para os streams ainda pendentes de migração.
+
 Vale para streams com `event_type` `logs` ou `traces`. Streams de eventos de
 métrica não criam nada no OpenSearch (§9).
 
@@ -636,6 +640,16 @@ Mesmo fluxo do "Upgrade integration" do Fleet:
 - [ ] Rota de métricas (§9.1): endpoint OTLP na política, credencial OTLP do coletor provisionada no Collector, exposição externa do receptor, recusa clara sem stack OTel.
 - [ ] ADR: nome por stream `veloxagent-<stream>.<integração>-v<major>` para pacotes 2.0, data streams, rota de métricas pelo stack OTel.
 
+**Core — normalização (§14)**
+- [ ] Ler `base/index.json`; instalar `velox-otel-logs@base`, `velox-ocsf-<classe>@base` (só as classes dos streams ativos) e os dois `@final` antes de qualquer pacote; reinstalar quando o `base/` do registry mudar.
+- [ ] Nomes `<tipo>-<dataset>-default`; index template da maior versão instalada; pipeline `<tipo>-<dataset>-<versão>` por versão; `index.default_pipeline` + `index.final_pipeline`; `data_stream.timestamp_field = time` para OCSF.
+- [ ] Prefixar o pipeline do pacote com a identidade (`instrumentationScope` / `metadata.product`) e terminar com a chamada do `@custom` (igual ao `scripts/render.py`).
+- [ ] Aliases de correlação nos templates OCSF (`normlib.correlation_aliases`).
+- [ ] Output `opensearch` com `index: <data stream>`, `pipeline: <pipeline da versão>`, `write_operation: create`; carimbos `resource.attributes.host.name`/`os.type` ou `device.hostname`.
+- [ ] Grant do coletor: além de `veloxagent-*`, regex `/(logs|ocsf)-[a-z0-9_]+\.[a-z0-9_]+-[a-z0-9_]+/` (casa só datasets com ponto; nunca `logs-otel-v1-*` do Data Prepper).
+- [ ] Index patterns por dataset e os transversais `logs-*.*-*` e `ocsf-*.*-*`.
+- [ ] Security Analytics: detectores por pacote, opt-in por deployment, desligado por padrão.
+
 **Console**
 - [ ] Tela de catálogo com filtros (categoria, SO, tipo de evento, release).
 - [ ] Formulário gerado (§4.2, §5), incluindo "adicionar filter/processor" a partir do catálogo de plugins.
@@ -650,6 +664,7 @@ Mesmo fluxo do "Upgrade integration" do Fleet:
 - [ ] Exportar `VELOX_SECRET_*` e `VELOX_OTLP_USER` / `VELOX_OTLP_PASSWORD` para o Fluent Bit sem registrar valores.
 - [ ] Reportar `velox.fluent_bit.version` nos atributos (o console usa para `since`).
 - [ ] Criar e expor `{state_dir}` do Fluent Bit.
+- [ ] Exportar `VELOX_HOST_NAME` e `VELOX_OS_TYPE` (`linux`, `windows`, `darwin`) para o Fluent Bit (§14.3).
 
 ---
 
@@ -662,3 +677,79 @@ Mesmo fluxo do "Upgrade integration" do Fleet:
 | `event_type` real | Confirmar plugin a plugin (`cpu`, `mem`, `docker`, `statsd`...) | F2 |
 | Assinatura 2.0 | Formato canônico do manifesto | F1 + core |
 | Cluster | Quando o DaemonSet passa a ler `packages/` em vez de `integrations/` | F6 |
+
+---
+
+## 14. Normalização: OpenTelemetry e OCSF
+
+Spec §16. Resumo para quem implementa o core e o agente.
+
+### 14.1 O que muda
+
+| Antes (pendentes) | Normalizado |
+| --- | --- |
+| campos ECS (`message`, `event.*`, `client.ip`...) + `velox.*` | `otel`: modelo de log OTel (semconv 1.45.0); `ocsf`: OCSF 1.10.0 com `raw_data` |
+| `veloxagent-access.nginx-v1` (um nome para tudo) | data stream `logs-nginx.access-default`, template `logs-nginx.access`, pipeline `logs-nginx.access-1.0.0` |
+| pipeline do pacote é o único | pacote + `@custom` + `@final` gerado (via `index.final_pipeline`) |
+| template só do pacote | `velox-*@base` (gerado) + `@package` + `@custom` |
+
+### 14.2 Instalar (ordem)
+
+1. **Base** (uma vez por deployment, e de novo quando `base/index.json` mudar):
+   `velox-otel-logs@base`, `velox-ocsf-<class_uid>@base` das classes que os
+   streams ativos declaram, `velox-otel-logs@final`, `velox-ocsf@final`.
+   Arquivos em `base/` do registry; `_meta` não vai ao cluster.
+2. **Por stream ativo**, o que `scripts/render.py --backend` lista:
+   `@custom` (template e pipeline, só se ausentes), `@package`, pipeline
+   `<tipo>-<dataset>-<versão>`, ISM, index template (composição
+   `bases → @package → @custom`; settings `index.default_pipeline` e
+   `index.final_pipeline`; OCSF com `data_stream.timestamp_field.name: time`).
+3. `scripts/install_backend.py` faz exatamente isso e serve de referência.
+
+O index template do dataset é o da **maior versão instalada**. O pipeline
+existe por versão; cada agente grava com o pipeline da versão da sua policy.
+Upgrade não reindexa: o próximo rollover já usa o template novo; tipos nunca
+mudam num dataset (R29), então versões convivem no mesmo data stream.
+
+### 14.3 Compilar (Fluent Bit)
+
+```yaml
+inputs:
+  - name: tail
+    tag: velox.nginx.access
+    # ...
+    processors:
+      logs:
+        # ... cadeia do pacote ...
+        - {name: content_modifier, action: insert, key: resource.attributes.host.name, value: "${VELOX_HOST_NAME}"}
+        - {name: content_modifier, action: insert, key: resource.attributes.os.type, value: "${VELOX_OS_TYPE}"}
+outputs:
+  - name: opensearch
+    match: velox.nginx.access
+    index: logs-nginx.access-default
+    pipeline: logs-nginx.access-1.0.0
+    write_operation: create
+    suppress_type_name: "on"
+    # host, tls, credenciais: como hoje (§7)
+```
+
+`ocsf` carimba só `device.hostname`. `raw` (traces) não carimba nem usa
+pipeline. As chaves com ponto chegam como chaves literais; o `@final` põe cada
+uma no lugar.
+
+### 14.4 Consultas e correlação
+
+- Index patterns por dataset (`logs-nginx.access-*`) e transversais:
+  `logs-*.*-*` (todos os logs Velox, sem os do Data Prepper) e `ocsf-*.*-*`.
+- `host.name`, `user.name`, `client.address`, `process.pid` e `trace_id` têm o
+  mesmo nome nas duas famílias (aliases; spec §16.6). Uma busca por
+  `host.name: web-01` em `logs-*.*-*,ocsf-*.*-*` traz observabilidade e
+  segurança juntas.
+
+### 14.5 Pontos em aberto
+
+| Tema | Pergunta |
+| --- | --- |
+| GenAI | No semconv 1.45.0 os `gen_ai.*` foram movidos para o repositório `semantic-conventions-genai`; a fase GenAI lê de lá, mais OpenInference/OpenLLMetry. |
+| Assinatura de `base/` | O core instala `base/`; hoje só os pacotes são assinados. Proposta: `base/index.json` assinado com a mesma chave. |
+| Namespace | Fixo `default`; campo na policy numa etapa futura. |

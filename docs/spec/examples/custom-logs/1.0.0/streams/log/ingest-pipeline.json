@@ -1,20 +1,31 @@
 {
-  "description": "custom-logs log stream",
+  "description": "custom-logs/log: a tailed line into the OpenTelemetry log model (semconv 1.45.0). The line is the body; fields a parser extracted go under attributes.custom_logs.",
   "processors": [
     {
-      "script": {
-        "tag": "keep_original",
-        "if": "ctx.log != null",
-        "lang": "painless",
-        "source": "ctx.event = ctx.event == null ? new HashMap() : ctx.event; ctx.event.original = ctx.log;"
+      "rename": {
+        "tag": "log_to_body",
+        "field": "log",
+        "target_field": "body",
+        "ignore_missing": true
       }
     },
     {
-      "rename": {
-        "tag": "log_to_message",
-        "field": "log",
-        "target_field": "message",
-        "ignore_missing": true
+      "script": {
+        "tag": "record_fields",
+        "lang": "painless",
+        "description": "Parsed fields: level -> severity.text, msg/message -> body when there is no line, the rest -> attributes.custom_logs.",
+        "source": "for (String lk : ['level', 'severity', 'lvl', 'loglevel']) { if (ctx[lk] instanceof String) { ctx.severity = ['text': ctx.remove(lk)]; break; } }\nif (ctx.body == null) { for (String mk : ['msg', 'message']) { if (ctx[mk] instanceof String) { ctx.body = ctx.remove(mk); break; } } }\nSet envelope = new HashSet(['@timestamp', 'time', 'observedTime', 'severity', 'body', 'attributes', 'resource', 'instrumentationScope', 'traceId', 'spanId', 'flags', 'eventName', 'log.file.path']);\nList keys = new ArrayList();\nfor (String k : ctx.keySet()) { if (!k.startsWith('_') && !envelope.contains(k) && !k.startsWith('resource.attributes.') && !k.startsWith('instrumentationScope.')) { keys.add(k); } }\nif (!keys.isEmpty()) {\n  if (ctx.attributes == null) { ctx.attributes = new HashMap(); }\n  Map own = new HashMap();\n  for (String k : keys) { own.put(k, ctx.remove(k)); }\n  ctx.attributes.custom_logs = own;\n  if (ctx.body == null) { ctx.body = own.toString(); }\n}"
+      }
+    },
+    {
+      "grok": {
+        "tag": "severity_from_body",
+        "if": "ctx.severity == null && ctx.body instanceof String",
+        "field": "body",
+        "patterns": [
+          "\\b%{LOGLEVEL:severity.text}\\b"
+        ],
+        "ignore_failure": true
       }
     }
   ]

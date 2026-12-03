@@ -7,26 +7,11 @@
       }
     },
     "mappings": {
-      "dynamic": true,
       "properties": {
-        "@timestamp": {"type": "date"},
-        "log": {"type": "text"},
-        "message": {"type": "text"},
-        "event": {
+        "attributes": {
           "properties": {
-            "original": {"type": "keyword", "index": false, "doc_values": false}
-          }
-        },
-        "velox": {
-          "properties": {
-            "integration": {"type": "keyword"},
-            "stream": {"type": "keyword"},
-            "package_version": {"type": "keyword"}
-          }
-        },
-        "host": {
-          "properties": {
-            "name": {"type": "keyword"}
+            "log.file.path": {"type": "keyword", "ignore_above": 1024},
+            "custom_logs": {"type": "flat_object"}
           }
         }
       }

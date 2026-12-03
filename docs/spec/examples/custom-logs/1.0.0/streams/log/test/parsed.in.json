@@ -1,0 +1,4 @@
+[
+  {"level": "warn", "msg": "slow query", "duration_ms": 1234, "user_id": "u-42", "log.file.path": "/var/log/app/app.json"},
+  {"log": "plain line from a file", "log.file.path": "/var/log/app/app.log"}
+]

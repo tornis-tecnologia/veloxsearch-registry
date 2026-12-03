@@ -28,7 +28,7 @@ packages/<id>/<version>/
 ## Rules of thumb
 
 - **Stream ids** are what the operator reads in an index name
-  (`veloxagent-<stream>.<id>-v1`): `access`, `error`, `slowlog`, `metrics`,
+  (`logs-<id>.<stream>-default`): `access`, `error`, `slowlog`, `metrics`,
   not `logs1`.
 - **`signal`** is what it is for the operator; **`event_type`** is what the
   plugin emits (`fluent-bit/5.2/inputs/<plugin>.yaml` → `event_types`).
@@ -79,11 +79,46 @@ packages/<id>/<version>/
   `[grep, modify, record_modifier, nest, parser, content_modifier, sql, throttle]`;
   metrics streams `[metrics_selector, labels]`; add `multiline` for stack traces.
 
+## Normalized streams (OpenTelemetry / OCSF)
+
+Every `logs`/`traces` stream declares a family (spec §16). No ECS names.
+
+```yaml
+schema:
+  family: otel            # observability: OTel log model, semconv 1.45.0
+# or
+schema:
+  family: ocsf            # security: OCSF 1.10.0, raw_data always
+  ocsf_classes: [3002]    # first = primary class
+```
+
+- **`otel` pipeline:** the raw line goes to `body` (`rename log → body`);
+  parsed fields go to `attributes` under their **semconv** names
+  (`http.request.method`, `http.response.status_code`, `client.address`,
+  `url.path`, `user_agent.original`, `log.file.path`...); the level to
+  `severity.text` (the `@final` pipeline derives `severity.number`). Fields
+  with no semconv name go under your namespace: `attributes.<id with _>.*`
+  (e.g. `attributes.nginx.upstream_status`). Never map root fields; the
+  `@package` template maps only `attributes`, `resource` and `body`.
+- **`ocsf` pipeline:** build the class event: `class_uid`, `activity_id`,
+  `severity_id`, `status_id`, the class's objects (`user`, `src_endpoint`,
+  `actor.process`...), `raw_data` = the original line. Anything with no OCSF
+  attribute goes in `unmapped`. `type_uid`, `category_uid`, names and
+  `metadata.version` come from `@final`; `metadata.product` from the compiler.
+- **Look names up, don't guess:** `vocab/semconv-1.45.0.json` and
+  `vocab/ocsf-1.10.0.json`. A deprecated semconv name fails R28 with its
+  replacement in the message.
+- **Tests are complete documents.** `pipeline_test.py --update` writes the full
+  output (package pipeline + identity + `@final`, with the agent's stamps
+  `resource.attributes.host.name = test-host`); read every line of it.
+- While a package is being migrated its streams stay listed in
+  `tests/normalization-pending.txt`; remove them when they declare a family.
+
 ## Checklist before you stop
 
 ```sh
 python3 -I scripts/inventory.py packages/<id>/<version>          # files: + sha256
-python3 -I scripts/validate_v2.py packages/<id>/<version>        # schemas + R1..R23
+python3 -I scripts/validate_v2.py packages/<id>/<version>        # schemas + R1..R29
 OPENSEARCH_URL=http://localhost:19200 python3 -I scripts/pipeline_test.py --update packages/<id>/<version>
 #   → read every test/*.expected.json; fix the pipeline until the fields are right; re-run without --update
 FB_VERSIONS="3.2 latest" scripts/dryrun.sh packages/<id>/<version>   # fluent-bit --dry-run (Docker)

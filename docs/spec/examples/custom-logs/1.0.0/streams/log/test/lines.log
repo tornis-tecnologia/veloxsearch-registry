@@ -1,0 +1,3 @@
+2026-11-12 10:15:02 INFO GET /health 200 1ms
+something happened without a level
+ERROR db connection refused

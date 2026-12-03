@@ -41,10 +41,14 @@ files:
   - {path: dashboards/overview.ndjson, sha256: 6dec55dc72551df3752883250f4b0a66eca0e4112b74a3c63d00e8cda2e63d95}
   - {path: docs/README.en.md, sha256: 66d75dba217c5b122066b652f0e6da5ef61e04e56ca5cca52753639ebfea9181}
   - {path: img/icon.svg, sha256: 408a34bce8385886f4818e681f583f9a124ddaf5d6c09dc03e17a198ec1e4504}
-  - {path: streams/log/index-template.json, sha256: 05194c02eeadb9a7cd6252cda6c764876b8d58251397eb632dbb38ab071c106d}
-  - {path: streams/log/ingest-pipeline.json, sha256: a87e91e4f03bfc61f25c9781cebe31b92c5a5ca1524e549671e4c279bc9371f7}
-  - {path: streams/log/sample-event.json, sha256: 155f009340325aa08c8d10ddb37a29da0a8e9707ab052546c8dc87231ea15fa8}
-  - {path: streams/log/stream.yaml, sha256: 16c25f0343388290c476d6164af60d76b77b46e207113ea2ed3ebb5941b2032c}
+  - {path: streams/log/index-template.json, sha256: b162634acb62be8c40650d5221cd9d02273334201a23699b535808fd1fce78f7}
+  - {path: streams/log/ingest-pipeline.json, sha256: 6027424c04e24335a2615ab8daf49ba2d02fc06b0eb83692a92285d7276b35c1}
+  - {path: streams/log/sample-event.json, sha256: c1dce7ec998ac78da6bea597d272c1e2f38dd25bb33d735f4973f0a5ef78b827}
+  - {path: streams/log/stream.yaml, sha256: 7ed319fee966ffcd5fe8db07aeb7e00bb9d9b692935c03f5865720f4065f68c2}
+  - {path: streams/log/test/lines.expected.json, sha256: 1564f2b92c2f2b81128a631e7ef788037959f55a73c90fcce1913dd475c13226}
+  - {path: streams/log/test/lines.log, sha256: f080fa7b6ddeb2b4802dca17c817aefc348b27bd421a55d7f4ceec154bdde969}
+  - {path: streams/log/test/parsed.expected.json, sha256: ea89ad8c5eadbaa20fc476efd81c8500179870a711886bd63f17ce85081863ce}
+  - {path: streams/log/test/parsed.in.json, sha256: 568f11c7cdeea7ab40f8238727e0e7e5f1271ec64340f2c2205a589e180ee51b}
 
 # Placeholder until a maintainer signs with `velox sign` (Spec 2.0 support).
 signature:

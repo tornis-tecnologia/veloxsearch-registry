@@ -92,7 +92,7 @@ lado Mesh; este repo tem de ser compatível com ela.
     auth, journal, kernel, cpu, mem, host_metrics); `kubernetes`, `k8s-events`
     e `k8s-audit` 1.x continuam só no caminho de cluster (`kubernetes-events`
     2.0 cobre o input `kubernetes_events`).
-12. **Nome do artefato por stream: `veloxagent-<stream>.<integração>-v<major>`**
+12. *(substituída pela 19)* **Nome do artefato por stream: `veloxagent-<stream>.<integração>-v<major>`**
     (ex. `veloxagent-access.nginx-v1`). Mesmo nome para data stream, index
     template, ingest pipeline, ISM e index pattern; saved objects `N-<sufixo>`.
     Substitui o formato do ADR-071 só para pacotes 2.0. `id` de stream único e
@@ -106,7 +106,7 @@ lado Mesh; este repo tem de ser compatível com ela.
     `opentelemetry` (OTLP/HTTP) para o OTel Collector do deployment (ADR-049),
     que exporta para o Cortex; dashboards de métricas consultam a datasource
     Prometheus. Sem ISM nem template para essas streams. Detalhes no guia §9.
-15. **Dashboards no manifesto, não na stream.** Pacote não traz index pattern
+15. *(nomes substituídos pela 19)* **Dashboards no manifesto, não na stream.** Pacote não traz index pattern
     (o core cria um por stream logs/traces, id `N`); saved objects referenciam
     `stream:<id>` e têm ids locais instalados como
     `veloxagent-<integração>-v<major>-<id>`.
@@ -114,6 +114,49 @@ lado Mesh; este repo tem de ser compatível com ela.
 17. **Assinatura 2.0 = algoritmo do signing.md 1.x** (JCS do manifesto sem
     `signature` + sha256 de cada arquivo, lista ordenada, ed25519), com os
     arquivos enumerados pelo inventário `files:`.
+
+## Decisões de normalização (2026-12-03, usuário)
+
+Substituem as decisões 12, 15 e a parte "métrica gravada como log" da 13.
+
+18. **Sem ECS.** Duas famílias, uma por stream:
+    - **`otel`** (observabilidade): modelo de log OpenTelemetry, semconv
+      **1.45.0**, na forma do template "standard" do Data Prepper
+      (`logs-otel-v1`): `@timestamp`, `time`, `observedTime`,
+      `severity.{text,number}`, `body`, `attributes.*`,
+      `resource.attributes.*`, `instrumentationScope.*`, `traceId`, `spanId`,
+      `flags`, `eventName`. Sem a troca de `.` por `@` do formato legado.
+    - **`ocsf`** (segurança): OCSF **1.10.0** nativo, sempre com `raw_data`;
+      timestamp do data stream = `time` (epoch ms). Streams: `ssh/auth`,
+      `system/auth`, `windows/security` (novo), `ebpf/events`.
+    - **`raw`**: só `opentelemetry/traces`, forma OTLP sem normalização até a
+      fase GenAI (OpenInference / OpenLLMetry → `gen_ai.*`).
+19. **Nomes `<tipo>-<dataset>-<namespace>`.** `tipo` = `logs` | `ocsf` |
+    `traces`; `dataset` = `<pacote>.<stream>` com `-` → `_` (ex.
+    `logs-nginx.access-default`, `ocsf-ssh.auth-default`); namespace fixo
+    `default` nesta etapa. Index template `<tipo>-<dataset>`; component
+    templates `<tipo>-<dataset>@package` / `@custom` + base do core; pipeline
+    do pacote `<tipo>-<dataset>-<versão>`, hook `<tipo>-<dataset>@custom`,
+    pipeline final do core por família via `index.final_pipeline`. Dataset
+    `otel` proibido (`logs-otel-v1-*` é do Data Prepper). Tipo de campo nunca
+    muda num dataset, nem entre majors.
+20. **Vocabulário gerado, não escrito à mão.** `scripts/vocab.py` gera
+    `vocab/semconv-1.45.0.json` e `vocab/ocsf-1.10.0.json`; as bases
+    (`@base`) e os pipelines finais (`@final`) são gerados a partir dele e
+    publicados em `base/`, o core instala.
+21. **Identidade pelo compilador:** `instrumentationScope.{name,version}`
+    (OTel) e `metadata.product.{name,version}` (OCSF) no lugar de `velox.*`.
+22. **Correlação por aliases** (`host.name`, `user.name`, `client.address`,
+    `process.pid`, `trace_id`) nos índices `logs-` e `ocsf-`; em stream com
+    várias classes OCSF o alias segue a primeira classe declarada.
+23. **Métrica gravada como log sai** (system cpu/mem, processes,
+    docker-metrics, statsd/events, collectd, windows/stats). Métricas seguem
+    OTLP → Cortex (decisão 14).
+24. **Pacotes 1.0.0 reescritos no lugar** (produto em desenvolvimento, sem
+    clientes): exceção única à R19 nesta migração.
+25. **Detecção (Security Analytics) opt-in por deployment, desligada por
+    padrão.** Versão do pipeline no nome; grant do coletor por regex só para
+    `logs-`/`ocsf-` nossos.
 
 ## Lições da implementação (valem para novos pacotes)
 
@@ -130,6 +173,22 @@ lado Mesh; este repo tem de ser compatível com ela.
 - Output `opensearch` não tem chave `traces`; traces vão como registros.
 - Alguns pacotes precisam de uma stream `enabled: true` ou o render dos
   padrões não tem input (dry-run trata "no stream enabled" como skip).
+- Semconv 1.45.0 mistura `definition/1` (`groups:`) e `definition/2`
+  (`attributes:` com `key:`); `client.*`, `server.*`, `source.*` só existem no 2.
+  Os `gen_ai.*` foram movidos para o repo `semantic-conventions-genai`.
+- API do OCSF: `/export/schema` falha em 1.10; usar `/api/<v>/classes|objects`;
+  classes de extensão precisam do prefixo (`win/registry_key_activity`);
+  `?profiles=` devolve a classe sem profiles (atributo de profile não é
+  obrigatório sem o profile). JSON com caracteres de controle: `strict=False`.
+- Template "standard" do Data Prepper 2.17.1 tem `observedTime: {"path": ...}`
+  (defeito); `gen_base.py` corrige.
+- OCSF com objetos tipados até 4 níveis = 9 mil campos por classe; 2 níveis +
+  `flat_object` = ~2 mil.
+- Em script painless de ingest não existe `ctx._ingest`; usar `set` com
+  `{{_ingest.timestamp}}` antes. `List.remove(String)` é ambíguo em painless.
+- O hook `rtk` reescreve `curl` e corta JSON; usar Python `urllib` para APIs.
+- Teste ponta a ponta local: inotify do host esgota (errno 24); usar
+  `inotify_watcher: false` no YAML de teste.
 
 ## Pendências (precisam de decisão fora deste repo)
 
@@ -157,7 +216,21 @@ lado Mesh; este repo tem de ser compatível com ela.
 | F5 ✅ | README, CONTRIBUTING, `docs/PACKAGING.md` | — |
 | F6 | PR casado no core: ADR de nomes por stream, signing 2.0, leitura do catálogo v2 pelo Mesh, rota de métricas, migração do caminho de cluster | core |
 
-Tudo no branch `feat/packages-spec-2.0`, PR #9.
+### Normalização OTel / OCSF (decisões 18–25)
+
+| Fase | Entrega | Depende de |
+| --- | --- | --- |
+| N0 | Contrato: `vocab.py` + `vocab/`, bases e pipelines finais em `base/`, spec (família, dataset, classes OCSF, regras R25–R29), validador, `render.py` (nomes, `Write_Operation create`, `Pipeline`), `pipeline_test` com o pipeline final | — |
+| N1 | Pacotes de referência: nginx, ssh, system, opentelemetry | N0 |
+| N2 | Receptores (só envelope): custom-logs, syslog-server, tcp/udp-json, http-endpoint, fluent-forward, mqtt, kafka-consumer, splunk-hec, elasticsearch-bulk, blob, serial, agent-self | N0 |
+| N3 | Aplicações (semconv `db.*`, `messaging.*`, `http.*`): traefik, mysql, postgres, mongo, redis, rabbitmq, kafka | N1 |
+| N4 | Containers e cluster: docker-events, kubernetes-events | N1 |
+| N5 | Windows (dividido; `security` OCSF) e ebpf (OCSF) | N1 |
+| N6 | Saída das métricas gravadas como log; `legacy` proibido (família obrigatória) | N2–N5 |
+| N7 | Dashboards transversais, detecção opt-in, PR casado no core | N6 |
+
+Branches: Spec 2.0 em `feat/packages-spec-2.0` (PRs #9, #10, mergeados);
+normalização em `feat/normalization-contract` (N0).
 Ambiente local de teste usado: OpenSearch em `docker` (`velox-os-test`, porta
 19200, sem segurança) e imagens `fluent/fluent-bit:{3.2,4.0,latest}`.
 
