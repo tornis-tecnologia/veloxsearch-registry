@@ -1,0 +1,7002 @@
+{
+ "_meta": {
+  "generated_by": "scripts/gen_base.py",
+  "ocsf": "1.10.0",
+  "class_uid": 3006,
+  "class_name": "group_management"
+ },
+ "template": {
+  "settings": {
+   "index.mapping.total_fields.limit": 2425
+  },
+  "mappings": {
+   "dynamic": false,
+   "date_detection": false,
+   "properties": {
+    "action": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "action_id": {
+     "type": "integer"
+    },
+    "activity_id": {
+     "type": "integer"
+    },
+    "activity_name": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "actor": {
+     "properties": {
+      "application": {
+       "properties": {
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "criticality": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "criticality_id": {
+         "type": "integer"
+        },
+        "data": {
+         "type": "flat_object"
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "first_seen_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "first_seen_time_dt": {
+         "type": "date"
+        },
+        "group": {
+         "type": "flat_object"
+        },
+        "hostname": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "last_seen_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "last_seen_time_dt": {
+         "type": "date"
+        },
+        "modified_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "modified_time_dt": {
+         "type": "date"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "owner": {
+         "type": "flat_object"
+        },
+        "product": {
+         "type": "flat_object"
+        },
+        "region": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "resource_relationship": {
+         "type": "flat_object"
+        },
+        "risk_level": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "risk_level_id": {
+         "type": "integer"
+        },
+        "risk_score": {
+         "type": "integer"
+        },
+        "sbom": {
+         "type": "flat_object"
+        },
+        "src_url": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "url": {
+         "type": "flat_object"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "authorizations": {
+       "properties": {
+        "decision": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "policy": {
+         "type": "flat_object"
+        }
+       }
+      },
+      "iam_role": {
+       "properties": {
+        "account": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "policies": {
+         "type": "flat_object"
+        },
+        "privileges": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "programmatic_credentials": {
+         "type": "flat_object"
+        },
+        "resources": {
+         "type": "flat_object"
+        },
+        "session": {
+         "type": "flat_object"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "idp": {
+       "properties": {
+        "auth_factors": {
+         "type": "flat_object"
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "fingerprint": {
+         "type": "flat_object"
+        },
+        "has_mfa": {
+         "type": "boolean"
+        },
+        "issuer": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "protocol_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "scim": {
+         "type": "flat_object"
+        },
+        "sso": {
+         "type": "flat_object"
+        },
+        "state": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "state_id": {
+         "type": "integer"
+        },
+        "tenant_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "url_string": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "process": {
+       "properties": {
+        "ai_agent": {
+         "type": "flat_object"
+        },
+        "ancestry": {
+         "type": "flat_object"
+        },
+        "auid": {
+         "type": "integer"
+        },
+        "call_stack": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cmd_line": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "container": {
+         "type": "flat_object"
+        },
+        "cpid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "egid": {
+         "type": "integer"
+        },
+        "environment_variables": {
+         "type": "flat_object"
+        },
+        "euid": {
+         "type": "integer"
+        },
+        "file": {
+         "type": "flat_object"
+        },
+        "group": {
+         "type": "flat_object"
+        },
+        "hosted_ai_agent_list": {
+         "type": "flat_object"
+        },
+        "hosted_services": {
+         "type": "flat_object"
+        },
+        "integrity": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "integrity_id": {
+         "type": "integer"
+        },
+        "loaded_modules": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "namespace_pid": {
+         "type": "integer"
+        },
+        "parent_process": {
+         "type": "flat_object"
+        },
+        "path": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "pid": {
+         "type": "integer"
+        },
+        "ptid": {
+         "type": "long"
+        },
+        "sandbox": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "session": {
+         "type": "flat_object"
+        },
+        "terminated_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "terminated_time_dt": {
+         "type": "date"
+        },
+        "token_elevation_type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "token_elevation_type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "user": {
+         "type": "flat_object"
+        },
+        "working_directory": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "xattributes": {
+         "type": "flat_object"
+        }
+       }
+      },
+      "session": {
+       "properties": {
+        "count": {
+         "type": "integer"
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "credential_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "expiration_reason": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "expiration_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "expiration_time_dt": {
+         "type": "date"
+        },
+        "is_elevated": {
+         "type": "boolean"
+        },
+        "is_mfa": {
+         "type": "boolean"
+        },
+        "is_remote": {
+         "type": "boolean"
+        },
+        "is_vpn": {
+         "type": "boolean"
+        },
+        "issuer": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "terminal": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uuid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "user": {
+       "properties": {
+        "account": {
+         "type": "flat_object"
+        },
+        "display_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "email_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "forward_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "full_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "groups": {
+         "type": "flat_object"
+        },
+        "has_mfa": {
+         "type": "boolean"
+        },
+        "ldap_person": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "org": {
+         "type": "flat_object"
+        },
+        "phone_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "programmatic_credentials": {
+         "type": "flat_object"
+        },
+        "risk_level": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "risk_level_id": {
+         "type": "integer"
+        },
+        "risk_score": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      }
+     }
+    },
+    "additional_firewall_rules": {
+     "properties": {
+      "action": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "action_id": {
+       "type": "integer"
+      },
+      "category": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "condition": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "disposition": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "disposition_id": {
+       "type": "integer"
+      },
+      "duration": {
+       "type": "long"
+      },
+      "match_details": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "match_location": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "rate_limit": {
+       "type": "integer"
+      },
+      "sensitivity": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "ai_agent": {
+     "properties": {
+      "ai_model": {
+       "properties": {
+        "ai_provider": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "charter": {
+       "properties": {
+        "accessed_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "accessed_time_dt": {
+         "type": "date"
+        },
+        "accessor": {
+         "type": "flat_object"
+        },
+        "attributes": {
+         "type": "integer"
+        },
+        "company_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "confidentiality": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "confidentiality_id": {
+         "type": "integer"
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "creator": {
+         "type": "flat_object"
+        },
+        "data_classifications": {
+         "type": "flat_object"
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "download_info": {
+         "type": "flat_object"
+        },
+        "drive_type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "drive_type_id": {
+         "type": "integer"
+        },
+        "encryption_details": {
+         "type": "flat_object"
+        },
+        "ext": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "hashes": {
+         "type": "flat_object"
+        },
+        "imported_symbols": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "internal_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "is_deleted": {
+         "type": "boolean"
+        },
+        "is_encrypted": {
+         "type": "boolean"
+        },
+        "is_hidden": {
+         "type": "boolean"
+        },
+        "is_public": {
+         "type": "boolean"
+        },
+        "is_readonly": {
+         "type": "boolean"
+        },
+        "is_system": {
+         "type": "boolean"
+        },
+        "mime_type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "modified_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "modified_time_dt": {
+         "type": "date"
+        },
+        "modifier": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "owner": {
+         "type": "flat_object"
+        },
+        "parent_folder": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "path": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "product": {
+         "type": "flat_object"
+        },
+        "security_descriptor": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "shannon_entropy": {
+         "type": "float"
+        },
+        "signatures": {
+         "type": "flat_object"
+        },
+        "size": {
+         "type": "long"
+        },
+        "storage_class": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "uri": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "url": {
+         "type": "flat_object"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "volume": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "xattributes": {
+         "type": "flat_object"
+        }
+       }
+      },
+      "instance_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type_id": {
+       "type": "integer"
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "uuid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "ai_capability": {
+     "properties": {
+      "baseline_fingerprint": {
+       "properties": {
+        "algorithm": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "algorithm_id": {
+         "type": "integer"
+        },
+        "encoding": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "encoding_id": {
+         "type": "integer"
+        },
+        "serialization": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "serialization_id": {
+         "type": "integer"
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "cache_scope": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "cache_scope_id": {
+       "type": "integer"
+      },
+      "cache_ttl": {
+       "type": "long"
+      },
+      "desc_fingerprint": {
+       "properties": {
+        "algorithm": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "algorithm_id": {
+         "type": "integer"
+        },
+        "encoding": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "encoding_id": {
+         "type": "integer"
+        },
+        "serialization": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "serialization_id": {
+         "type": "integer"
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "input_schema_fingerprint": {
+       "properties": {
+        "algorithm": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "algorithm_id": {
+         "type": "integer"
+        },
+        "encoding": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "encoding_id": {
+         "type": "integer"
+        },
+        "serialization": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "serialization_id": {
+         "type": "integer"
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "is_destructive": {
+       "type": "boolean"
+      },
+      "is_idempotent": {
+       "type": "boolean"
+      },
+      "is_open_world": {
+       "type": "boolean"
+      },
+      "is_readonly": {
+       "type": "boolean"
+      },
+      "mime_type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "namespace": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "output_schema_fingerprint": {
+       "properties": {
+        "algorithm": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "algorithm_id": {
+         "type": "integer"
+        },
+        "encoding": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "encoding_id": {
+         "type": "integer"
+        },
+        "serialization": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "serialization_id": {
+         "type": "integer"
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "service": {
+       "properties": {
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "source": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "source_id": {
+       "type": "integer"
+      },
+      "task_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "transaction_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "transport": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "transport_id": {
+       "type": "integer"
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type_id": {
+       "type": "integer"
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "uri": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "ai_model": {
+     "properties": {
+      "ai_provider": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "ai_status": {
+     "properties": {
+      "permission_result": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "permission_result_id": {
+       "type": "integer"
+      },
+      "stop_reason": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "stop_reason_id": {
+       "type": "integer"
+      }
+     }
+    },
+    "api": {
+     "properties": {
+      "group": {
+       "properties": {
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "privileges": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "operation": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "request": {
+       "properties": {
+        "containers": {
+         "type": "flat_object"
+        },
+        "data": {
+         "type": "flat_object"
+        },
+        "flags": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "response": {
+       "properties": {
+        "code": {
+         "type": "integer"
+        },
+        "containers": {
+         "type": "flat_object"
+        },
+        "data": {
+         "type": "flat_object"
+        },
+        "error": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "error_message": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "flags": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "message": {
+         "type": "text",
+         "fields": {
+          "keyword": {
+           "type": "keyword",
+           "ignore_above": 1024
+          }
+         }
+        }
+       }
+      },
+      "service": {
+       "properties": {
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "token": {
+       "properties": {
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "expiration_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "expiration_time_dt": {
+         "type": "date"
+        },
+        "is_renewable": {
+         "type": "boolean"
+        },
+        "modified_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "modified_time_dt": {
+         "type": "date"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tenant_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "zone": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "attacks": {
+     "properties": {
+      "mitigation": {
+       "properties": {
+        "countermeasures": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "src_url": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "sub_technique": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "src_url": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "tactic": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "src_url": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "technique": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "src_url": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "attestation_list": {
+     "properties": {
+      "authority_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "chain_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "fingerprint": {
+       "properties": {
+        "algorithm": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "algorithm_id": {
+         "type": "integer"
+        },
+        "encoding": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "encoding_id": {
+         "type": "integer"
+        },
+        "serialization": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "serialization_id": {
+         "type": "integer"
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "prev_event": {
+       "properties": {
+        "fingerprint": {
+         "type": "flat_object"
+        },
+        "type_uid": {
+         "type": "long"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "signatures": {
+       "properties": {
+        "algorithm": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "algorithm_id": {
+         "type": "integer"
+        },
+        "certificate": {
+         "type": "flat_object"
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "developer_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "digest": {
+         "type": "flat_object"
+        },
+        "serialization": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "serialization_id": {
+         "type": "integer"
+        },
+        "state": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "state_id": {
+         "type": "integer"
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "authorizations": {
+     "properties": {
+      "decision": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "policy": {
+       "properties": {
+        "data": {
+         "type": "flat_object"
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "group": {
+         "type": "flat_object"
+        },
+        "is_applied": {
+         "type": "boolean"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      }
+     }
+    },
+    "category_name": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "category_uid": {
+     "type": "integer"
+    },
+    "class_name": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "class_uid": {
+     "type": "integer"
+    },
+    "cloud": {
+     "properties": {
+      "account": {
+       "properties": {
+        "is_disabled": {
+         "type": "boolean"
+        },
+        "is_locked": {
+         "type": "boolean"
+        },
+        "is_on_premises_sync_enabled": {
+         "type": "boolean"
+        },
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "cloud_partition": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "org": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ou_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ou_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "provider": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "region": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "zone": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "confidence": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "confidence_id": {
+     "type": "integer"
+    },
+    "confidence_score": {
+     "type": "integer"
+    },
+    "count": {
+     "type": "integer"
+    },
+    "delegation": {
+     "properties": {
+      "audience": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "created_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "created_time_dt": {
+       "type": "date"
+      },
+      "expiration_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "expiration_time_dt": {
+       "type": "date"
+      },
+      "issuer_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "parent_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "scopes": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "device": {
+     "properties": {
+      "agent_list": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "policies": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vendor_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "autoscale_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "boot_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "boot_time_dt": {
+       "type": "date"
+      },
+      "boot_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "container": {
+       "properties": {
+        "hash": {
+         "type": "flat_object"
+        },
+        "image": {
+         "type": "flat_object"
+        },
+        "is_privileged": {
+         "type": "boolean"
+        },
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "network_driver": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "orchestrator": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "pod_uuid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "runtime": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "size": {
+         "type": "long"
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "created_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "created_time_dt": {
+       "type": "date"
+      },
+      "desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "domain": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "eid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "first_seen_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "first_seen_time_dt": {
+       "type": "date"
+      },
+      "groups": {
+       "properties": {
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "privileges": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "hostname": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "hw_info": {
+       "properties": {
+        "bios_date": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "bios_manufacturer": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "bios_ver": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "chassis": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cores": {
+         "type": "integer"
+        },
+        "cpu_count": {
+         "type": "integer"
+        },
+        "cpu_info_list": {
+         "type": "flat_object"
+        },
+        "desktop_display": {
+         "type": "flat_object"
+        },
+        "gpu_count": {
+         "type": "integer"
+        },
+        "gpu_info_list": {
+         "type": "flat_object"
+        },
+        "keyboard_info": {
+         "type": "flat_object"
+        },
+        "ram_size": {
+         "type": "integer"
+        },
+        "serial_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uuid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vendor_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "hypervisor": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "iccid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "image": {
+       "properties": {
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "path": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "imei_list": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "instance_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "interface_name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "interface_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "ip": {
+       "type": "ip"
+      },
+      "is_backed_up": {
+       "type": "boolean"
+      },
+      "is_compliant": {
+       "type": "boolean"
+      },
+      "is_managed": {
+       "type": "boolean"
+      },
+      "is_mobile_account_active": {
+       "type": "boolean"
+      },
+      "is_personal": {
+       "type": "boolean"
+      },
+      "is_shared": {
+       "type": "boolean"
+      },
+      "is_supervised": {
+       "type": "boolean"
+      },
+      "is_trusted": {
+       "type": "boolean"
+      },
+      "last_seen_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "last_seen_time_dt": {
+       "type": "date"
+      },
+      "location": {
+       "properties": {
+        "aerial_height": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "city": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "continent": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "country": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "geodetic_altitude": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "geodetic_vertical_accuracy": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "geohash": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "horizontal_accuracy": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "is_on_premises": {
+         "type": "boolean"
+        },
+        "lat": {
+         "type": "float"
+        },
+        "long": {
+         "type": "float"
+        },
+        "physical_site": {
+         "type": "flat_object"
+        },
+        "postal_code": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "pressure_altitude": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "provider": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "region": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "mac": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "mac_vendor": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "meid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "model": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "modified_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "modified_time_dt": {
+       "type": "date"
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "namespace_pid": {
+       "type": "integer"
+      },
+      "network_interfaces": {
+       "properties": {
+        "hostname": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ip": {
+         "type": "ip"
+        },
+        "mac": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "namespace": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "open_ports": {
+         "type": "flat_object"
+        },
+        "subnet_prefix": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "wifi": {
+         "type": "flat_object"
+        }
+       }
+      },
+      "org": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ou_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ou_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "os": {
+       "properties": {
+        "build": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "country": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cpe_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cpu_bits": {
+         "type": "integer"
+        },
+        "edition": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "kernel_release": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "lang": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "sp_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "sp_ver": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "os_machine_uuid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "owner": {
+       "properties": {
+        "account": {
+         "type": "flat_object"
+        },
+        "display_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "email_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "forward_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "full_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "groups": {
+         "type": "flat_object"
+        },
+        "has_mfa": {
+         "type": "boolean"
+        },
+        "ldap_person": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "org": {
+         "type": "flat_object"
+        },
+        "phone_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "programmatic_credentials": {
+         "type": "flat_object"
+        },
+        "risk_level": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "risk_level_id": {
+         "type": "integer"
+        },
+        "risk_score": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "peripheral_devices": {
+       "properties": {
+        "class": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "model": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "serial_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "vendor_id_list": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vendor_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "pool": {
+       "properties": {
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "privileges": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "region": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "risk_level": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "risk_level_id": {
+       "type": "integer"
+      },
+      "risk_score": {
+       "type": "integer"
+      },
+      "subnet": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "subnet_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type_id": {
+       "type": "integer"
+      },
+      "udid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_alt": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "vendor_name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "vlan_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "vpc_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "zone": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "disposition": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "disposition_id": {
+     "type": "integer"
+    },
+    "duration": {
+     "type": "long"
+    },
+    "end_time": {
+     "type": "date",
+     "format": "epoch_millis"
+    },
+    "end_time_dt": {
+     "type": "date"
+    },
+    "enrichments": {
+     "properties": {
+      "created_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "created_time_dt": {
+       "type": "date"
+      },
+      "data": {
+       "type": "flat_object"
+      },
+      "desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "provider": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "reputation": {
+       "properties": {
+        "base_score": {
+         "type": "float"
+        },
+        "provider": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "score": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "score_id": {
+         "type": "integer"
+        }
+       }
+      },
+      "short_desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "src_url": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "value": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "firewall_rule": {
+     "properties": {
+      "category": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "condition": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "duration": {
+       "type": "long"
+      },
+      "match_details": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "match_location": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "rate_limit": {
+       "type": "integer"
+      },
+      "sensitivity": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "group": {
+     "properties": {
+      "desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "domain": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "privileges": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_alt": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      }
+     }
+    },
+    "http_request": {
+     "properties": {
+      "args": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "body_length": {
+       "type": "integer"
+      },
+      "http_headers": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "http_method": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "length": {
+       "type": "integer"
+      },
+      "referrer": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "url": {
+       "properties": {
+        "categories": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "category_ids": {
+         "type": "integer"
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "hostname": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "path": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "port": {
+         "type": "integer"
+        },
+        "query_string": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "resource_type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "scheme": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "subdomain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "url_string": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "user_agent": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "x_forwarded_for": {
+       "type": "ip"
+      }
+     }
+    },
+    "http_response": {
+     "properties": {
+      "body_length": {
+       "type": "integer"
+      },
+      "code": {
+       "type": "integer"
+      },
+      "content_type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "http_headers": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "latency": {
+       "type": "integer"
+      },
+      "length": {
+       "type": "integer"
+      },
+      "status": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "iam_roles": {
+     "properties": {
+      "account": {
+       "properties": {
+        "is_disabled": {
+         "type": "boolean"
+        },
+        "is_locked": {
+         "type": "boolean"
+        },
+        "is_on_premises_sync_enabled": {
+         "type": "boolean"
+        },
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "policies": {
+       "properties": {
+        "data": {
+         "type": "flat_object"
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "group": {
+         "type": "flat_object"
+        },
+        "is_applied": {
+         "type": "boolean"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "privileges": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "programmatic_credentials": {
+       "properties": {
+        "last_used_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "last_used_time_dt": {
+         "type": "date"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "resources": {
+       "properties": {
+        "agent_list": {
+         "type": "flat_object"
+        },
+        "cloud_partition": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "criticality": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "criticality_id": {
+         "type": "integer"
+        },
+        "data": {
+         "type": "flat_object"
+        },
+        "data_classifications": {
+         "type": "flat_object"
+        },
+        "device": {
+         "type": "flat_object"
+        },
+        "group": {
+         "type": "flat_object"
+        },
+        "hostname": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ip": {
+         "type": "ip"
+        },
+        "is_backed_up": {
+         "type": "boolean"
+        },
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "modified_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "modified_time_dt": {
+         "type": "date"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "namespace": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "owner": {
+         "type": "flat_object"
+        },
+        "provider": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "region": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "resource_relationship": {
+         "type": "flat_object"
+        },
+        "role": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "role_id": {
+         "type": "integer"
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "user": {
+         "type": "flat_object"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "zone": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "session": {
+       "properties": {
+        "count": {
+         "type": "integer"
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "credential_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "expiration_reason": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "expiration_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "expiration_time_dt": {
+         "type": "date"
+        },
+        "is_elevated": {
+         "type": "boolean"
+        },
+        "is_mfa": {
+         "type": "boolean"
+        },
+        "is_remote": {
+         "type": "boolean"
+        },
+        "is_vpn": {
+         "type": "boolean"
+        },
+        "issuer": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "terminal": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uuid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_alt": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      }
+     }
+    },
+    "is_alert": {
+     "type": "boolean"
+    },
+    "malware": {
+     "properties": {
+      "classification_ids": {
+       "type": "integer"
+      },
+      "classifications": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "cves": {
+       "properties": {
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "cvss": {
+         "type": "flat_object"
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "epss": {
+         "type": "flat_object"
+        },
+        "modified_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "modified_time_dt": {
+         "type": "date"
+        },
+        "product": {
+         "type": "flat_object"
+        },
+        "references": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "related_cwes": {
+         "type": "flat_object"
+        },
+        "title": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "files": {
+       "properties": {
+        "accessed_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "accessed_time_dt": {
+         "type": "date"
+        },
+        "accessor": {
+         "type": "flat_object"
+        },
+        "attributes": {
+         "type": "integer"
+        },
+        "company_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "confidentiality": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "confidentiality_id": {
+         "type": "integer"
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "creator": {
+         "type": "flat_object"
+        },
+        "data_classifications": {
+         "type": "flat_object"
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "download_info": {
+         "type": "flat_object"
+        },
+        "drive_type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "drive_type_id": {
+         "type": "integer"
+        },
+        "encryption_details": {
+         "type": "flat_object"
+        },
+        "ext": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "hashes": {
+         "type": "flat_object"
+        },
+        "imported_symbols": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "internal_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "is_deleted": {
+         "type": "boolean"
+        },
+        "is_encrypted": {
+         "type": "boolean"
+        },
+        "is_hidden": {
+         "type": "boolean"
+        },
+        "is_public": {
+         "type": "boolean"
+        },
+        "is_readonly": {
+         "type": "boolean"
+        },
+        "is_system": {
+         "type": "boolean"
+        },
+        "mime_type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "modified_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "modified_time_dt": {
+         "type": "date"
+        },
+        "modifier": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "owner": {
+         "type": "flat_object"
+        },
+        "parent_folder": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "path": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "product": {
+         "type": "flat_object"
+        },
+        "security_descriptor": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "shannon_entropy": {
+         "type": "float"
+        },
+        "signatures": {
+         "type": "flat_object"
+        },
+        "size": {
+         "type": "long"
+        },
+        "storage_class": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "uri": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "url": {
+         "type": "flat_object"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "volume": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "xattributes": {
+         "type": "flat_object"
+        }
+       }
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "num_infected": {
+       "type": "integer"
+      },
+      "provider": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "severity": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "severity_id": {
+       "type": "integer"
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      }
+     }
+    },
+    "malware_scan_info": {
+     "properties": {
+      "end_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "end_time_dt": {
+       "type": "date"
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "num_files": {
+       "type": "integer"
+      },
+      "num_infected": {
+       "type": "integer"
+      },
+      "num_volumes": {
+       "type": "integer"
+      },
+      "size": {
+       "type": "long"
+      },
+      "start_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "start_time_dt": {
+       "type": "date"
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type_id": {
+       "type": "integer"
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "unique_malware_count": {
+       "type": "integer"
+      }
+     }
+    },
+    "message": {
+     "type": "text",
+     "fields": {
+      "keyword": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "message_context": {
+     "properties": {
+      "ai_role": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "ai_role_id": {
+       "type": "integer"
+      },
+      "application": {
+       "properties": {
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "criticality": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "criticality_id": {
+         "type": "integer"
+        },
+        "data": {
+         "type": "flat_object"
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "first_seen_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "first_seen_time_dt": {
+         "type": "date"
+        },
+        "group": {
+         "type": "flat_object"
+        },
+        "hostname": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "last_seen_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "last_seen_time_dt": {
+         "type": "date"
+        },
+        "modified_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "modified_time_dt": {
+         "type": "date"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "owner": {
+         "type": "flat_object"
+        },
+        "product": {
+         "type": "flat_object"
+        },
+        "region": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "resource_relationship": {
+         "type": "flat_object"
+        },
+        "risk_level": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "risk_level_id": {
+         "type": "integer"
+        },
+        "risk_score": {
+         "type": "integer"
+        },
+        "sbom": {
+         "type": "flat_object"
+        },
+        "src_url": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "url": {
+         "type": "flat_object"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "completion_tokens": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "prompt_text": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "prompt_tokens": {
+       "type": "integer"
+      },
+      "response_text": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "service": {
+       "properties": {
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "total_tokens": {
+       "type": "integer"
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      }
+     }
+    },
+    "metadata": {
+     "properties": {
+      "correlation_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "data_classifications": {
+       "properties": {
+        "category": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "category_id": {
+         "type": "integer"
+        },
+        "classifier_details": {
+         "type": "flat_object"
+        },
+        "confidentiality": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "confidentiality_id": {
+         "type": "integer"
+        },
+        "discovery_details": {
+         "type": "flat_object"
+        },
+        "policy": {
+         "type": "flat_object"
+        },
+        "size": {
+         "type": "long"
+        },
+        "src_url": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "status": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "status_details": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "status_id": {
+         "type": "integer"
+        },
+        "total": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "debug": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "event_code": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "extensions": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "is_truncated": {
+       "type": "boolean"
+      },
+      "labels": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "log_facility": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "log_facility_id": {
+       "type": "integer"
+      },
+      "log_format": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "log_level": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "log_name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "log_provider": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "log_source": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "log_version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "logged_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "logged_time_dt": {
+       "type": "date"
+      },
+      "loggers": {
+       "properties": {
+        "device": {
+         "type": "flat_object"
+        },
+        "event_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "is_truncated": {
+         "type": "boolean"
+        },
+        "log_facility": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "log_facility_id": {
+         "type": "integer"
+        },
+        "log_format": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "log_level": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "log_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "log_provider": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "log_version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "logged_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "logged_time_dt": {
+         "type": "date"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "product": {
+         "type": "flat_object"
+        },
+        "received_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "received_time_dt": {
+         "type": "date"
+        },
+        "transmit_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "transmit_time_dt": {
+         "type": "date"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "untruncated_size": {
+         "type": "integer"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "modified_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "modified_time_dt": {
+       "type": "date"
+      },
+      "original_event_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "original_time": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "processed_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "processed_time_dt": {
+       "type": "date"
+      },
+      "product": {
+       "properties": {
+        "cpe_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "data_classifications": {
+         "type": "flat_object"
+        },
+        "feature": {
+         "type": "flat_object"
+        },
+        "lang": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "path": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "url_string": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vendor_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "profiles": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "received_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "received_time_dt": {
+       "type": "date"
+      },
+      "reporter": {
+       "properties": {
+        "hostname": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ip": {
+         "type": "ip"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "org": {
+         "type": "flat_object"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "sequence": {
+       "type": "integer"
+      },
+      "source": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "tags": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "values": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "tenant_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "total_queued_duration": {
+       "properties": {
+        "duration": {
+         "type": "long"
+        },
+        "duration_days": {
+         "type": "integer"
+        },
+        "duration_hours": {
+         "type": "integer"
+        },
+        "duration_mins": {
+         "type": "integer"
+        },
+        "duration_months": {
+         "type": "integer"
+        },
+        "duration_secs": {
+         "type": "integer"
+        },
+        "duration_weeks": {
+         "type": "integer"
+        },
+        "duration_years": {
+         "type": "integer"
+        },
+        "end_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "end_time_dt": {
+         "type": "date"
+        },
+        "start_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "start_time_dt": {
+         "type": "date"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        }
+       }
+      },
+      "transformation_info_list": {
+       "properties": {
+        "lang": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "product": {
+         "type": "flat_object"
+        },
+        "time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "time_dt": {
+         "type": "date"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "url_string": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "transmit_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "transmit_time_dt": {
+       "type": "date"
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "untruncated_size": {
+       "type": "integer"
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "observables": {
+     "properties": {
+      "event_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "reputation": {
+       "properties": {
+        "base_score": {
+         "type": "float"
+        },
+        "provider": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "score": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "score_id": {
+         "type": "integer"
+        }
+       }
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type_id": {
+       "type": "integer"
+      },
+      "type_uid": {
+       "type": "long"
+      },
+      "value": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "osint": {
+     "properties": {
+      "answers": {
+       "properties": {
+        "class": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "hostname": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "rdata": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ttl": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "attacks": {
+       "properties": {
+        "mitigation": {
+         "type": "flat_object"
+        },
+        "sub_technique": {
+         "type": "flat_object"
+        },
+        "tactic": {
+         "type": "flat_object"
+        },
+        "technique": {
+         "type": "flat_object"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "autonomous_system": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "number": {
+         "type": "integer"
+        }
+       }
+      },
+      "campaign": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "category": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "comment": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "confidence": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "confidence_id": {
+       "type": "integer"
+      },
+      "created_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "created_time_dt": {
+       "type": "date"
+      },
+      "creator": {
+       "properties": {
+        "account": {
+         "type": "flat_object"
+        },
+        "display_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "email_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "forward_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "full_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "groups": {
+         "type": "flat_object"
+        },
+        "has_mfa": {
+         "type": "boolean"
+        },
+        "ldap_person": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "org": {
+         "type": "flat_object"
+        },
+        "phone_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "programmatic_credentials": {
+         "type": "flat_object"
+        },
+        "risk_level": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "risk_level_id": {
+         "type": "integer"
+        },
+        "risk_score": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "detection_pattern": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "detection_pattern_type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "detection_pattern_type_id": {
+       "type": "integer"
+      },
+      "email": {
+       "properties": {
+        "bcc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "bcc_mailboxes": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cc_mailboxes": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "data_classifications": {
+         "type": "flat_object"
+        },
+        "delivered_to_list": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "files": {
+         "type": "flat_object"
+        },
+        "from": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "from_list": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "from_mailbox": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "from_mailboxes": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "http_headers": {
+         "type": "flat_object"
+        },
+        "is_read": {
+         "type": "boolean"
+        },
+        "message_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "raw_header": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "reply_to_list": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "reply_to_mailboxes": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "return_path": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "sender": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "sender_mailbox": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "size": {
+         "type": "long"
+        },
+        "subject": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "to": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "to_mailboxes": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "urls": {
+         "type": "flat_object"
+        },
+        "x_originating_ip": {
+         "type": "ip"
+        }
+       }
+      },
+      "email_auth": {
+       "properties": {
+        "dkim": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "dkim_domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "dkim_signature": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "dmarc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "dmarc_override": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "dmarc_policy": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "spf": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "expiration_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "expiration_time_dt": {
+       "type": "date"
+      },
+      "external_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "file": {
+       "properties": {
+        "accessed_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "accessed_time_dt": {
+         "type": "date"
+        },
+        "accessor": {
+         "type": "flat_object"
+        },
+        "attributes": {
+         "type": "integer"
+        },
+        "company_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "confidentiality": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "confidentiality_id": {
+         "type": "integer"
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "creator": {
+         "type": "flat_object"
+        },
+        "data_classifications": {
+         "type": "flat_object"
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "download_info": {
+         "type": "flat_object"
+        },
+        "drive_type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "drive_type_id": {
+         "type": "integer"
+        },
+        "encryption_details": {
+         "type": "flat_object"
+        },
+        "ext": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "hashes": {
+         "type": "flat_object"
+        },
+        "imported_symbols": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "internal_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "is_deleted": {
+         "type": "boolean"
+        },
+        "is_encrypted": {
+         "type": "boolean"
+        },
+        "is_hidden": {
+         "type": "boolean"
+        },
+        "is_public": {
+         "type": "boolean"
+        },
+        "is_readonly": {
+         "type": "boolean"
+        },
+        "is_system": {
+         "type": "boolean"
+        },
+        "mime_type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "modified_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "modified_time_dt": {
+         "type": "date"
+        },
+        "modifier": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "owner": {
+         "type": "flat_object"
+        },
+        "parent_folder": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "path": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "product": {
+         "type": "flat_object"
+        },
+        "security_descriptor": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "shannon_entropy": {
+         "type": "float"
+        },
+        "signatures": {
+         "type": "flat_object"
+        },
+        "size": {
+         "type": "long"
+        },
+        "storage_class": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "uri": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "url": {
+         "type": "flat_object"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "volume": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "xattributes": {
+         "type": "flat_object"
+        }
+       }
+      },
+      "intrusion_sets": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "kill_chain": {
+       "properties": {
+        "phase": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "phase_id": {
+         "type": "integer"
+        }
+       }
+      },
+      "labels": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "location": {
+       "properties": {
+        "aerial_height": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "city": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "continent": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "country": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "geodetic_altitude": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "geodetic_vertical_accuracy": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "geohash": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "horizontal_accuracy": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "is_on_premises": {
+         "type": "boolean"
+        },
+        "lat": {
+         "type": "float"
+        },
+        "long": {
+         "type": "float"
+        },
+        "physical_site": {
+         "type": "flat_object"
+        },
+        "postal_code": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "pressure_altitude": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "provider": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "region": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "malware": {
+       "properties": {
+        "classification_ids": {
+         "type": "integer"
+        },
+        "classifications": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cves": {
+         "type": "flat_object"
+        },
+        "files": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "num_infected": {
+         "type": "integer"
+        },
+        "provider": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "severity": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "severity_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "modified_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "modified_time_dt": {
+       "type": "date"
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "references": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "related_analytics": {
+       "properties": {
+        "algorithm": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "category": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "sensor_info_list": {
+         "type": "flat_object"
+        },
+        "state": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "state_id": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "reputation": {
+       "properties": {
+        "base_score": {
+         "type": "float"
+        },
+        "provider": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "score": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "score_id": {
+         "type": "integer"
+        }
+       }
+      },
+      "risk_score": {
+       "type": "integer"
+      },
+      "script": {
+       "properties": {
+        "file": {
+         "type": "flat_object"
+        },
+        "hashes": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "parent_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "script_content": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "severity": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "severity_id": {
+       "type": "integer"
+      },
+      "signatures": {
+       "properties": {
+        "algorithm": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "algorithm_id": {
+         "type": "integer"
+        },
+        "certificate": {
+         "type": "flat_object"
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "developer_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "digest": {
+         "type": "flat_object"
+        },
+        "serialization": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "serialization_id": {
+         "type": "integer"
+        },
+        "state": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "state_id": {
+         "type": "integer"
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "src_url": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "subdomains": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "subnet": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "threat_actor": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        }
+       }
+      },
+      "tlp": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type_id": {
+       "type": "integer"
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uploaded_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "uploaded_time_dt": {
+       "type": "date"
+      },
+      "value": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "vendor_name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "vulnerabilities": {
+       "properties": {
+        "advisory": {
+         "type": "flat_object"
+        },
+        "affected_code": {
+         "type": "flat_object"
+        },
+        "affected_packages": {
+         "type": "flat_object"
+        },
+        "category": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cve": {
+         "type": "flat_object"
+        },
+        "cwe": {
+         "type": "flat_object"
+        },
+        "dependency_chain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "exploit_last_seen_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "exploit_last_seen_time_dt": {
+         "type": "date"
+        },
+        "exploit_ref_url": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "exploit_requirement": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "exploit_type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "first_seen_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "first_seen_time_dt": {
+         "type": "date"
+        },
+        "fix_coverage": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "fix_coverage_id": {
+         "type": "integer"
+        },
+        "is_exploit_available": {
+         "type": "boolean"
+        },
+        "is_fix_available": {
+         "type": "boolean"
+        },
+        "last_seen_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "last_seen_time_dt": {
+         "type": "date"
+        },
+        "references": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "related_vulnerabilities": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "remediation": {
+         "type": "flat_object"
+        },
+        "severity": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "title": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vendor_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "whois": {
+       "properties": {
+        "autonomous_system": {
+         "type": "flat_object"
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "dnssec_status": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "dnssec_status_id": {
+         "type": "integer"
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain_contacts": {
+         "type": "flat_object"
+        },
+        "email_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "isp": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "isp_org": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "last_seen_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "last_seen_time_dt": {
+         "type": "date"
+        },
+        "name_servers": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "phone_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "registrar": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "status": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "subdomains": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "subnet": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      }
+     }
+    },
+    "physical_site": {
+     "properties": {
+      "building": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "floor": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "site_zone": {
+       "properties": {
+        "is_armed": {
+         "type": "boolean"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      }
+     }
+    },
+    "policies": {
+     "properties": {
+      "data": {
+       "type": "flat_object"
+      },
+      "desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "group": {
+       "properties": {
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "privileges": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "is_applied": {
+       "type": "boolean"
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "policy": {
+     "properties": {
+      "data": {
+       "type": "flat_object"
+      },
+      "desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "group": {
+       "properties": {
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "privileges": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "is_applied": {
+       "type": "boolean"
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "privileges": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "raw_data": {
+     "type": "text"
+    },
+    "raw_data_hash": {
+     "properties": {
+      "algorithm": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "algorithm_id": {
+       "type": "integer"
+      },
+      "encoding": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "encoding_id": {
+       "type": "integer"
+      },
+      "serialization": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "serialization_id": {
+       "type": "integer"
+      },
+      "value": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "raw_data_size": {
+     "type": "long"
+    },
+    "resources": {
+     "properties": {
+      "agent_list": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "policies": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vendor_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "cloud_partition": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "created_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "created_time_dt": {
+       "type": "date"
+      },
+      "criticality": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "criticality_id": {
+       "type": "integer"
+      },
+      "data": {
+       "type": "flat_object"
+      },
+      "data_classifications": {
+       "properties": {
+        "category": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "category_id": {
+         "type": "integer"
+        },
+        "classifier_details": {
+         "type": "flat_object"
+        },
+        "confidentiality": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "confidentiality_id": {
+         "type": "integer"
+        },
+        "discovery_details": {
+         "type": "flat_object"
+        },
+        "policy": {
+         "type": "flat_object"
+        },
+        "size": {
+         "type": "long"
+        },
+        "src_url": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "status": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "status_details": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "status_id": {
+         "type": "integer"
+        },
+        "total": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "device": {
+       "properties": {
+        "agent_list": {
+         "type": "flat_object"
+        },
+        "autoscale_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "boot_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "boot_time_dt": {
+         "type": "date"
+        },
+        "boot_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "container": {
+         "type": "flat_object"
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "eid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "first_seen_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "first_seen_time_dt": {
+         "type": "date"
+        },
+        "groups": {
+         "type": "flat_object"
+        },
+        "hostname": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "hw_info": {
+         "type": "flat_object"
+        },
+        "hypervisor": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "iccid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "image": {
+         "type": "flat_object"
+        },
+        "imei_list": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "instance_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "interface_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "interface_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ip": {
+         "type": "ip"
+        },
+        "is_backed_up": {
+         "type": "boolean"
+        },
+        "is_compliant": {
+         "type": "boolean"
+        },
+        "is_managed": {
+         "type": "boolean"
+        },
+        "is_mobile_account_active": {
+         "type": "boolean"
+        },
+        "is_personal": {
+         "type": "boolean"
+        },
+        "is_shared": {
+         "type": "boolean"
+        },
+        "is_supervised": {
+         "type": "boolean"
+        },
+        "is_trusted": {
+         "type": "boolean"
+        },
+        "last_seen_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "last_seen_time_dt": {
+         "type": "date"
+        },
+        "location": {
+         "type": "flat_object"
+        },
+        "mac": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "mac_vendor": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "meid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "model": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "modified_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "modified_time_dt": {
+         "type": "date"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "namespace_pid": {
+         "type": "integer"
+        },
+        "network_interfaces": {
+         "type": "flat_object"
+        },
+        "org": {
+         "type": "flat_object"
+        },
+        "os": {
+         "type": "flat_object"
+        },
+        "os_machine_uuid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "owner": {
+         "type": "flat_object"
+        },
+        "peripheral_devices": {
+         "type": "flat_object"
+        },
+        "pool": {
+         "type": "flat_object"
+        },
+        "region": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "risk_level": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "risk_level_id": {
+         "type": "integer"
+        },
+        "risk_score": {
+         "type": "integer"
+        },
+        "subnet": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "subnet_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "udid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "vendor_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vlan_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vpc_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "zone": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "group": {
+       "properties": {
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "privileges": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "hostname": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "ip": {
+       "type": "ip"
+      },
+      "is_backed_up": {
+       "type": "boolean"
+      },
+      "labels": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "modified_time": {
+       "type": "date",
+       "format": "epoch_millis"
+      },
+      "modified_time_dt": {
+       "type": "date"
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "namespace": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "owner": {
+       "properties": {
+        "account": {
+         "type": "flat_object"
+        },
+        "display_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "email_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "forward_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "full_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "groups": {
+         "type": "flat_object"
+        },
+        "has_mfa": {
+         "type": "boolean"
+        },
+        "ldap_person": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "org": {
+         "type": "flat_object"
+        },
+        "phone_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "programmatic_credentials": {
+         "type": "flat_object"
+        },
+        "risk_level": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "risk_level_id": {
+         "type": "integer"
+        },
+        "risk_score": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "provider": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "region": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "resource_relationship": {
+       "properties": {
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "edges": {
+         "type": "flat_object"
+        },
+        "is_directed": {
+         "type": "boolean"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "nodes": {
+         "type": "flat_object"
+        },
+        "query_language": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "query_language_id": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "role": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "role_id": {
+       "type": "integer"
+      },
+      "tags": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "values": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_alt": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "user": {
+       "properties": {
+        "account": {
+         "type": "flat_object"
+        },
+        "display_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "email_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "forward_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "full_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "groups": {
+         "type": "flat_object"
+        },
+        "has_mfa": {
+         "type": "boolean"
+        },
+        "ldap_person": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "org": {
+         "type": "flat_object"
+        },
+        "phone_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "programmatic_credentials": {
+         "type": "flat_object"
+        },
+        "risk_level": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "risk_level_id": {
+         "type": "integer"
+        },
+        "risk_score": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "zone": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "risk_details": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "risk_level": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "risk_level_id": {
+     "type": "integer"
+    },
+    "risk_score": {
+     "type": "integer"
+    },
+    "severity": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "severity_id": {
+     "type": "integer"
+    },
+    "src_endpoint": {
+     "properties": {
+      "agent_list": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "policies": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vendor_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "autonomous_system": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "number": {
+         "type": "integer"
+        }
+       }
+      },
+      "container": {
+       "properties": {
+        "hash": {
+         "type": "flat_object"
+        },
+        "image": {
+         "type": "flat_object"
+        },
+        "is_privileged": {
+         "type": "boolean"
+        },
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "network_driver": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "orchestrator": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "pod_uuid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "runtime": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "size": {
+         "type": "long"
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "domain": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "fingerprints": {
+       "properties": {
+        "algorithm": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "algorithm_id": {
+         "type": "integer"
+        },
+        "encoding": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "encoding_id": {
+         "type": "integer"
+        },
+        "serialization": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "serialization_id": {
+         "type": "integer"
+        },
+        "value": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "hostname": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "hw_info": {
+       "properties": {
+        "bios_date": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "bios_manufacturer": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "bios_ver": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "chassis": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cores": {
+         "type": "integer"
+        },
+        "cpu_count": {
+         "type": "integer"
+        },
+        "cpu_info_list": {
+         "type": "flat_object"
+        },
+        "desktop_display": {
+         "type": "flat_object"
+        },
+        "gpu_count": {
+         "type": "integer"
+        },
+        "gpu_info_list": {
+         "type": "flat_object"
+        },
+        "keyboard_info": {
+         "type": "flat_object"
+        },
+        "ram_size": {
+         "type": "integer"
+        },
+        "serial_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uuid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vendor_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "instance_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "interface_name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "interface_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "intermediate_ips": {
+       "type": "ip"
+      },
+      "ip": {
+       "type": "ip"
+      },
+      "isp": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "isp_org": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "location": {
+       "properties": {
+        "aerial_height": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "city": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "continent": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "country": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "geodetic_altitude": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "geodetic_vertical_accuracy": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "geohash": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "horizontal_accuracy": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "is_on_premises": {
+         "type": "boolean"
+        },
+        "lat": {
+         "type": "float"
+        },
+        "long": {
+         "type": "float"
+        },
+        "physical_site": {
+         "type": "flat_object"
+        },
+        "postal_code": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "pressure_altitude": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "provider": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "region": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "mac": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "mac_vendor": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "namespace_pid": {
+       "type": "integer"
+      },
+      "network_scope": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "network_scope_id": {
+       "type": "integer"
+      },
+      "os": {
+       "properties": {
+        "build": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "country": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cpe_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "cpu_bits": {
+         "type": "integer"
+        },
+        "edition": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "kernel_release": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "lang": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "sp_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "sp_ver": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "version": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "owner": {
+       "properties": {
+        "account": {
+         "type": "flat_object"
+        },
+        "display_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "email_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "forward_addr": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "full_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "groups": {
+         "type": "flat_object"
+        },
+        "has_mfa": {
+         "type": "boolean"
+        },
+        "ldap_person": {
+         "type": "flat_object"
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "org": {
+         "type": "flat_object"
+        },
+        "phone_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "programmatic_credentials": {
+         "type": "flat_object"
+        },
+        "risk_level": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "risk_level_id": {
+         "type": "integer"
+        },
+        "risk_score": {
+         "type": "integer"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "pool": {
+       "properties": {
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "privileges": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "port": {
+       "type": "integer"
+      },
+      "proxy_endpoint": {
+       "properties": {
+        "agent_list": {
+         "type": "flat_object"
+        },
+        "autonomous_system": {
+         "type": "flat_object"
+        },
+        "container": {
+         "type": "flat_object"
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "fingerprints": {
+         "type": "flat_object"
+        },
+        "hostname": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "hw_info": {
+         "type": "flat_object"
+        },
+        "instance_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "interface_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "interface_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "intermediate_ips": {
+         "type": "ip"
+        },
+        "ip": {
+         "type": "ip"
+        },
+        "isp": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "isp_org": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "location": {
+         "type": "flat_object"
+        },
+        "mac": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "mac_vendor": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "namespace_pid": {
+         "type": "integer"
+        },
+        "network_scope": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "network_scope_id": {
+         "type": "integer"
+        },
+        "os": {
+         "type": "flat_object"
+        },
+        "owner": {
+         "type": "flat_object"
+        },
+        "pool": {
+         "type": "flat_object"
+        },
+        "port": {
+         "type": "integer"
+        },
+        "proxy_endpoint": {
+         "type": "flat_object"
+        },
+        "subnet_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "svc_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        },
+        "vlan_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "vpc_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "wifi": {
+         "type": "flat_object"
+        },
+        "zone": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "subnet_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "svc_name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type_id": {
+       "type": "integer"
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      },
+      "vlan_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "vpc_uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "wifi": {
+       "properties": {
+        "access_point_status": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "access_point_status_id": {
+         "type": "integer"
+        },
+        "band": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "band_id": {
+         "type": "integer"
+        },
+        "bssid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "channel_number": {
+         "type": "integer"
+        },
+        "cipher": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "data_rate": {
+         "type": "float"
+        },
+        "is_access_point_on_wired_network": {
+         "type": "boolean"
+        },
+        "noise_floor": {
+         "type": "integer"
+        },
+        "rssi": {
+         "type": "integer"
+        },
+        "security_protocol": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "security_protocol_id": {
+         "type": "integer"
+        },
+        "signal_noise_ratio": {
+         "type": "integer"
+        },
+        "signal_strength": {
+         "type": "integer"
+        },
+        "ssid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "standard": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "zone": {
+       "type": "keyword",
+       "ignore_above": 1024
+      }
+     }
+    },
+    "start_time": {
+     "type": "date",
+     "format": "epoch_millis"
+    },
+    "start_time_dt": {
+     "type": "date"
+    },
+    "status": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "status_code": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "status_detail": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "status_id": {
+     "type": "integer"
+    },
+    "subgroup": {
+     "properties": {
+      "desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "domain": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "privileges": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_alt": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      }
+     }
+    },
+    "time": {
+     "type": "date",
+     "format": "epoch_millis"
+    },
+    "time_dt": {
+     "type": "date"
+    },
+    "timezone_offset": {
+     "type": "integer"
+    },
+    "type_name": {
+     "type": "keyword",
+     "ignore_above": 1024
+    },
+    "type_uid": {
+     "type": "long"
+    },
+    "unmapped": {
+     "type": "flat_object"
+    },
+    "updated_group": {
+     "properties": {
+      "desc": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "domain": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "privileges": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_alt": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      }
+     }
+    },
+    "users": {
+     "properties": {
+      "account": {
+       "properties": {
+        "is_disabled": {
+         "type": "boolean"
+        },
+        "is_locked": {
+         "type": "boolean"
+        },
+        "is_on_premises_sync_enabled": {
+         "type": "boolean"
+        },
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type_id": {
+         "type": "integer"
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "display_name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "domain": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "email_addr": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "forward_addr": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "full_name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "groups": {
+       "properties": {
+        "desc": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "domain": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "privileges": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_alt": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "has_mfa": {
+       "type": "boolean"
+      },
+      "ldap_person": {
+       "properties": {
+        "cost_center": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "created_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "created_time_dt": {
+         "type": "date"
+        },
+        "deleted_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "deleted_time_dt": {
+         "type": "date"
+        },
+        "department": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "display_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "email_addrs": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "employee_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "given_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "hire_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "hire_time_dt": {
+         "type": "date"
+        },
+        "job_title": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "labels": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "last_login_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "last_login_time_dt": {
+         "type": "date"
+        },
+        "ldap_cn": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ldap_dn": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "leave_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "leave_time_dt": {
+         "type": "date"
+        },
+        "location": {
+         "type": "flat_object"
+        },
+        "manager": {
+         "type": "flat_object"
+        },
+        "modified_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "modified_time_dt": {
+         "type": "date"
+        },
+        "office_location": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "phone_number": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "surname": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "tags": {
+         "type": "flat_object"
+        }
+       }
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "org": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ou_name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "ou_uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid_numeric": {
+         "type": "long"
+        }
+       }
+      },
+      "phone_number": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "programmatic_credentials": {
+       "properties": {
+        "last_used_time": {
+         "type": "date",
+         "format": "epoch_millis"
+        },
+        "last_used_time_dt": {
+         "type": "date"
+        },
+        "type": {
+         "type": "keyword",
+         "ignore_above": 1024
+        },
+        "uid": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "risk_level": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "risk_level_id": {
+       "type": "integer"
+      },
+      "risk_score": {
+       "type": "integer"
+      },
+      "type": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "type_id": {
+       "type": "integer"
+      },
+      "uid": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_alt": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "uid_numeric": {
+       "type": "long"
+      }
+     }
+    }
+   }
+  }
+ }
+}

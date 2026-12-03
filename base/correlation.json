@@ -1,0 +1,37 @@
+{
+ "host.name": {
+  "otel": "resource.attributes.host.name",
+  "semconv": "host.name",
+  "ocsf": [
+   "device.hostname"
+  ]
+ },
+ "user.name": {
+  "otel": "attributes.user.name",
+  "semconv": "user.name",
+  "ocsf": [
+   "user.name",
+   "actor.user.name"
+  ]
+ },
+ "client.address": {
+  "otel": "attributes.client.address",
+  "semconv": "client.address",
+  "ocsf": [
+   "src_endpoint.ip"
+  ]
+ },
+ "process.pid": {
+  "otel": "attributes.process.pid",
+  "semconv": "process.pid",
+  "ocsf": [
+   "process.pid",
+   "actor.process.pid"
+  ]
+ },
+ "trace_id": {
+  "otel": "traceId",
+  "semconv": null,
+  "ocsf": []
+ }
+}

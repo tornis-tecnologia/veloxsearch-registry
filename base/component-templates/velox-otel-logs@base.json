@@ -1,0 +1,262 @@
+{
+ "_meta": {
+  "generated_by": "scripts/gen_base.py",
+  "semconv": "1.45.0",
+  "dataprepper_template": "2.17.1"
+ },
+ "template": {
+  "mappings": {
+   "date_detection": false,
+   "_source": {
+    "enabled": true
+   },
+   "dynamic_templates": [
+    {
+     "long_resource_attributes": {
+      "mapping": {
+       "type": "long"
+      },
+      "path_match": "resource.attributes.*",
+      "match_mapping_type": "long"
+     }
+    },
+    {
+     "double_resource_attributes": {
+      "mapping": {
+       "type": "double"
+      },
+      "path_match": "resource.attributes.*",
+      "match_mapping_type": "double"
+     }
+    },
+    {
+     "string_resource_attributes": {
+      "mapping": {
+       "type": "keyword",
+       "ignore_above": 256
+      },
+      "path_match": "resource.attributes.*",
+      "match_mapping_type": "string"
+     }
+    },
+    {
+     "long_scope_attributes": {
+      "mapping": {
+       "type": "long"
+      },
+      "path_match": "instrumentationScope.attributes.*",
+      "match_mapping_type": "long"
+     }
+    },
+    {
+     "double_scope_attributes": {
+      "mapping": {
+       "type": "double"
+      },
+      "path_match": "instrumentationScope.attributes.*",
+      "match_mapping_type": "double"
+     }
+    },
+    {
+     "string_scope_attributes": {
+      "mapping": {
+       "type": "keyword",
+       "ignore_above": 256
+      },
+      "path_match": "instrumentationScope.attributes.*",
+      "match_mapping_type": "string"
+     }
+    },
+    {
+     "long_attributes": {
+      "mapping": {
+       "type": "long"
+      },
+      "path_match": "attributes.*",
+      "match_mapping_type": "long"
+     }
+    },
+    {
+     "double_attributes": {
+      "mapping": {
+       "type": "double"
+      },
+      "path_match": "attributes.*",
+      "match_mapping_type": "double"
+     }
+    },
+    {
+     "string_attributes": {
+      "mapping": {
+       "type": "keyword",
+       "ignore_above": 256
+      },
+      "path_match": "attributes.*",
+      "match_mapping_type": "string"
+     }
+    }
+   ],
+   "properties": {
+    "@timestamp": {
+     "type": "date_nanos"
+    },
+    "attributes": {
+     "type": "object",
+     "dynamic": true,
+     "properties": {
+      "user": {
+       "properties": {
+        "name": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "client": {
+       "properties": {
+        "address": {
+         "type": "keyword",
+         "ignore_above": 1024
+        }
+       }
+      },
+      "process": {
+       "properties": {
+        "pid": {
+         "type": "long"
+        }
+       }
+      }
+     }
+    },
+    "body": {
+     "type": "text"
+    },
+    "client": {
+     "properties": {
+      "address": {
+       "type": "alias",
+       "path": "attributes.client.address"
+      }
+     }
+    },
+    "droppedAttributesCount": {
+     "type": "integer"
+    },
+    "eventName": {
+     "type": "keyword",
+     "ignore_above": 256
+    },
+    "flags": {
+     "type": "long"
+    },
+    "host": {
+     "properties": {
+      "name": {
+       "type": "alias",
+       "path": "resource.attributes.host.name"
+      }
+     }
+    },
+    "instrumentationScope": {
+     "properties": {
+      "droppedAttributesCount": {
+       "type": "integer"
+      },
+      "schemaUrl": {
+       "type": "keyword",
+       "ignore_above": 256
+      },
+      "name": {
+       "type": "keyword",
+       "ignore_above": 128
+      },
+      "version": {
+       "type": "keyword",
+       "ignore_above": 64
+      },
+      "attributes": {
+       "type": "object",
+       "dynamic": true
+      }
+     }
+    },
+    "observedTime": {
+     "type": "date_nanos"
+    },
+    "process": {
+     "properties": {
+      "pid": {
+       "type": "alias",
+       "path": "attributes.process.pid"
+      }
+     }
+    },
+    "resource": {
+     "properties": {
+      "droppedAttributesCount": {
+       "type": "integer"
+      },
+      "schemaUrl": {
+       "type": "keyword",
+       "ignore_above": 256
+      },
+      "attributes": {
+       "type": "object",
+       "dynamic": true,
+       "properties": {
+        "host": {
+         "properties": {
+          "name": {
+           "type": "keyword",
+           "ignore_above": 1024
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "schemaUrl": {
+     "type": "keyword",
+     "ignore_above": 256
+    },
+    "severity": {
+     "properties": {
+      "number": {
+       "type": "integer"
+      },
+      "text": {
+       "type": "keyword",
+       "ignore_above": 32
+      }
+     }
+    },
+    "spanId": {
+     "type": "keyword",
+     "ignore_above": 16
+    },
+    "time": {
+     "type": "date_nanos"
+    },
+    "traceId": {
+     "type": "keyword",
+     "ignore_above": 32
+    },
+    "trace_id": {
+     "type": "alias",
+     "path": "traceId"
+    },
+    "user": {
+     "properties": {
+      "name": {
+       "type": "alias",
+       "path": "attributes.user.name"
+      }
+     }
+    }
+   },
+   "dynamic": false
+  }
+ }
+}
