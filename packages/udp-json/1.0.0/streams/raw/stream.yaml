@@ -46,6 +46,7 @@ input:
       key: chunk_size
   - name: workers
     type: integer
+    since: 5.1.0
     default: 1
     group: advanced
     min: 1

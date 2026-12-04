@@ -47,7 +47,7 @@ files:
   - {path: streams/json/index-template.json, sha256: 670463be851b955983bce981857d29bbae099f6cbe4db770f2d54f7f51de929a}
   - {path: streams/json/ingest-pipeline.json, sha256: 9a7ceb70758617b8104e0542734c178c73f8836ad2a3dcbda6aa9600dce15b9a}
   - {path: streams/json/sample-event.json, sha256: aff9b4112f6ea2b35b266a4e2cbe8fb5d17af114defc129823e16c815f20044d}
-  - {path: streams/json/stream.yaml, sha256: 600f65983f468d4de5396ec5136f97150482d2d2bf701c3be21ee70f4a8abddd}
+  - {path: streams/json/stream.yaml, sha256: e2a7731a06c877623cb90726b989cc265d9f9ef34a415f1c799c09f1df994105}
   - {path: streams/json/test/epoch-and-mixed.expected.json, sha256: 14e8a9e4cdf4a605ada0338436e81ff0f19825c193b1422003f1de3c828dace8}
   - {path: streams/json/test/epoch-and-mixed.in.json, sha256: 56af41510e797c969d3b5bd7cb16a444cab3a7099a62ce0f71a563a06f5e5e87}
   - {path: streams/json/test/timestamps.expected.json, sha256: f358960a6e12dee296e56c9c3cbf107410a1b0f6a33ed08287025d1e81f1985b}
@@ -55,7 +55,7 @@ files:
   - {path: streams/raw/index-template.json, sha256: d17a580a84ef35a73c04677167c3cafe7ea2609ed65fe2ced5e81e5aaf7c25e9}
   - {path: streams/raw/ingest-pipeline.json, sha256: 493a18feaa9f8322b1d6b37a6465ee3df3dcaec174630681fa103afd766c1611}
   - {path: streams/raw/sample-event.json, sha256: 27b1d6e192f9cc83edfa96ae1b4286a56a7b6947b02269f36f0fd62737aaf300}
-  - {path: streams/raw/stream.yaml, sha256: 4998b482e8f864004a945c0d0b26d35a336c4f4dee033175a4392ad5b021b334}
+  - {path: streams/raw/stream.yaml, sha256: f2345724efaff6e5052952bf90e9f4193789cc2d68758268bb509b8d252f5786}
   - {path: streams/raw/test/lines.expected.json, sha256: 766b90757b2a0afaab702d0e62422158f60fdbb165fc5124ceb31b4ef1cdb27d}
   - {path: streams/raw/test/lines.log, sha256: dd543409a5a956291af1ca90a4e26d43cc77433c8f57fd5a99146b8c0a31fc87}
 
@@ -63,4 +63,4 @@ files:
 signature:
   algorithm: ed25519
   key_id: velox-registry-2026-10
-  value: uhUt3UqF98pyTzFnnt7/e+uTn/KLB67bKJ1c5lIoye8gcsjZVhXTeSBw8M4d0rpZEvxm4Nl9rkG83woOruDXCg==
+  value: xrukfB9n3Lr5f9ncFKlmbZz+99r5FDHFVBkvvAvvxQASsJLe1XhJuExFgJ01bqId3dOy7yxgRTZyxMH6WmajBA==

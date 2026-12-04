@@ -48,7 +48,7 @@ files:
   - {path: streams/json/index-template.json, sha256: 670463be851b955983bce981857d29bbae099f6cbe4db770f2d54f7f51de929a}
   - {path: streams/json/ingest-pipeline.json, sha256: 44364b75b4dae81c601535606e0cb30c24d4cbb20bce52532f638ae29592e372}
   - {path: streams/json/sample-event.json, sha256: 06f2cb28c0b0970325df3d70de6f4f3c20f0323788f8df477090e1b14b49352e}
-  - {path: streams/json/stream.yaml, sha256: 265c78f21ec030c1f298518fa3f202a2e1229943c0ce8d1eb2c2ff7cead35f26}
+  - {path: streams/json/stream.yaml, sha256: 38d05efdb7d037fd4ed4069ff8162efe2af0d18f5aa1b869d395178e6b02f701}
   - {path: streams/json/test/epoch-and-mixed.expected.json, sha256: 14e8a9e4cdf4a605ada0338436e81ff0f19825c193b1422003f1de3c828dace8}
   - {path: streams/json/test/epoch-and-mixed.in.json, sha256: 56af41510e797c969d3b5bd7cb16a444cab3a7099a62ce0f71a563a06f5e5e87}
   - {path: streams/json/test/timestamps.expected.json, sha256: f358960a6e12dee296e56c9c3cbf107410a1b0f6a33ed08287025d1e81f1985b}
@@ -56,7 +56,7 @@ files:
   - {path: streams/raw/index-template.json, sha256: d17a580a84ef35a73c04677167c3cafe7ea2609ed65fe2ced5e81e5aaf7c25e9}
   - {path: streams/raw/ingest-pipeline.json, sha256: 493a18feaa9f8322b1d6b37a6465ee3df3dcaec174630681fa103afd766c1611}
   - {path: streams/raw/sample-event.json, sha256: 8aad8abb289e51e13543bbeee9311bb9e752fbcbb57329368e9a8d80c32aa770}
-  - {path: streams/raw/stream.yaml, sha256: 647b39818effc9d8dd33110f1fe9aa2ff69f9403db30fa79e7805068a0598063}
+  - {path: streams/raw/stream.yaml, sha256: d2812c3187ab8eb5ac48465b93ad81d2f4405d70b0e499989a9f33c576b7c8cf}
   - {path: streams/raw/test/lines.expected.json, sha256: 766b90757b2a0afaab702d0e62422158f60fdbb165fc5124ceb31b4ef1cdb27d}
   - {path: streams/raw/test/lines.log, sha256: dd543409a5a956291af1ca90a4e26d43cc77433c8f57fd5a99146b8c0a31fc87}
 
@@ -64,4 +64,4 @@ files:
 signature:
   algorithm: ed25519
   key_id: velox-registry-2026-10
-  value: LfLxnAMp/+3pDjM94G6F5Ozbt7+EFp7z4VcOXnDMZC9k1kN8XaWdtSZO9/jqFhG2Z6FVAAj72ek/1iZ2OoHkCg==
+  value: OsDVkA6KJVpwgzjVXueFUxBZR1CPn56SjHTnwGIPc2tZZRmx0JwDgWEX7a+3Ey13M8DRV1nBV8cDsDv35AU6Ag==

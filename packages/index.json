@@ -1,6 +1,6 @@
 {
   "spec_version": "2.0",
-  "generated_at": "2026-12-04T14:57:59Z",
+  "generated_at": "2026-12-04T14:59:52Z",
   "packages": [
     {
       "id": "agent-self",
@@ -1238,7 +1238,7 @@
           "version": "1.0.0",
           "release": "ga",
           "path": "tcp-json/1.0.0/",
-          "manifest_sha256": "68628c5755ddd7a1c4482891b7bbbd48f96aa3441a58599f7545091e7351ab8d",
+          "manifest_sha256": "ce2642f8d34aed7c09d7a6bc32ce240fe1d401b79ad2d53fd12f84ef60cec11e",
           "min_mesh_version": "0.15.0",
           "min_agent_version": "0.2.0",
           "min_fluent_bit_version": "3.2.0",
@@ -1316,7 +1316,7 @@
           "version": "1.0.0",
           "release": "ga",
           "path": "udp-json/1.0.0/",
-          "manifest_sha256": "0583eafc784eb63e7649ae00f4bdcd3af5f1b2e7a10a2cc469793c2614a76e7d",
+          "manifest_sha256": "caf8180141bad9c0998df5a171c73a45b20a895e274f7506c2230f0043c361f1",
           "min_mesh_version": "0.15.0",
           "min_agent_version": "0.2.0",
           "min_fluent_bit_version": "3.2.0",
