@@ -8,6 +8,20 @@ signal: logs
 event_type: logs
 enabled: true
 os: [linux]
+schema: {family: otel}
+
+# Fluent Bit splits the line (decision 26). error.log has no time zone: the
+# agent's time zone (TZ, the host's) applies.
+parsers:
+  - name: error
+    title: {en: nginx error log, es: Log de errores de nginx, pt: Log de erros do nginx}
+    format: regex
+    regex: '^(?<time>\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}) \[(?<level>[a-z]+)\] (?<pid>\d+)#(?<tid>\d+): (?:\*(?<cid>\d+) )?.*?(?:, client: (?<client>[^,]+))?(?:, server: (?<server>[^,]*))?(?:, request: "(?:(?<method>[A-Z]+) (?<path>[^ ?"]*)(?:\?(?<query>[^ "]*))?(?: (?<protocol>[A-Z]+)/(?<protocol_version>[0-9.]+))?|[^"]*)")?(?:, upstream: "(?<upstream>[^"]*)")?(?:, host: "(?<host>[^"]*)")?(?:, referrer: "(?<referrer>[^"]*)")?$'
+    time_key: time
+    time_format: "%Y/%m/%d %H:%M:%S"
+    time_system_timezone: true
+    time_keep: false
+    types: pid:integer tid:integer cid:integer
 
 input:
   plugin: tail
@@ -16,6 +30,7 @@ input:
     mem_buf_limit: 5MB
     skip_long_lines: true
     key: log
+    path_key: log.file.path
   fields:
     - name: paths
       type: string
@@ -72,6 +87,19 @@ processors:
           placeholder: "log \\[(debug|info)\\]"
           title: {en: Rules, es: Reglas, pt: Regras}
           bind: {key: exclude, repeat: true}
+    - id: parse
+      plugin: parser
+      locked: true
+      title: {en: Parse the error line, es: Analizar la línea de error, pt: Analisar a linha de erro}
+      description:
+        en: Splits the error log line into level, process, connection and request fields; the original line is kept for the record body.
+        es: Separa la línea del log de errores en nivel, proceso, conexión y petición; la línea original se conserva como cuerpo del registro.
+        pt: Separa a linha do log de erros em nível, processo, conexão e requisição; a linha original é mantida como corpo do registro.
+      fixed:
+        key_name: log
+        parser: "{integration}.{stream}.error"
+        preserve_key: true
+        reserve_data: true
   allow: [grep, modify, record_modifier, nest, parser, content_modifier, sql, throttle]
 
 backend:
@@ -88,13 +116,3 @@ backend:
       default: 30d
       title: {en: Delete after, es: Eliminar después de, pt: Apagar após}
       bind: {lifecycle: delete_after}
-    - name: timezone
-      type: string
-      default: UTC
-      group: advanced
-      title: {en: Log time zone, es: Zona horaria del log, pt: Fuso horário do log}
-      description:
-        en: Time zone of the host that writes error.log, which has no offset (for example America/Sao_Paulo).
-        es: Zona horaria del host que escribe error.log, que no trae desfase (por ejemplo America/Sao_Paulo).
-        pt: Fuso horário do host que grava o error.log, que não traz deslocamento (por exemplo America/Sao_Paulo).
-      bind: {pipeline_param: timestamp.timezone}

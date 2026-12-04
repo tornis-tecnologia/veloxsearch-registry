@@ -1,41 +1,63 @@
 {
-  "@timestamp": "2026-11-12T10:15:02.000Z",
-  "http": {
-    "request": {
-      "method": "GET"
-    },
-    "version": "1.1",
-    "response": {
-      "body": {
-        "bytes": 6123
-      },
-      "status_code": 200
+  "severity": {
+    "number": 13,
+    "text": "WARN"
+  },
+  "instrumentationScope": {
+    "name": "velox.nginx",
+    "version": "1.0.0"
+  },
+  "@timestamp": "2026-11-12T10:15:05.000Z",
+  "resource": {
+    "attributes": {
+      "os.type": "linux",
+      "host.name": "test-host"
     }
   },
-  "client": {
-    "ip": "203.0.113.7"
-  },
-  "message": "203.0.113.7 - - [12/Nov/2026:10:15:02 +0000] \"GET /index.html HTTP/1.1\" 200 6123 \"-\" \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36\"",
-  "event": {
-    "category": "web"
-  },
-  "user_agent": {
-    "name": "Chrome",
-    "original": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "os": {
-      "name": "Linux"
+  "attributes": {
+    "log": {
+      "file": {
+        "path": "/cfg/combined.log"
+      }
     },
-    "device": {
-      "name": "Other"
+    "http": {
+      "request": {
+        "method": "POST",
+        "header": {
+          "referer": [
+            "https://shop.example.com/login"
+          ]
+        }
+      },
+      "response": {
+        "body": {
+          "size": 54
+        },
+        "status_code": 401
+      }
     },
-    "version": "120.0.0.0"
+    "client": {
+      "address": "198.51.100.23"
+    },
+    "user": {
+      "name": "alice"
+    },
+    "url": {
+      "path": "/api/v1/login"
+    },
+    "user_agent": {
+      "name": "curl",
+      "version": "8.5.0",
+      "original": "curl/8.5.0"
+    },
+    "network": {
+      "protocol": {
+        "name": "http",
+        "version": "2.0"
+      }
+    }
   },
-  "url": {
-    "original": "/index.html"
-  },
-  "velox": {
-    "integration": "nginx",
-    "stream": "access",
-    "package_version": "1.0.0"
-  }
+  "time": "2026-11-12T10:15:05.000Z",
+  "body": "198.51.100.23 - alice [12/Nov/2026:10:15:05 +0000] \"POST /api/v1/login HTTP/2.0\" 401 54 \"https://shop.example.com/login\" \"curl/8.5.0\"",
+  "observedTime": "2026-01-01T00:00:00.000Z"
 }

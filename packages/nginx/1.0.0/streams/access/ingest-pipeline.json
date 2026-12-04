@@ -1,110 +1,28 @@
 {
-  "description": "nginx/access: combined log format into ECS http/url/client/user_agent fields",
+  "description": "nginx/access: fields split by the agent's parser, mapped to OpenTelemetry semantic conventions 1.45.0",
   "processors": [
     {
-      "rename": {
-        "tag": "message",
-        "field": "log",
-        "target_field": "message",
-        "ignore_missing": true
-      }
-    },
-    {
-      "grok": {
-        "tag": "parse",
-        "field": "message",
-        "patterns": [
-          "%{IPORHOST:client.ip} %{USER:nginx.access.ident} %{USER:user.name} \\[%{HTTPDATE:_ts}\\] \"(?:%{WORD:http.request.method} %{NOTSPACE:url.original}(?: HTTP/%{NUMBER:http.version})?|%{DATA:nginx.access.raw_request})\" %{NUMBER:http.response.status_code:int} (?:%{NUMBER:http.response.body.bytes:long}|-) \"%{DATA:http.request.referrer}\" \"%{DATA:user_agent.original}\""
-        ],
-        "on_failure": [
-          {
-            "set": {
-              "field": "event.outcome",
-              "value": "unparsed"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "date": {
-        "tag": "timestamp",
-        "if": "ctx._ts != null",
-        "field": "_ts",
-        "formats": [
-          "dd/MMM/yyyy:HH:mm:ss Z"
-        ],
-        "target_field": "@timestamp",
-        "on_failure": [
-          {
-            "remove": {
-              "field": "_ts",
-              "ignore_missing": true
-            }
-          }
-        ]
-      }
-    },
-    {
-      "remove": {
-        "tag": "dash_user",
-        "if": "ctx.user?.name == '-'",
-        "field": "user.name"
-      }
-    },
-    {
-      "remove": {
-        "tag": "dash_referrer",
-        "if": "ctx.http?.request?.referrer == '-'",
-        "field": "http.request.referrer"
-      }
-    },
-    {
-      "remove": {
-        "tag": "dash_ua",
-        "if": "ctx.user_agent?.original == '-'",
-        "field": "user_agent.original"
-      }
-    },
-    {
-      "remove": {
-        "tag": "dash_ident",
-        "if": "ctx.nginx?.access?.ident == '-'",
-        "field": "nginx.access.ident"
-      }
-    },
-    {
-      "set": {
-        "tag": "category",
-        "if": "ctx.http?.response?.status_code != null",
-        "field": "event.category",
-        "value": "web"
+      "script": {
+        "tag": "normalize",
+        "lang": "painless",
+        "source": "void put(Map m, String k, def v) { String[] p = k.splitOnToken('.'); Map c = m; for (int i = 0; i < p.length - 1; i++) { if (!(c.get(p[i]) instanceof Map)) { c.put(p[i], new HashMap()); } c = (Map) c.get(p[i]); } c.put(p[p.length - 1], v); } Map ren = ['remote': 'client.address', 'user': 'user.name', 'method': 'http.request.method', 'path': 'url.path',\n           'query': 'url.query', 'code': 'http.response.status_code', 'size': 'http.response.body.size',\n           'agent': 'user_agent.original', 'protocol_version': 'network.protocol.version',\n           'log.file.path': 'log.file.path', 'ident': 'nginx.ident', 'request': 'nginx.request'];\nMap a = ctx.attributes instanceof Map ? ctx.attributes : new HashMap();\nfor (def e : ren.entrySet()) {\n  if (ctx.containsKey(e.getKey())) { def v = ctx.remove(e.getKey()); if (v != null && v != '-' && v != '') { put(a, e.getValue(), v); } }\n}\nif (ctx.containsKey('protocol')) { put(a, 'network.protocol.name', ctx.remove('protocol').toString().toLowerCase()); }\nif (ctx.containsKey('referer')) { def v = ctx.remove('referer'); if (v != '-' && v != '') { put(a, 'http.request.header.referer', [v]); } }\nif (!a.isEmpty()) { ctx.attributes = a; }\nif (ctx.containsKey('log')) { ctx.body = ctx.remove('log'); }\ndef code = a.http?.response?.status_code;\nif (code != null) {\n  int c = (int) code;\n  ctx.severity = c >= 500 ? ['text': 'ERROR', 'number': 17] : (c >= 400 ? ['text': 'WARN', 'number': 13] : ['text': 'INFO', 'number': 9]);\n}"
       }
     },
     {
       "user_agent": {
         "tag": "user_agent",
-        "if": "ctx.user_agent?.original != null",
-        "field": "user_agent.original",
-        "target_field": "user_agent",
+        "if": "ctx.attributes?.user_agent?.original != null",
+        "field": "attributes.user_agent.original",
+        "target_field": "_ua",
         "ignore_failure": true
       }
     },
     {
       "script": {
-        "tag": "prune",
+        "tag": "user_agent_map",
         "lang": "painless",
-        "source": "for (def k : ['user', 'user_agent', 'nginx', 'traefik', 'http', 'client']) { def v = ctx.get(k); if (v instanceof Map) { for (def k2 : new ArrayList(v.keySet())) { def v2 = v.get(k2); if (v2 instanceof Map) { for (def k3 : new ArrayList(v2.keySet())) { def v3 = v2.get(k3); if (v3 instanceof Map && v3.isEmpty()) { v2.remove(k3); } } if (v2.isEmpty()) { v.remove(k2); } } } if (v.isEmpty()) { ctx.remove(k); } } }"
-      }
-    },
-    {
-      "remove": {
-        "tag": "cleanup",
-        "field": [
-          "_ts",
-          "log"
-        ],
-        "ignore_missing": true
+        "if": "ctx._ua != null",
+        "source": "void put(Map m, String k, def v) { String[] p = k.splitOnToken('.'); Map c = m; for (int i = 0; i < p.length - 1; i++) { if (!(c.get(p[i]) instanceof Map)) { c.put(p[i], new HashMap()); } c = (Map) c.get(p[i]); } c.put(p[p.length - 1], v); } Map u = ctx.remove('_ua');\nif (u == null) { return; }\nif (u.name != null && u.name != 'Other') { put(ctx.attributes, 'user_agent.name', u.name); }\nif (u.version != null) { put(ctx.attributes, 'user_agent.version', u.version); }\nif (u.os?.name != null && u.os.name != 'Other') { put(ctx.attributes, 'user_agent.os.name', u.os.name); }\nif (u.os?.version != null) { put(ctx.attributes, 'user_agent.os.version', u.os.version); }"
       }
     }
   ]

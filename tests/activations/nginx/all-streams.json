@@ -47,8 +47,7 @@
     "ignore_older": "1d"
    },
    "backend": {
-    "delete_after": "60d",
-    "timezone": "America/Sao_Paulo"
+    "delete_after": "60d"
    }
   },
   "metrics": {
