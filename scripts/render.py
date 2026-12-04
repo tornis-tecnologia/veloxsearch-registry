@@ -477,8 +477,7 @@ def compile_backend(pkg: L.Package, activation: dict | None) -> dict:
         objs[f"_index_template/{N_}"] = {
             "index_patterns": [N_], "data_stream": {}, "priority": 200,
             "composed_of": [f"{N_}@package"] + ([f"{N_}@custom"] if be.get("custom_hooks", True) else []),
-            "template": {**({"settings": settings} if settings else {}),
-                     **({"mappings": {"properties": alias_props}} if alias_props else {})},
+            "template": {"settings": settings} if settings else {},
         }
         objs[f"index-pattern/{N_}"] = {"title": N_, "timeFieldName": "@timestamp"}
     # dashboards
