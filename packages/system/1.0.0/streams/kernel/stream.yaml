@@ -8,6 +8,10 @@ signal: logs
 event_type: logs
 enabled: false
 os: [linux]
+schema: {family: otel}
+
+# The kmsg input delivers structured records; the ingest pipeline maps them
+# to OpenTelemetry semantic conventions (decision 26).
 
 input:
   plugin: kmsg

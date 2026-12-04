@@ -1,31 +1,43 @@
-# Sistema
+# System
 
-Logs e métricas do próprio host Linux, coletados pelo Velox Agent.
+Logs e métricas do próprio host Linux, coletados pelo Velox Agent: logs do sistema operacional no modelo de logs do OpenTelemetry (convenções semânticas 1.45.0) e o log de autenticação como eventos de segurança OCSF 1.10.0.
 
 ## Streams
 
-| Stream | Sinal | Padrão | Índice / destino | O que coleta |
+| Stream | Sinal | Padrão | Data stream / destino | O que coleta |
 | --- | --- | --- | --- | --- |
-| `syslog` | logs | ligado | `veloxagent-syslog.system-v1` | `/var/log/syslog`, `/var/log/messages` separados em host, processo, pid e mensagem |
-| `auth` | logs | ligado | `veloxagent-auth.system-v1` | `/var/log/auth.log`, `/var/log/secure`; logins SSH e `sudo` analisados (usuário, IP de origem, resultado) |
-| `journal` | logs | desligado | `veloxagent-journal.system-v1` | entradas do journald, opcionalmente só certas units |
-| `kernel` | logs | desligado | `veloxagent-kernel.system-v1` | `/dev/kmsg` com nome de nível |
-| `cpu` | métricas | desligado | `veloxagent-cpu.system-v1` | amostras de uso de CPU como documentos (sem stack OTel) |
-| `mem` | métricas | desligado | `veloxagent-mem.system-v1` | amostras de memória e swap como documentos |
-| `host_metrics` | métricas | desligado | endpoint OTLP da política → Cortex | métricas compatíveis com node-exporter (exige o stack OTel) |
+| `syslog` | logs | ligado | `logs-system.syslog-default` | `/var/log/syslog`, `/var/log/messages` |
+| `auth` | logs | ligado | `ocsf-system.auth-default` | `/var/log/auth.log`, `/var/log/secure`: logins SSH, `sudo`, PAM |
+| `journal` | logs | desligado | `logs-system.journal-default` | entradas do journald, opcionalmente só de units escolhidas |
+| `kernel` | logs | desligado | `logs-system.kernel-default` | `/dev/kmsg` |
+| `host_metrics` | metrics | desligado | endpoint OTLP da policy → Cortex | métricas compatíveis com node-exporter (precisa da pilha OTel) |
 
-## Campos (logs)
+Streams de arquivo: o agente separa o cabeçalho syslog (hora ISO 8601 ou tradicional) e as mensagens do sshd e do sudo com os parsers do pacote. `journal` e `kernel` chegam estruturados dos seus inputs. Os ingest pipelines mapeiam tudo para nomes OpenTelemetry ou OCSF.
 
-`@timestamp`, `message`, `host.name`, `process.name`, `process.pid`,
-`event.outcome` (`success`/`failure` para SSH, `unparsed` quando a linha não tem forma de syslog),
-`event.category`, `user.name`, `source.ip`, `source.port`, `ssh.method`,
-`process.command_line` (sudo), `systemd.unit`, `log.level`, `log.syslog.priority`, `velox.*`.
+## Campos
+
+Streams OpenTelemetry (`syslog`, `journal`, `kernel`): `@timestamp`, `time`, `observedTime`, `body`, `severity.text` / `severity.number` (prioridade do journal e do kernel), `resource.attributes.host.name`, `resource.attributes.os.type`, `instrumentationScope.name` (`velox.system`) e atributos:
+
+- `syslog`: `process.executable.name`, `process.pid`, `log.file.path`, `system.syslog.hostname` (host da linha); com `keep_original` ligado, `log.record.original`.
+- `journal`: `process.pid`, `process.user.id`, `process.executable.name`, `process.executable.path`, `process.command_line`, `thread.id`, `code.file.path`, `code.line.number`, `code.function.name`, `system.journal.*` (`unit`, `user_unit`, `syslog_identifier`, `syslog_facility`, `transport`, `boot_id`, `message_id`, `invocation_id`); o machine id vai para `resource.attributes.host.id`. Os demais campos do journald são descartados, a menos que `drop_raw_fields` esteja desligado (aí ficam em `system.journal.fields`).
+- `kernel`: `system.kernel.sequence`.
+
+Stream OCSF (`auth`, campo de tempo `time`):
+
+- **Authentication (3002)**: logons e logoffs do sshd (`status` `Success` / `Failure`, `user.name`, `src_endpoint.ip` / `port`, `auth_protocol`) e `sudo` com falha (atividade `Account Switch`).
+- **Process Activity (1007)**: um comando `sudo`, atividade `Launch`, com `actor.user.name` (quem executou), `process.cmd_line`, `process.user.name` (como quem) e `process.working_directory`.
+- **Base Event (0)**: qualquer outra linha (cron, PAM...), com `message` e `actor.process`.
+
+Todo evento OCSF mantém a linha original em `raw_data` e o host do agente em `device.hostname`.
+
+Busque entre integrações com os aliases `host.name`, `user.name` e `process.pid` em `logs-*.*-*` e `ocsf-*`.
 
 ## Requisitos
 
 - Linux. O usuário do agente precisa ler os arquivos de log (normalmente grupo `adm`), `/dev/kmsg` para `kernel` e o journal (grupo `systemd-journal`) para `journal`.
-- `host_metrics` precisa de um endpoint OTLP na política (deployment com o stack OTel).
+- A hora syslog tradicional não traz fuso: vale o fuso do agente (o `TZ` dele, o do host).
+- `host_metrics` precisa de um endpoint OTLP na policy (deployment com a pilha OTel).
 
 ## Dashboard
 
-*System — overview*: volume de syslog por host, processos principais, SSH sucesso vs falha, logins falhos por IP de origem, níveis do kernel, CPU e memória.
+*System — overview*: volume de syslog por host, principais processos, sucesso vs falha de SSH, logins com falha por IP de origem, níveis do kernel.

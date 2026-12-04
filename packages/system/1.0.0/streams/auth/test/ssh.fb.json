@@ -1,0 +1,85 @@
+[
+  {
+    "@timestamp": "2026-11-12T10:15:02.000Z",
+    "result": "Failed",
+    "method": "password",
+    "user": "admin",
+    "ip": "203.0.113.9",
+    "port": 51022,
+    "host": "web-01",
+    "ident": "sshd",
+    "pid": 2231,
+    "message": "Failed password for invalid user admin from 203.0.113.9 port 51022 ssh2",
+    "log": "Nov 12 10:15:02 web-01 sshd[2231]: Failed password for invalid user admin from 203.0.113.9 port 51022 ssh2",
+    "device.hostname": "test-host"
+  },
+  {
+    "@timestamp": "2026-11-12T10:15:09.000Z",
+    "result": "Accepted",
+    "method": "publickey",
+    "user": "deploy",
+    "ip": "10.0.0.5",
+    "port": 40112,
+    "host": "web-01",
+    "ident": "sshd",
+    "pid": 2240,
+    "message": "Accepted publickey for deploy from 10.0.0.5 port 40112 ssh2: ED25519 SHA256:abc",
+    "log": "Nov 12 10:15:09 web-01 sshd[2240]: Accepted publickey for deploy from 10.0.0.5 port 40112 ssh2: ED25519 SHA256:abc",
+    "device.hostname": "test-host"
+  },
+  {
+    "@timestamp": "2026-11-12T10:16:00.000Z",
+    "sudo_user": "deploy",
+    "tty": "pts/0",
+    "cwd": "/home/deploy",
+    "run_as": "root",
+    "command": "/usr/bin/systemctl restart nginx",
+    "host": "web-01",
+    "ident": "sudo",
+    "message": "  deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx",
+    "log": "Nov 12 10:16:00 web-01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx",
+    "device.hostname": "test-host"
+  },
+  {
+    "@timestamp": "2026-11-12T10:16:01.000Z",
+    "result": "Disconnected",
+    "user": "root",
+    "ip": "198.51.100.7",
+    "port": 2222,
+    "preauth": " [preauth]",
+    "host": "web-01",
+    "ident": "sshd",
+    "pid": 2250,
+    "message": "Disconnected from authenticating user root 198.51.100.7 port 2222 [preauth]",
+    "log": "Nov 12 10:16:01 web-01 sshd[2250]: Disconnected from authenticating user root 198.51.100.7 port 2222 [preauth]",
+    "device.hostname": "test-host"
+  },
+  {
+    "@timestamp": "2026-11-12T10:16:10.000Z",
+    "sudo_user": "alice",
+    "sudo_detail": "3 incorrect password attempts",
+    "tty": "pts/1",
+    "cwd": "/home/alice",
+    "run_as": "root",
+    "command": "/usr/bin/cat /etc/shadow",
+    "host": "web-01",
+    "ident": "sudo",
+    "message": "   alice : 3 incorrect password attempts ; TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow",
+    "log": "Nov 12 10:16:10 web-01 sudo:    alice : 3 incorrect password attempts ; TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow",
+    "device.hostname": "test-host"
+  },
+  {
+    "@timestamp": "2026-11-12T10:17:01.000Z",
+    "host": "web-01",
+    "ident": "CRON",
+    "pid": 3001,
+    "message": "pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)",
+    "log": "Nov 12 10:17:01 web-01 CRON[3001]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)",
+    "device.hostname": "test-host"
+  },
+  {
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "log": "this line is not syslog at all",
+    "device.hostname": "test-host"
+  }
+]

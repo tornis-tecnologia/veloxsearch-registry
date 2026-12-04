@@ -3,5 +3,4 @@
  "auth":{"enabled":true},
  "journal":{"enabled":true,"input":{"units":["nginx.service","sshd.service"]}},
  "kernel":{"enabled":true,"input":{"prio_level":4}},
- "cpu":{"enabled":true},"mem":{"enabled":true,"input":{"interval":30}},
  "host_metrics":{"enabled":true,"input":{"collectors":["cpu","meminfo","loadavg"]},"processors":[{"plugin":"metrics_selector","params":{"action":"include","metric_name":"/node_cpu/"}}]}}}

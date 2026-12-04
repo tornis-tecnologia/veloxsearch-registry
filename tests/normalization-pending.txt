@@ -21,8 +21,6 @@ mongo/log
 mqtt/messages
 mysql/error
 mysql/slowlog
-nginx/access
-nginx/error
 opentelemetry/logs
 opentelemetry/traces
 postgres/log
@@ -31,17 +29,10 @@ rabbitmq/log
 redis/log
 serial/lines
 splunk-hec/events
-ssh/auth
 statsd/events
 syslog-server/tcp
 syslog-server/udp
 syslog-server/unix
-system/auth
-system/cpu
-system/journal
-system/kernel
-system/mem
-system/syslog
 tcp-json/json
 tcp-json/raw
 traefik/access

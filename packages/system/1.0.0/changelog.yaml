@@ -2,6 +2,6 @@
   changes:
     - type: enhancement
       description:
-        en: "First release: syslog, auth, journal, kernel, cpu, mem and host_metrics streams."
-        es: "Primera versión: streams syslog, auth, journal, kernel, cpu, mem y host_metrics."
-        pt: "Primeira versão: streams syslog, auth, journal, kernel, cpu, mem e host_metrics."
+        en: "First release: syslog, journal and kernel (OpenTelemetry logs), auth (OCSF) and host_metrics streams."
+        es: "Primera versión: streams syslog, journal y kernel (logs OpenTelemetry), auth (OCSF) y host_metrics."
+        pt: "Primeira versão: streams syslog, journal e kernel (logs OpenTelemetry), auth (OCSF) e host_metrics."

@@ -8,6 +8,37 @@ signal: logs
 event_type: logs
 enabled: true
 os: [linux]
+schema: {family: otel}
+
+# Fluent Bit splits the syslog header (decision 26); the ingest pipeline maps it
+# to OpenTelemetry semantic conventions. Traditional syslog time has no zone:
+# the agent's time zone (TZ, the host's) applies.
+parsers:
+  - name: syslog_iso
+    title: {en: "Syslog line (ISO 8601 time)", es: "Línea syslog (hora ISO 8601)", pt: "Linha syslog (hora ISO 8601)"}
+    format: regex
+    regex: '^(?<time>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+(?:Z|[+-]\d{2}:?\d{2})) (?<host>[^ ]+) (?<ident>[^ :\[]+)(?:\[(?<pid>\d+)\])?: ?(?<message>.*)$'
+    time_key: time
+    time_format: "%Y-%m-%dT%H:%M:%S.%L%z"
+    time_keep: false
+    types: pid:integer
+  - name: syslog_iso_s
+    title: {en: "Syslog line (ISO 8601 time, seconds)", es: "Línea syslog (hora ISO 8601, segundos)", pt: "Linha syslog (hora ISO 8601, segundos)"}
+    format: regex
+    regex: '^(?<time>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:?\d{2})) (?<host>[^ ]+) (?<ident>[^ :\[]+)(?:\[(?<pid>\d+)\])?: ?(?<message>.*)$'
+    time_key: time
+    time_format: "%Y-%m-%dT%H:%M:%S%z"
+    time_keep: false
+    types: pid:integer
+  - name: syslog_bsd
+    title: {en: "Syslog line (traditional time)", es: "Línea syslog (hora tradicional)", pt: "Linha syslog (hora tradicional)"}
+    format: regex
+    regex: '^(?<time>[A-Z][a-z]{2} [ \d]\d \d{2}:\d{2}:\d{2}) (?<host>[^ ]+) (?<ident>[^ :\[]+)(?:\[(?<pid>\d+)\])?: ?(?<message>.*)$'
+    time_key: time
+    time_format: "%b %d %H:%M:%S"
+    time_system_timezone: true
+    time_keep: false
+    types: pid:integer
 
 input:
   plugin: tail
@@ -16,6 +47,7 @@ input:
     mem_buf_limit: 5MB
     skip_long_lines: true
     key: log
+    path_key: log.file.path
   fields:
     - name: paths
       type: string
@@ -64,6 +96,22 @@ processors:
           placeholder: "log systemd-logind"
           title: {en: Rules, es: Reglas, pt: Regras}
           bind: {key: exclude, repeat: true}
+    - id: parse_syslog
+      plugin: parser
+      locked: true
+      title: {en: Parse the syslog header, es: Analizar la cabecera syslog, pt: Analisar o cabeçalho syslog}
+      description:
+        en: Splits time, host, program and pid from the message; the original line is kept.
+        es: Separa hora, host, programa y pid del mensaje; la línea original se conserva.
+        pt: Separa hora, host, programa e pid da mensagem; a linha original é mantida.
+      fixed:
+        key_name: log
+        parser:
+          - "{integration}.{stream}.syslog_iso"
+          - "{integration}.{stream}.syslog_iso_s"
+          - "{integration}.{stream}.syslog_bsd"
+        preserve_key: true
+        reserve_data: true
   allow: [grep, modify, record_modifier, nest, parser, content_modifier, sql, throttle]
 
 backend:
@@ -86,7 +134,7 @@ backend:
       group: advanced
       title: {en: Keep the raw line, es: Conservar la línea original, pt: Manter a linha original}
       description:
-        en: Store the unparsed line in event.original as well.
-        es: Guarda también la línea sin procesar en event.original.
-        pt: Guarda também a linha sem processar em event.original.
+        en: Also store the whole line in attributes log.record.original (the body holds the message).
+        es: Guarda también la línea completa en attributes log.record.original (el cuerpo lleva el mensaje).
+        pt: Guarda também a linha inteira em attributes log.record.original (o corpo leva a mensagem).
       bind: {pipeline_toggle: keep_original}
