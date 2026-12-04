@@ -158,6 +158,25 @@ Substituem as decisões 12, 15 e a parte "métrica gravada como log" da 13.
     padrão.** Versão do pipeline no nome; grant do coletor por regex só para
     `logs-`/`ocsf-` nossos.
 
+## Decisões de coleta (2026-12-04, usuário)
+
+26. **O agente estrutura, o pipeline normaliza.** Aproveitar o que o Fluent
+    Bit entrega tratado: inputs estruturados (`systemd`, `kmsg`) e, para
+    arquivos de texto, parsers `regex` do pacote (baseados nos nativos do FB)
+    rodando como processor `parser` travado, com `preserve_key` (linha
+    original → `body`/`raw_data`), tempo e tipos convertidos no parser. O
+    ingest pipeline só renomeia para semconv/OCSF, mapeia enums e trata a
+    linha que não casou (OTel só `body`; OCSF classe 0). Fuso de formato sem
+    zona = `TZ` do agente (`time_system_timezone`). Spec §16.8.
+27. **Fluent Bit coleta só logs e métricas; testes no FB 5.x.** Output sempre
+    OpenSearch e/ou Data Prepper. Traces e eventos OpenTelemetry (OTLP de
+    aplicação) ficam fora desta normalização e serão tratados à parte: o
+    output `opensearch` descarta os metadados OTLP (resource, escopo,
+    severidade, atributos, trace) e copiá-los exigiria script (decisão 8).
+    O pacote `opentelemetry` fica fora da N1 (continua na lista de
+    pendentes) até esse desenho. Testes (`fb_capture`, dry-run) no FB 5.0 e
+    latest.
+
 ## Lições da implementação (valem para novos pacotes)
 
 - `pipeline_toggle` remove o processor quando o campo é `false`: nomear o campo
@@ -189,6 +208,24 @@ Substituem as decisões 12, 15 e a parte "métrica gravada como log" da 13.
 - O hook `rtk` reescreve `curl` e corta JSON; usar Python `urllib` para APIs.
 - Teste ponta a ponta local: inotify do host esgota (errno 24); usar
   `inotify_watcher: false` no YAML de teste.
+- FB 5.x: processor `parser` aceita lista de parsers (tenta em ordem);
+  referência ao parser do pacote = `"{integration}.{stream}.<nome>"` em
+  `fixed`. `types: x:integer` converte `-` em 0. Linha que não casou recebe a
+  hora de leitura (`fb_capture` troca por hora fixa).
+- `time_system_timezone` usa o `TZ` do processo; sem ele, UTC. Data sem ano
+  usa o ano corrente: por isso o tempo é convertido no agente e fica fixo no
+  `.fb.json` (no pipeline o teste quebraria todo janeiro).
+- `journald_otel` só existe no FB 5.2+ e grava nos metadados OTLP (inútil
+  para o output `opensearch`), como o input `opentelemetry`.
+- Alias num component template precisa do alvo no mesmo template: aliases OCSF
+  de correlação vão na mapping do index template (validada já composta).
+- Painless: `continue` dentro de `catch` quebra o compilador (NPE "label is
+  null"); usar função auxiliar. Campo de ingest com ponto no nome não é
+  endereçável por processor (`attributes.user_agent.original` procura
+  objetos): montar `attributes` aninhado.
+- Atributo aninhado sob um escalar deprecado do semconv (`code.function` →
+  `.name`) é aninhamento, não o deprecado; sob template (`http.request.header`
+  → `.referer`) herda o tipo do template.
 
 ## Pendências (precisam de decisão fora deste repo)
 
@@ -221,7 +258,7 @@ Substituem as decisões 12, 15 e a parte "métrica gravada como log" da 13.
 | Fase | Entrega | Depende de |
 | --- | --- | --- |
 | N0 | Contrato: `vocab.py` + `vocab/`, bases e pipelines finais em `base/`, spec (família, dataset, classes OCSF, regras R25–R29), validador, `render.py` (nomes, `Write_Operation create`, `Pipeline`), `pipeline_test` com o pipeline final | — |
-| N1 | Pacotes de referência: nginx, ssh, system, opentelemetry | N0 |
+| N1 ✅ | Pacotes de referência: nginx, ssh, system (opentelemetry fora, decisão 27); `fb_capture.py`; checagem de campos de dashboard | N0 |
 | N2 | Receptores (só envelope): custom-logs, syslog-server, tcp/udp-json, http-endpoint, fluent-forward, mqtt, kafka-consumer, splunk-hec, elasticsearch-bulk, blob, serial, agent-self | N0 |
 | N3 | Aplicações (semconv `db.*`, `messaging.*`, `http.*`): traefik, mysql, postgres, mongo, redis, rabbitmq, kafka | N1 |
 | N4 | Containers e cluster: docker-events, kubernetes-events | N1 |
@@ -230,9 +267,11 @@ Substituem as decisões 12, 15 e a parte "métrica gravada como log" da 13.
 | N7 | Dashboards transversais, detecção opt-in, PR casado no core | N6 |
 
 Branches: Spec 2.0 em `feat/packages-spec-2.0` (PRs #9, #10, mergeados);
-normalização em `feat/normalization-contract` (N0).
+normalização em `feat/normalization-contract` (N0, PR #19) e
+`feat/normalization-n1` (N1).
 Ambiente local de teste usado: OpenSearch em `docker` (`velox-os-test`, porta
-19200, sem segurança) e imagens `fluent/fluent-bit:{3.2,4.0,latest}`.
+19200, sem segurança), OpenSearch Dashboards 3.7 (`velox-osd-test`, porta
+15601) e imagens `fluent/fluent-bit:{3.2,4.x,5.0,5.1,5.2,latest}`.
 
 ### F4 — pacotes por input padrão do Fluent Bit
 

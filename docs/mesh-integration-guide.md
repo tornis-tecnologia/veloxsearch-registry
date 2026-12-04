@@ -737,6 +737,19 @@ outputs:
 pipeline. As chaves com ponto chegam como chaves literais; o `@final` põe cada
 uma no lugar.
 
+Os parsers e processors `parser` do pacote vêm antes dos carimbos: o agente
+estrutura o registro (spec §16.8) e o pipeline normaliza. Requisitos do
+agente:
+
+- **`TZ` do host.** Parsers de formato sem fuso usam `time_system_timezone`;
+  o VeloxAgent exporta `TZ` com o fuso do host para o Fluent Bit (sem isso,
+  UTC).
+- **Fluent Bit 5.x.** Os testes do registry rodam no 5.0 e no latest.
+- **OTLP.** O output `opensearch` descarta os metadados OTLP; o input
+  `opentelemetry` só faz sentido com output OTLP (Data Prepper / coletor).
+  Eventos OpenTelemetry ficam fora desta normalização (decisão 27). O processor
+  `journald_otel` (5.2+) tem o mesmo problema: grava nos metadados OTLP.
+
 ### 14.4 Consultas e correlação
 
 - Index patterns por dataset (`logs-nginx.access-*`) e transversais:

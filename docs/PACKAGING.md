@@ -92,7 +92,29 @@ schema:
   ocsf_classes: [3002]    # first = primary class
 ```
 
-- **`otel` pipeline:** the raw line goes to `body` (`rename log → body`);
+- **Parse at the agent, normalize in the pipeline** (decision 26, spec
+  §16.8). Text files: declare `regex` parsers in `parsers:` (start from Fluent
+  Bit's built-in one, e.g. `nginx`, `syslog-rfc3164`, and fix what it loses),
+  and run them as a locked `parser` processor:
+
+  ```yaml
+  processors:
+    defaults:
+      - id: parse
+        plugin: parser
+        locked: true
+        fixed:
+          key_name: log
+          parser: "{integration}.{stream}.access"   # or a list, tried in order
+          preserve_key: true                         # the line becomes body / raw_data
+          reserve_data: true
+  ```
+
+  Let the parser convert time (`time_key`, `time_format`, `time_keep: false`;
+  `time_system_timezone: true` when the format has no zone) and types
+  (`types: code:integer`). Keep capture names short (`remote`, `code`); the
+  pipeline maps them. No grok except for a fallback.
+- **`otel` pipeline:** the original line goes to `body`;
   parsed fields go to `attributes` under their **semconv** names
   (`http.request.method`, `http.response.status_code`, `client.address`,
   `url.path`, `user_agent.original`, `log.file.path`...); the level to
@@ -108,20 +130,32 @@ schema:
 - **Look names up, don't guess:** `vocab/semconv-1.45.0.json` and
   `vocab/ocsf-1.10.0.json`. A deprecated semconv name fails R28 with its
   replacement in the message.
+- **A line no parser matches** still produces a record: `otel` keeps only
+  `body`; `ocsf` becomes class `0` (Base Event) with `message` and `raw_data`
+  (declare `0` in `ocsf_classes`). Set `activity_name` and `status` next to
+  their ids: dashboards read the labels.
+- **Tests run the real agent.** `scripts/fb_capture.py packages/<id>/<v>` runs
+  each `test/<case>.log` through Fluent Bit 5.0 with your parsers and writes
+  `test/<case>.fb.json` (commit it; CI re-captures on 5.0 and latest). Inputs
+  that cannot run in a container (`systemd`, `kmsg`) use a hand-made
+  `test/<case>.in.json` shaped like the real input.
 - **Tests are complete documents.** `pipeline_test.py --update` writes the full
   output (package pipeline + identity + `@final`, with the agent's stamps
   `resource.attributes.host.name = test-host`); read every line of it.
+- **Dashboards** may use only fields the stream maps, that some test case
+  produces, and the stream's time field (`@timestamp`, or `time` for OCSF).
 - While a package is being migrated its streams stay listed in
   `tests/normalization-pending.txt`; remove them when they declare a family.
 
 ## Checklist before you stop
 
 ```sh
-python3 -I scripts/inventory.py packages/<id>/<version>          # files: + sha256
-python3 -I scripts/validate_v2.py packages/<id>/<version>        # schemas + R1..R29
+python3 -I scripts/fb_capture.py packages/<id>/<version>          # test/*.log → test/*.fb.json (Fluent Bit 5.0, Docker)
 OPENSEARCH_URL=http://localhost:19200 python3 -I scripts/pipeline_test.py --update packages/<id>/<version>
 #   → read every test/*.expected.json; fix the pipeline until the fields are right; re-run without --update
-FB_VERSIONS="3.2 latest" scripts/dryrun.sh packages/<id>/<version>   # fluent-bit --dry-run (Docker)
+python3 -I scripts/inventory.py packages/<id>/<version>          # files: + sha256
+python3 -I scripts/validate_v2.py packages/<id>/<version>        # schemas + R1..R29 + dashboards
+FB_VERSIONS="5.0 latest" scripts/dryrun.sh packages/<id>/<version>   # fluent-bit --dry-run (Docker)
 ```
 
 A `tests/activations/<id>/<name>.json` fixture that turns on every stream
