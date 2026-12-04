@@ -8,6 +8,58 @@ signal: logs
 event_type: logs
 enabled: true
 os: [linux]
+schema: {family: ocsf, ocsf_classes: [3002, 0]}
+
+# Fluent Bit splits the syslog header and the sshd message (decision 26); the
+# ingest pipeline builds the OCSF Authentication event (3002), or a Base Event
+# (0) for other sshd lines. Traditional syslog time has no zone: the agent's
+# time zone (TZ, the host's) applies.
+parsers:
+  - name: syslog_iso
+    title: {en: "Syslog line (ISO 8601 time)", es: "Línea syslog (hora ISO 8601)", pt: "Linha syslog (hora ISO 8601)"}
+    format: regex
+    regex: '^(?<time>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+(?:Z|[+-]\d{2}:?\d{2})) (?<host>[^ ]+) (?<ident>[^ :\[]+)(?:\[(?<pid>\d+)\])?: ?(?<message>.*)$'
+    time_key: time
+    time_format: "%Y-%m-%dT%H:%M:%S.%L%z"
+    time_keep: false
+    types: pid:integer
+  - name: syslog_iso_s
+    title: {en: "Syslog line (ISO 8601 time, seconds)", es: "Línea syslog (hora ISO 8601, segundos)", pt: "Linha syslog (hora ISO 8601, segundos)"}
+    format: regex
+    regex: '^(?<time>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:?\d{2})) (?<host>[^ ]+) (?<ident>[^ :\[]+)(?:\[(?<pid>\d+)\])?: ?(?<message>.*)$'
+    time_key: time
+    time_format: "%Y-%m-%dT%H:%M:%S%z"
+    time_keep: false
+    types: pid:integer
+  - name: syslog_bsd
+    title: {en: "Syslog line (traditional time)", es: "Línea syslog (hora tradicional)", pt: "Linha syslog (hora tradicional)"}
+    format: regex
+    regex: '^(?<time>[A-Z][a-z]{2} [ \d]\d \d{2}:\d{2}:\d{2}) (?<host>[^ ]+) (?<ident>[^ :\[]+)(?:\[(?<pid>\d+)\])?: ?(?<message>.*)$'
+    time_key: time
+    time_format: "%b %d %H:%M:%S"
+    time_system_timezone: true
+    time_keep: false
+    types: pid:integer
+  - name: sshd_auth
+    title: {en: sshd login attempt, es: Intento de login de sshd, pt: Tentativa de login do sshd}
+    format: regex
+    regex: '^(?<result>Accepted|Failed) (?<method>[^ ]+) for (?:invalid user )?(?<user>[^ ]+) from (?<ip>[^ ]+) port (?<port>\d+)'
+    types: port:integer
+  - name: sshd_invalid
+    title: {en: sshd invalid user, es: Usuario inválido de sshd, pt: Usuário inválido do sshd}
+    format: regex
+    regex: '^(?<result>Invalid user) (?<user>[^ ]*) from (?<ip>[^ ]+)(?: port (?<port>\d+))?'
+    types: port:integer
+  - name: sshd_max_attempts
+    title: {en: sshd attempt limit, es: Límite de intentos de sshd, pt: Limite de tentativas do sshd}
+    format: regex
+    regex: '^(?:error: )?(?<result>maximum authentication attempts exceeded) for (?:invalid user )?(?<user>[^ ]+) from (?<ip>[^ ]+) port (?<port>\d+)'
+    types: port:integer
+  - name: sshd_close
+    title: {en: sshd disconnect, es: Desconexión de sshd, pt: Desconexão do sshd}
+    format: regex
+    regex: '^(?<result>Connection closed|Disconnected|Received disconnect) (?:by|from) (?:(?:authenticating|invalid) )?(?:user (?<user>[^ ]+) )?(?<ip>[0-9A-Fa-f:.]+) port (?<port>\d+)(?<preauth>.*\[preauth\])?'
+    types: port:integer
 
 input:
   plugin: tail
@@ -72,6 +124,49 @@ processors:
           placeholder: "log pam_unix\\(cron:session\\)"
           title: {en: Rules, es: Reglas, pt: Regras}
           bind: {key: exclude, repeat: true}
+    - id: parse_syslog
+      plugin: parser
+      locked: true
+      title: {en: Parse the syslog header, es: Analizar la cabecera syslog, pt: Analisar o cabeçalho syslog}
+      description:
+        en: Splits time, host, program and pid from the message; the original line is kept for raw_data.
+        es: Separa hora, host, programa y pid del mensaje; la línea original se conserva en raw_data.
+        pt: Separa hora, host, programa e pid da mensagem; a linha original é mantida em raw_data.
+      fixed:
+        key_name: log
+        parser:
+          - "{integration}.{stream}.syslog_iso"
+          - "{integration}.{stream}.syslog_iso_s"
+          - "{integration}.{stream}.syslog_bsd"
+        preserve_key: true
+        reserve_data: true
+    - id: only_sshd
+      plugin: grep
+      locked: true
+      title: {en: Keep sshd lines only, es: Solo líneas de sshd, pt: Somente linhas do sshd}
+      description:
+        en: auth.log is shared with sudo, cron and PAM; this stream keeps the sshd entries.
+        es: auth.log se comparte con sudo, cron y PAM; este stream conserva las entradas de sshd.
+        pt: O auth.log é compartilhado com sudo, cron e PAM; este stream mantém as entradas do sshd.
+      fixed:
+        regex: "ident ^sshd(-session)?$"
+    - id: parse_sshd
+      plugin: parser
+      locked: true
+      title: {en: Parse the sshd message, es: Analizar el mensaje de sshd, pt: Analisar a mensagem do sshd}
+      description:
+        en: Extracts result, method, user, source address and port from login and disconnect messages.
+        es: Extrae resultado, método, usuario, dirección y puerto de origen de los mensajes de login y desconexión.
+        pt: Extrai resultado, método, usuário, endereço e porta de origem das mensagens de login e desconexão.
+      fixed:
+        key_name: message
+        parser:
+          - "{integration}.{stream}.sshd_auth"
+          - "{integration}.{stream}.sshd_invalid"
+          - "{integration}.{stream}.sshd_max_attempts"
+          - "{integration}.{stream}.sshd_close"
+        preserve_key: true
+        reserve_data: true
   allow: [grep, modify, record_modifier, nest, parser, content_modifier, sql, throttle]
 
 backend:

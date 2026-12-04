@@ -2,6 +2,6 @@
   changes:
     - type: enhancement
       description:
-        en: "First Spec 2.0 release, migrated from the 1.x integration: auth stream with sshd parsing in ECS field names."
-        es: "Primera versión Spec 2.0, migrada de la integración 1.x: stream auth con análisis de sshd en nombres de campo ECS."
-        pt: "Primeira versão Spec 2.0, migrada da integração 1.x: stream auth com análise do sshd em nomes de campo ECS."
+        en: "First Spec 2.0 release, migrated from the 1.x integration: auth stream as OCSF 1.10.0 Authentication events."
+        es: "Primera versión Spec 2.0, migrada de la integración 1.x: stream auth como eventos Authentication de OCSF 1.10.0."
+        pt: "Primeira versão Spec 2.0, migrada da integração 1.x: stream auth como eventos Authentication do OCSF 1.10.0."

@@ -1,24 +1,33 @@
 # SSH
 
-sshd authentication events from auth.log / secure.
+sshd authentication events from auth.log / secure as OCSF 1.10.0 security events.
 
 ## Streams
 
-| Stream | Signal | Default | Index / destination | What it collects |
+| Stream | Signal | Default | Data stream | What it collects |
 | --- | --- | --- | --- | --- |
-| `auth` | logs | on | `veloxagent-auth.ssh-v1` | `/var/log/auth.log`, `/var/log/secure`; sshd parsed, other lines kept as syslog |
+| `auth` | logs | on | `ocsf-ssh.auth-default` | sshd entries of `/var/log/auth.log`, `/var/log/secure` |
+
+The agent splits the syslog header and the sshd message with the package's parsers, and keeps only `sshd` / `sshd-session` (OpenSSH 9.8+) lines; the ingest pipeline builds the OCSF event.
+
+## Events
+
+- **Authentication (3002)**, activity `Logon` (accepted, failed, invalid user, attempt limit) or `Logoff` (disconnects). `status_id` / `status`: `Success` or `Failure` (a disconnect before authentication, `[preauth]`, is a failure); `status_detail` says why.
+- **Base Event (0)** for other sshd lines (for example `Server listening`).
 
 ## Fields
 
-`@timestamp`, `host.name`, `process.name`, `process.pid`, `message`, and for sshd `event.category` (`authentication`), `event.action` (`login`, `invalid_user`, `max_auth_attempts`, `connection_closed`, `disconnect`), `event.outcome` (`success`, `failure`, `unknown`; `unparsed` for lines without syslog shape), `user.name`, `source.ip`, `source.port`, `ssh.method`. Names match the `auth` stream of the `system` package. Both `sshd` and `sshd-session` (OpenSSH 9.8+) are recognised. Retention defaults to 90 days.
+`time` (epoch ms, the data stream's time field), `class_uid`, `class_name`, `category_uid`, `activity_id`, `activity_name`, `type_uid`, `severity_id` / `severity` (1 success, 2 failure, 3 attempt limit), `status_id`, `status`, `status_detail`, `user.name`, `src_endpoint.ip`, `src_endpoint.port`, `dst_endpoint.hostname` (host in the log line), `auth_protocol` (`password`, `publickey`...) with `auth_protocol_id` 99, `service.name` (`sshd`), `actor.process.name` / `pid`, `is_remote`, `message`, `raw_data` (the original line), `device.hostname` (the agent's host), `metadata.product.name` (`velox.ssh`) and `metadata.version`.
 
-1.x names changed: `auth_result`/`auth_method`/`auth_user`/`src_ip`/`src_port` are now `event.outcome`/`ssh.method`/`user.name`/`source.ip`/`source.port`.
+Search across integrations with the aliases `user.name`, `host.name` and `client.address` on `ocsf-*` and `logs-*.*-*`.
 
 ## Requirements
 
 - Linux. The agent user must read `/var/log/auth.log` or `/var/log/secure` (usually group `adm`).
-- Do not enable this together with the `auth` stream of the `system` package on the same files: both would index each line.
+- Traditional syslog time has no zone: the agent's time zone (its `TZ`, the host's) applies.
+- Do not enable this together with the `auth` stream of the `system` package on the same files: both would index the sshd lines.
+- Retention defaults to 90 days.
 
 ## Dashboard
 
-*SSH — authentication overview*: auth events, unique source IPs, failed logins over time, accepted vs failed over time, outcomes, top source IPs, top users and authentication methods.
+*SSH — authentication overview*: auth events, unique source IPs, failed logins over time, success vs failure over time, outcomes, top source IPs, top users and authentication methods.

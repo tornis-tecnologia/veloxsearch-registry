@@ -1,91 +1,11 @@
 {
-  "description": "ssh/auth: syslog framing plus sshd logins, invalid users, disconnects and attempt limits",
+  "description": "ssh/auth: syslog header and sshd message split by the agent's parsers, mapped to OCSF 1.10.0 Authentication (3002) or Base Event (0)",
   "processors": [
     {
-      "grok": {
-        "tag": "parse",
-        "field": "log",
-        "patterns": [
-          "^%{SYSLOGTIMESTAMP:_ts} %{SYSLOGHOST:host.name} %{PROG:process.name}(?:\\[%{POSINT:process.pid:int}\\])?: ?%{GREEDYDATA:message}$",
-          "^%{TIMESTAMP_ISO8601:_ts} %{SYSLOGHOST:host.name} %{PROG:process.name}(?:\\[%{POSINT:process.pid:int}\\])?: ?%{GREEDYDATA:message}$"
-        ],
-        "pattern_definitions": {
-          "PROG": "[A-Za-z0-9._/@-]+"
-        },
-        "on_failure": [
-          {
-            "rename": {
-              "field": "log",
-              "target_field": "message",
-              "ignore_missing": true
-            }
-          },
-          {
-            "set": {
-              "field": "event.outcome",
-              "value": "unparsed"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "date": {
-        "tag": "timestamp",
-        "if": "ctx._ts != null",
-        "field": "_ts",
-        "formats": [
-          "MMM dd HH:mm:ss",
-          "MMM  d HH:mm:ss",
-          "MMM d HH:mm:ss",
-          "ISO8601"
-        ],
-        "target_field": "@timestamp",
-        "on_failure": [
-          {
-            "remove": {
-              "field": "_ts",
-              "ignore_missing": true
-            }
-          }
-        ]
-      }
-    },
-    {
-      "grok": {
-        "tag": "sshd",
-        "if": "ctx.process?.name != null && ctx.process.name.startsWith('sshd') && ctx.message != null",
-        "field": "message",
-        "patterns": [
-          "^(?<_kind>Accepted|Failed) %{NOTSPACE:ssh.method} for (?:invalid user )?%{NOTSPACE:user.name} from %{IP:source.ip} port %{POSINT:source.port:int}",
-          "^(?<_kind>Invalid user) %{NOTSPACE:user.name} from %{IP:source.ip}(?: port %{POSINT:source.port:int})?",
-          "^(?:error: )?(?<_kind>maximum authentication attempts exceeded) for (?:invalid user )?%{NOTSPACE:user.name} from %{IP:source.ip} port %{POSINT:source.port:int}",
-          "^(?<_kind>Connection closed by) (?:authenticating |invalid )?user %{NOTSPACE:user.name} %{IP:source.ip} port %{POSINT:source.port:int}",
-          "^(?<_kind>Connection closed by) %{IP:source.ip} port %{POSINT:source.port:int}",
-          "^(?<_kind>Disconnected from) (?:authenticating |invalid )?user %{NOTSPACE:user.name} %{IP:source.ip} port %{POSINT:source.port:int}",
-          "^(?<_kind>Disconnected from) %{IP:source.ip} port %{POSINT:source.port:int}",
-          "^(?<_kind>Received disconnect from) %{IP:source.ip} port %{POSINT:source.port:int}"
-        ],
-        "ignore_failure": true
-      }
-    },
-    {
       "script": {
-        "tag": "sshd_outcome",
-        "if": "ctx._kind != null",
+        "tag": "normalize",
         "lang": "painless",
-        "source": "ctx.event = ctx.event == null ? new HashMap() : ctx.event; String k = ctx._kind; if (k == 'Accepted') { ctx.event.action = 'login'; ctx.event.outcome = 'success'; } else if (k == 'Failed') { ctx.event.action = 'login'; ctx.event.outcome = 'failure'; } else if (k == 'Invalid user') { ctx.event.action = 'invalid_user'; ctx.event.outcome = 'failure'; } else if (k == 'maximum authentication attempts exceeded') { ctx.event.action = 'max_auth_attempts'; ctx.event.outcome = 'failure'; } else if (k == 'Connection closed by') { ctx.event.action = 'connection_closed'; ctx.event.outcome = 'unknown'; } else { ctx.event.action = 'disconnect'; ctx.event.outcome = 'unknown'; } ctx.event.category = 'authentication'; ctx.remove('_kind');"
-      }
-    },
-    {
-      "remove": {
-        "tag": "cleanup",
-        "field": [
-          "_ts",
-          "_kind",
-          "log"
-        ],
-        "ignore_missing": true
+        "source": "String r = ctx.remove('result');\nctx.raw_data = ctx.remove('log');\nctx.message = ctx.message == null ? ctx.raw_data : ctx.message.trim();\ndef host = ctx.remove('host'); def ident = ctx.remove('ident'); def pid = ctx.remove('pid');\ndef user = ctx.remove('user'); def ip = ctx.remove('ip'); def port = ctx.remove('port');\ndef method = ctx.remove('method'); def pre = ctx.remove('preauth');\nif (r == null) {\n  ctx.class_uid = 0; ctx.activity_id = 99; ctx.activity_name = 'Other'; ctx.severity_id = 1;\n  Map proc0 = new HashMap();\n  if (ident != null) { proc0.put('name', ident); }\n  if (pid != null) { proc0.put('pid', pid); }\n  if (!proc0.isEmpty()) { ctx.actor = ['process': proc0]; }\n  if (host != null) { ctx.unmapped = ['host': host]; }\n  return;\n}\nctx.class_uid = 3002;\nboolean logoff = r == 'Connection closed' || r == 'Disconnected' || r == 'Received disconnect';\nboolean ok = r == 'Accepted' || (logoff && pre == null);\nctx.activity_id = logoff ? 2 : 1;\nctx.activity_name = logoff ? 'Logoff' : 'Logon';\nctx.status_id = ok ? 1 : 2;\nctx.status = ok ? 'Success' : 'Failure';\nif (!ok) { ctx.status_detail = pre != null ? r + ' (preauth)' : r; }\nctx.severity_id = r == 'maximum authentication attempts exceeded' ? 3 : (ok ? 1 : 2);\nctx.user = user != null && user != '' ? ['name': user] : ['type_id': 0];\nMap src = new HashMap();\nif (ip != null) { src.put('ip', ip); }\nif (port != null) { src.put('port', port); }\nif (!src.isEmpty()) { ctx.src_endpoint = src; }\nif (method != null) { ctx.auth_protocol_id = 99; ctx.auth_protocol = method; }\nctx.is_remote = true;\nctx.service = ['name': 'sshd'];\nif (host != null) { ctx.dst_endpoint = ['hostname': host]; }\nMap proc = new HashMap();\nif (ident != null) { proc.put('name', ident); }\nif (pid != null) { proc.put('pid', pid); }\nif (!proc.isEmpty()) { ctx.actor = ['process': proc]; }"
       }
     }
   ]
