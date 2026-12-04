@@ -1,0 +1,23 @@
+[
+  {
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "log.file.path": "/cfg/lines.log",
+    "log": "2026-11-12 10:15:02 INFO GET /health 200 1ms",
+    "resource.attributes.host.name": "test-host",
+    "resource.attributes.os.type": "linux"
+  },
+  {
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "log.file.path": "/cfg/lines.log",
+    "log": "something happened without a level",
+    "resource.attributes.host.name": "test-host",
+    "resource.attributes.os.type": "linux"
+  },
+  {
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "log.file.path": "/cfg/lines.log",
+    "log": "ERROR db connection refused",
+    "resource.attributes.host.name": "test-host",
+    "resource.attributes.os.type": "linux"
+  }
+]

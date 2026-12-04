@@ -396,10 +396,72 @@ def check_normalization(pkg: L.Package, st: L.Stream, where: str):
                 err(f"{where}/test/{f.name}#{i}: {e}")
 
 
+def _leaf_paths(d, prefix=""):
+    for k, v in d.items():
+        p = f"{prefix}.{k}" if prefix else k
+        if isinstance(v, dict):
+            yield from _leaf_paths(v, p)
+        else:
+            yield p
+
+
+KQL_FIELD = re.compile(r"([A-Za-z_@][\w.@]*)\s*(?::|>=|<=|>|<)")
+
+
+def check_dashboard_fields(pkg: L.Package, obj: dict, where: str):
+    """A visualization on a normalized stream uses only fields its index maps,
+    aggregations only on aggregatable types, and time on the stream's
+    timestamp field."""
+    if obj.get("type") != "visualization":
+        return
+    sid = next((str(r.get("id"))[7:] for r in obj.get("references") or []
+                if r.get("type") == "index-pattern" and str(r.get("id", "")).startswith("stream:")), None)
+    st = next((s for s in pkg.streams if s.id == sid), None)
+    if st is None or N.family(st.doc) in (None, "raw"):
+        return
+    be = st.doc.get("backend") or {}
+    props = {}
+    if be.get("index_template"):
+        props = ((L.load_json(st.dir / be["index_template"]).get("template") or {}).get("mappings") or {}).get("properties") or {}
+    fields = N.composed_fields(pkg.id, pkg.version, st.id, st.doc, props)
+    ts = N.names(pkg.id, pkg.version, st.id, st.doc)["timestamp_field"]
+    # fields the stream's test cases actually produce (a mapped field nobody
+    # fills draws an empty panel)
+    produced = set()
+    tdir = st.dir / "test"
+    for f in (sorted(tdir.glob("*.expected.json")) if tdir.is_dir() else []):
+        for d in L.load_json(f):
+            produced |= set(_leaf_paths(d))
+    aliases = N.correlation_aliases(N.ocsf_classes(st.doc)) if N.family(st.doc) == "ocsf" else N.otel_aliases()
+    attrs = obj.get("attributes") or {}
+    try:
+        vs = json.loads(attrs.get("visState") or "{}")
+        ss = json.loads(((attrs.get("kibanaSavedObjectMeta") or {}).get("searchSourceJSON")) or "{}")
+    except json.JSONDecodeError as e:
+        err(f"{where}: visState/searchSourceJSON not JSON: {e}")
+        return
+    for ag in vs.get("aggs") or []:
+        f = (ag.get("params") or {}).get("field")
+        if not f:
+            continue
+        if ag.get("type") == "date_histogram" and f != ts:
+            err(f"{where}: {obj.get('id')}: date_histogram on {f!r}; stream {st.id} keeps time in {ts!r}")
+        elif f not in fields:
+            err(f"{where}: {obj.get('id')}: field {f!r} is not mapped for stream {st.id} (add it to the package template)")
+        elif fields[f] not in N.AGGREGATABLE:
+            err(f"{where}: {obj.get('id')}: field {f!r} is {fields[f]}, not aggregatable")
+        elif produced and f != ts and aliases.get(f, f) not in produced:
+            err(f"{where}: {obj.get('id')}: field {f!r} is in no test case output of stream {st.id}")
+    q = ((ss.get("query") or {}).get("query")) or ""
+    for f in KQL_FIELD.findall(q if isinstance(q, str) else ""):
+        if f not in fields:
+            err(f"{where}: {obj.get('id')}: query field {f!r} is not mapped for stream {st.id}")
+
+
 def check_dashboards(pkg: L.Package):
     where = f"{pkg.id}/{pkg.version}"
     ids = {}
-    refs = []
+    refs, objs = [], []
     for rel in pkg.manifest.get("dashboards") or []:
         f = pkg.dir / rel
         if not f.is_file():
@@ -421,9 +483,12 @@ def check_dashboards(pkg: L.Package):
             if oid in ids:
                 err(f"{where}/{rel}:{ln}: duplicate saved object id {oid!r} (R18)")
             ids[oid] = obj.get("type")
+            objs.append((rel, ln, obj))
             for r in obj.get("references") or []:
                 refs.append((rel, ln, r))
     stream_ids = {s.id: s.doc.get("event_type") for s in pkg.streams}
+    for rel, ln, obj in objs:
+        check_dashboard_fields(pkg, obj, f"{where}/{rel}:{ln}")
     for rel, ln, r in refs:
         rid = str(r.get("id", ""))
         if r.get("type") == "index-pattern":

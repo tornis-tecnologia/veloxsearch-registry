@@ -70,6 +70,10 @@ expect("otel wrong scope", N.check_otel_doc(variant(OTEL_OK, "instrumentationSco
 expect("otel severity range", N.check_otel_doc(variant(OTEL_OK, "severity/number", 99), PKG, VER), "R27")
 expect("otel nested attrs ok", N.check_otel_doc(variant(OTEL_OK, "attributes", {"http": {"request": {"method": "GET"}}}), PKG, VER), None)
 expect("otel template header ok", N.check_otel_doc(variant(OTEL_OK, "attributes/http.request.header.x-id", ["1"]), PKG, VER), None)
+expect("otel nested template header ok", N.check_otel_doc(variant(OTEL_OK, "attributes", {"http": {"request": {"header": {"referer": ["https://a/"]}}}}), PKG, VER), None)
+expect("otel nested template header type", N.check_otel_doc(variant(OTEL_OK, "attributes", {"http": {"request": {"header": {"referer": "https://a/"}}}}), PKG, VER), "R29")
+expect("otel nested below deprecated scalar ok", N.check_otel_doc(variant(OTEL_OK, "attributes", {"code": {"function": {"name": "f"}}}), PKG, VER), None)
+expect("otel nested deprecated scalar", N.check_otel_doc(variant(OTEL_OK, "attributes", {"http": {"method": "GET"}}), PKG, VER), "R28")
 
 C = [3002]
 expect("ocsf ok", N.check_ocsf_doc(OCSF_OK, C, "ssh", VER), None)

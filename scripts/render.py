@@ -409,12 +409,13 @@ def compile_backend_normalized(pkg: L.Package, st: L.Stream, sa: dict | None) ->
         return objs
     tpl, pipe, life = backend_assets(st, sa)
     template = copy.deepcopy(tpl["template"])
+    # OCSF correlation aliases point at fields of the class base templates. A
+    # component template is validated on its own, so they live in the index
+    # template's own mappings, which are validated after composition.
+    alias_props = {}
     if nm["family"] == "ocsf":
-        aliases = N.correlation_aliases(N.ocsf_classes(s))
-        if aliases:
-            props = template.setdefault("mappings", {}).setdefault("properties", {})
-            for alias, target in aliases.items():
-                set_path(props, ".properties.".join(alias.split(".")), {"type": "alias", "path": target})
+        for alias, target in N.correlation_aliases(N.ocsf_classes(s)).items():
+            set_path(alias_props, ".properties.".join(alias.split(".")), {"type": "alias", "path": target})
     objs[f"_component_template/{nm['package_template']}"] = {"template": template}
     if hooks:
         objs[f"_component_template/{nm['custom_template']} (create if absent)"] = {"template": {}}
@@ -436,7 +437,8 @@ def compile_backend_normalized(pkg: L.Package, st: L.Stream, sa: dict | None) ->
     objs[f"_index_template/{nm['index_template']}"] = {
         "index_patterns": nm["index_patterns"], "data_stream": ds, "priority": 200,
         "composed_of": nm["base_templates"] + [nm["package_template"]] + ([nm["custom_template"]] if hooks else []),
-        "template": {"settings": settings} if settings else {},
+        "template": {**({"settings": settings} if settings else {}),
+                     **({"mappings": {"properties": alias_props}} if alias_props else {})},
         "_meta": {"package": pkg.id, "version": pkg.version, "stream": st.id, "family": nm["family"]},
     }
     objs[f"index-pattern/{nm['index_pattern']}"] = {"title": f"{nm['index_template']}-*",
@@ -477,7 +479,8 @@ def compile_backend(pkg: L.Package, activation: dict | None) -> dict:
         objs[f"_index_template/{N_}"] = {
             "index_patterns": [N_], "data_stream": {}, "priority": 200,
             "composed_of": [f"{N_}@package"] + ([f"{N_}@custom"] if be.get("custom_hooks", True) else []),
-            "template": {"settings": settings} if settings else {},
+            "template": {**({"settings": settings} if settings else {}),
+                     **({"mappings": {"properties": alias_props}} if alias_props else {})},
         }
         objs[f"index-pattern/{N_}"] = {"title": N_, "timeFieldName": "@timestamp"}
     # dashboards

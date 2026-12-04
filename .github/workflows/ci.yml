@@ -76,15 +76,21 @@ jobs:
       - name: packages/index.json is current
         run: '[ -d packages ] && python3 -I scripts/build_index.py --check || echo "no packages/ yet"'
       # Every package renders with its defaults (and every tests/activations
-      # fixture) into a configuration that Fluent Bit 3.2 and the current
+      # fixture) into a configuration that Fluent Bit 5.0 and the current
       # release both accept.
       - name: Render and dry-run with Fluent Bit
-        run: FB_VERSIONS="3.2 latest" scripts/dryrun.sh
+        run: FB_VERSIONS="5.0 latest" scripts/dryrun.sh
+      # Normalized streams parse at the agent (decision 26): what Fluent Bit
+      # sends for each test line is committed as test/<case>.fb.json and fed to
+      # the ingest pipeline tests. A Fluent Bit release that parses differently
+      # fails here.
+      - name: Fluent Bit captures are current
+        run: python3 -I scripts/fb_capture.py --examples --check --fb 5.0,latest
       - name: Dry-run the spec example too
         run: |
           out=$(mktemp -d)
           python3 -I scripts/render.py docs/spec/examples/custom-logs/1.0.0 --activation docs/spec/examples/activations/custom-logs.json > "$out/example.yaml"
-          docker run --rm -e VELOX_OS_USER=u -e VELOX_OS_PASSWORD=p -e VELOX_HOST_NAME=h -e VELOX_OS_TYPE=linux -v "$out:/cfg:ro" fluent/fluent-bit:3.2 /fluent-bit/bin/fluent-bit -c /cfg/example.yaml --dry-run 2>&1 | grep -q "configuration test is successful"
+          docker run --rm -e VELOX_OS_USER=u -e VELOX_OS_PASSWORD=p -e VELOX_HOST_NAME=h -e VELOX_OS_TYPE=linux -v "$out:/cfg:ro" fluent/fluent-bit:5.0 /fluent-bit/bin/fluent-bit -c /cfg/example.yaml --dry-run 2>&1 | grep -q "configuration test is successful"
 
   pipelines:
     name: Ingest pipeline tests (R24)

@@ -45,7 +45,8 @@ files:
   - {path: streams/log/ingest-pipeline.json, sha256: 6027424c04e24335a2615ab8daf49ba2d02fc06b0eb83692a92285d7276b35c1}
   - {path: streams/log/sample-event.json, sha256: c1dce7ec998ac78da6bea597d272c1e2f38dd25bb33d735f4973f0a5ef78b827}
   - {path: streams/log/stream.yaml, sha256: 7ed319fee966ffcd5fe8db07aeb7e00bb9d9b692935c03f5865720f4065f68c2}
-  - {path: streams/log/test/lines.expected.json, sha256: 1564f2b92c2f2b81128a631e7ef788037959f55a73c90fcce1913dd475c13226}
+  - {path: streams/log/test/lines.expected.json, sha256: 7d96182b506d758cb165d39f4ca00169983157252b2c0dcf812b8a0aa7d19a05}
+  - {path: streams/log/test/lines.fb.json, sha256: 965d3c2881861f9096c3a2c496432fd0a96df111fd987d7d109ed2764308dc99}
   - {path: streams/log/test/lines.log, sha256: f080fa7b6ddeb2b4802dca17c817aefc348b27bd421a55d7f4ceec154bdde969}
   - {path: streams/log/test/parsed.expected.json, sha256: ea89ad8c5eadbaa20fc476efd81c8500179870a711886bd63f17ce85081863ce}
   - {path: streams/log/test/parsed.in.json, sha256: 568f11c7cdeea7ab40f8238727e0e7e5f1271ec64340f2c2205a589e180ee51b}
