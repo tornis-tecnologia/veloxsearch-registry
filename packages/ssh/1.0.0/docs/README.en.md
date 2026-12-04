@@ -19,7 +19,7 @@ The agent splits the syslog header and the sshd message with the package's parse
 
 `time` (epoch ms, the data stream's time field), `class_uid`, `class_name`, `category_uid`, `activity_id`, `activity_name`, `type_uid`, `severity_id` / `severity` (1 success, 2 failure, 3 attempt limit), `status_id`, `status`, `status_detail`, `user.name`, `src_endpoint.ip`, `src_endpoint.port`, `dst_endpoint.hostname` (host in the log line), `auth_protocol` (`password`, `publickey`...) with `auth_protocol_id` 99, `service.name` (`sshd`), `actor.process.name` / `pid`, `is_remote`, `message`, `raw_data` (the original line), `device.hostname` (the agent's host), `metadata.product.name` (`velox.ssh`) and `metadata.version`.
 
-Search across integrations with the aliases `user.name`, `host.name` and `client.address` on `ocsf-*` and `logs-*.*-*`.
+Search across integrations with the aliases `user.name`, `host.name` and `client.address` on `ocsf-*-default` and `logs-*.*-*`.
 
 ## Requirements
 

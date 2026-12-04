@@ -19,7 +19,7 @@ El agente separa la cabecera syslog y el mensaje de sshd con los parsers del paq
 
 `time` (epoch ms, campo de tiempo del data stream), `class_uid`, `class_name`, `category_uid`, `activity_id`, `activity_name`, `type_uid`, `severity_id` / `severity` (1 éxito, 2 fallo, 3 límite de intentos), `status_id`, `status`, `status_detail`, `user.name`, `src_endpoint.ip`, `src_endpoint.port`, `dst_endpoint.hostname` (host de la línea), `auth_protocol` (`password`, `publickey`...) con `auth_protocol_id` 99, `service.name` (`sshd`), `actor.process.name` / `pid`, `is_remote`, `message`, `raw_data` (la línea original), `device.hostname` (host del agente), `metadata.product.name` (`velox.ssh`) y `metadata.version`.
 
-Busque entre integraciones con los alias `user.name`, `host.name` y `client.address` en `ocsf-*` y `logs-*.*-*`.
+Busque entre integraciones con los alias `user.name`, `host.name` y `client.address` en `ocsf-*-default` y `logs-*.*-*`.
 
 ## Requisitos
 

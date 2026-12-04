@@ -54,9 +54,9 @@ changelog: changelog.yaml
 files:
   - {path: changelog.yaml, sha256: 30aec4726bbf6f5d521f67c8d1668188036cf409c3beb815e6d752b804bf0996}
   - {path: dashboards/overview.ndjson, sha256: 419fbfc13c40bbd3052f4ba549547641b8c068b7cbb60ba756dd2786ce46420d}
-  - {path: docs/README.en.md, sha256: 3ec556597cc300ea34fbc8cf86f27113265a61e2332af0741636a6374bd6f76b}
-  - {path: docs/README.es.md, sha256: 082b225c70ceba3930c7bd8651b22868632b352f3f770e0c4bb8af8db88ffdda}
-  - {path: docs/README.pt.md, sha256: 3c8244c3961b8695062295cabaa50799e415f9ae28f16115843b2157c8e8dc0f}
+  - {path: docs/README.en.md, sha256: 5607fcb9084c491e1ef17e12599383c64c6a8293ea81c8f8112cbcedfe51617a}
+  - {path: docs/README.es.md, sha256: c5af10b2e416909aa5f796149ec895a356ec1c455a21ce482bc1f43f3d1af5aa}
+  - {path: docs/README.pt.md, sha256: 527028326de47f183831f207f891e9dd78f437e12a742bbd7decf4f64d915ee8}
   - {path: img/icon.svg, sha256: 7c4e9edce6b74524775ed0036105d41db77223988df03ccbea80c5c4bf618eaa}
   - {path: streams/auth/index-template.json, sha256: ee929bc71d93785fe5e97c05938fa9e4d9d728936004a5520720c748e80aef9d}
   - {path: streams/auth/ingest-pipeline.json, sha256: 6bf49c0e1d66015d7f29665bb3027fe02170b91bb2b5cc0392ef8476a6381403}
@@ -90,4 +90,4 @@ files:
 signature:
   algorithm: ed25519
   key_id: velox-registry-2026-10
-  value: Gj6I+OHohe28/MzYJt+zeV0tYtgdOnHm2r9Bv0y/Shp0Je8bbQCzIPWrdL0AMOY2FD/KyDMbeMqGHwPEo9noAg==
+  value: 5Q96p/CM8mdBVzUww/pfHc5hVgvTkSYQYGaHtdVWEPGDSn727sSJv0pnZnByDdwuE//OLI+mYe30KvEv2yFSCw==

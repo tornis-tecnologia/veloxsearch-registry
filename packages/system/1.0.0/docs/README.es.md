@@ -30,7 +30,7 @@ Stream OCSF (`auth`, campo de tiempo `time`):
 
 Todo evento OCSF conserva la línea original en `raw_data` y el host del agente en `device.hostname`.
 
-Busque entre integraciones con los alias `host.name`, `user.name` y `process.pid` en `logs-*.*-*` y `ocsf-*`.
+Busque entre integraciones con los alias `host.name`, `user.name` y `process.pid` en `logs-*.*-*` y `ocsf-*-default`.
 
 ## Requisitos
 

@@ -1,6 +1,6 @@
 {
   "spec_version": "2.0",
-  "generated_at": "2026-12-04T14:59:52Z",
+  "generated_at": "2026-12-04T15:24:16Z",
   "packages": [
     {
       "id": "agent-self",
@@ -707,50 +707,6 @@
       "latest": "1.0.0"
     },
     {
-      "id": "opentelemetry",
-      "title": {
-        "en": "OpenTelemetry",
-        "es": "OpenTelemetry",
-        "pt": "OpenTelemetry"
-      },
-      "summary": {
-        "en": "OTLP receiver for logs, metrics and traces from OpenTelemetry SDKs and collectors.",
-        "es": "Receptor OTLP de logs, métricas y trazas desde SDKs y colectores OpenTelemetry.",
-        "pt": "Receptor OTLP de logs, métricas e traces de SDKs e coletores OpenTelemetry."
-      },
-      "categories": [
-        "observability"
-      ],
-      "versions": [
-        {
-          "version": "1.0.0",
-          "release": "ga",
-          "path": "opentelemetry/1.0.0/",
-          "manifest_sha256": "8a8ee2a39de377d94fd47fc2a1b4061b00111b7ac62ae6b2c1035c551bbbcb4b",
-          "min_mesh_version": "0.15.0",
-          "min_agent_version": "0.2.0",
-          "min_fluent_bit_version": "3.2.0",
-          "os": [
-            "linux",
-            "windows",
-            "darwin"
-          ],
-          "signals": [
-            "logs",
-            "metrics",
-            "traces"
-          ],
-          "event_types": [
-            "logs",
-            "metrics",
-            "traces"
-          ]
-        }
-      ],
-      "icon": "opentelemetry/1.0.0/img/icon.svg",
-      "latest": "1.0.0"
-    },
-    {
       "id": "podman-metrics",
       "title": {
         "en": "Podman metrics",
@@ -1079,7 +1035,7 @@
           "version": "1.0.0",
           "release": "ga",
           "path": "ssh/1.0.0/",
-          "manifest_sha256": "d121b4f363c60b1ff5460f7a21648e60a6b7a6bbf534f806bcb79b36c0931230",
+          "manifest_sha256": "94b870e40f1983cb7913f956374377804354eb9acd58286ea485ae5e3393a6d1",
           "min_mesh_version": "0.15.0",
           "min_agent_version": "0.2.0",
           "min_fluent_bit_version": "3.2.0",
@@ -1198,7 +1154,7 @@
           "version": "1.0.0",
           "release": "ga",
           "path": "system/1.0.0/",
-          "manifest_sha256": "bed124f592c4851ab8ec20fbe86925e31336911530097009a6e970ff9a71453f",
+          "manifest_sha256": "b9a58e2bec744f83c49574cd5cb8eb0d205267732009d20c708f5706cf051335",
           "min_mesh_version": "0.15.0",
           "min_agent_version": "0.2.0",
           "min_fluent_bit_version": "3.2.0",
