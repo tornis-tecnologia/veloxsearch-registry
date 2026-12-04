@@ -135,8 +135,9 @@ schema:
   (declare `0` in `ocsf_classes`). Set `activity_name` and `status` next to
   their ids: dashboards read the labels.
 - **Tests run the real agent.** `scripts/fb_capture.py packages/<id>/<v>` runs
-  each `test/<case>.log` through Fluent Bit 5.0 with your parsers and writes
-  `test/<case>.fb.json` (commit it; CI re-captures on 5.0 and latest). Inputs
+  each `test/<case>.log` through Fluent Bit with your parsers and writes
+  `test/<case>.fb.json` (commit it; CI re-captures on 3.2, 4.0, 4.2, 5.0 and
+  latest: a parser must behave the same on all of them). Inputs
   that cannot run in a container (`systemd`, `kmsg`) use a hand-made
   `test/<case>.in.json` shaped like the real input.
 - **Tests are complete documents.** `pipeline_test.py --update` writes the full
@@ -150,12 +151,13 @@ schema:
 ## Checklist before you stop
 
 ```sh
-python3 -I scripts/fb_capture.py packages/<id>/<version>          # test/*.log → test/*.fb.json (Fluent Bit 5.0, Docker)
+python3 -I scripts/fb_capture.py packages/<id>/<version>          # test/*.log → test/*.fb.json (Fluent Bit, Docker)
 OPENSEARCH_URL=http://localhost:19200 python3 -I scripts/pipeline_test.py --update packages/<id>/<version>
 #   → read every test/*.expected.json; fix the pipeline until the fields are right; re-run without --update
 python3 -I scripts/inventory.py packages/<id>/<version>          # files: + sha256
 python3 -I scripts/validate_v2.py packages/<id>/<version>        # schemas + R1..R29 + dashboards
-FB_VERSIONS="5.0 latest" scripts/dryrun.sh packages/<id>/<version>   # fluent-bit --dry-run (Docker)
+FB_VERSIONS="3.2 4.2 5.0 latest" scripts/dryrun.sh packages/<id>/<version>   # fluent-bit --dry-run (Docker)
+python3 -I scripts/fb_capture.py --check --fb 3.2,4.0,4.2,5.0,latest packages/<id>/<version>
 ```
 
 A `tests/activations/<id>/<name>.json` fixture that turns on every stream

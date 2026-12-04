@@ -129,8 +129,8 @@ Substituem as decisões 12, 15 e a parte "métrica gravada como log" da 13.
     - **`ocsf`** (segurança): OCSF **1.10.0** nativo, sempre com `raw_data`;
       timestamp do data stream = `time` (epoch ms). Streams: `ssh/auth`,
       `system/auth`, `windows/security` (novo), `ebpf/events`.
-    - **`raw`**: só `opentelemetry/traces`, forma OTLP sem normalização até a
-      fase GenAI (OpenInference / OpenLLMetry → `gen_ai.*`).
+    - *(`raw` para traces removida pela decisão 27.)* GenAI (OpenInference /
+      OpenLLMetry → `gen_ai.*`) vem pelo caminho OTel Collector → Data Prepper.
 19. **Nomes `<tipo>-<dataset>-<namespace>`.** `tipo` = `logs` | `ocsf` |
     `traces`; `dataset` = `<pacote>.<stream>` com `-` → `_` (ex.
     `logs-nginx.access-default`, `ocsf-ssh.auth-default`); namespace fixo
@@ -168,14 +168,22 @@ Substituem as decisões 12, 15 e a parte "métrica gravada como log" da 13.
     ingest pipeline só renomeia para semconv/OCSF, mapeia enums e trata a
     linha que não casou (OTel só `body`; OCSF classe 0). Fuso de formato sem
     zona = `TZ` do agente (`time_system_timezone`). Spec §16.8.
-27. **Fluent Bit coleta só logs e métricas; testes no FB 5.x.** Output sempre
-    OpenSearch e/ou Data Prepper. Traces e eventos OpenTelemetry (OTLP de
-    aplicação) ficam fora desta normalização e serão tratados à parte: o
-    output `opensearch` descarta os metadados OTLP (resource, escopo,
-    severidade, atributos, trace) e copiá-los exigiria script (decisão 8).
-    O pacote `opentelemetry` fica fora da N1 (continua na lista de
-    pendentes) até esse desenho. Testes (`fb_capture`, dry-run) no FB 5.0 e
-    latest.
+27. **Fluent Bit coleta só logs e métricas** (2026-12-04, revisada no mesmo
+    dia). Segue a arquitetura de observabilidade do OpenSearch
+    (docs.opensearch.org/latest/observing-your-data/ingesting-observability-data/):
+    Fluent Bit → OpenSearch direto ou → Data Prepper (`http`, `/log/ingest`);
+    aplicações OpenTelemetry (logs, traces) → OTel Collector → Data Prepper →
+    OpenSearch (`logs-otel-v1-*`, `otel-v1-apm-span-*`). O output `opensearch`
+    descarta os metadados OTLP e copiá-los exigiria script (decisão 8).
+    **Pacote `opentelemetry` removido**; família `raw` e streams `traces`
+    saem do contrato (R25 recusa). Rota Data Prepper do agente: proposta no
+    guia §14.3, depende do core.
+28. **Fluent Bit mínimo 3.2, funcionando em 3.x, 4.x e 5.x** (2026-12-04,
+    usuário: ainda há muitos legados). Captura e dry-run no CI em 3.2, 4.0,
+    4.2, 5.0 e latest. Parâmetro ausente em alguma versão declara `since`.
+29. **Nomes (validação 2026-12-04):** busca OCSF transversal por
+    `ocsf-*-default`; classe OCSF primária composta por último; namespace
+    fixo `default`; ISM com o nome do index template.
 
 ## Lições da implementação (valem para novos pacotes)
 
@@ -258,7 +266,7 @@ Substituem as decisões 12, 15 e a parte "métrica gravada como log" da 13.
 | Fase | Entrega | Depende de |
 | --- | --- | --- |
 | N0 | Contrato: `vocab.py` + `vocab/`, bases e pipelines finais em `base/`, spec (família, dataset, classes OCSF, regras R25–R29), validador, `render.py` (nomes, `Write_Operation create`, `Pipeline`), `pipeline_test` com o pipeline final | — |
-| N1 ✅ | Pacotes de referência: nginx, ssh, system (opentelemetry fora, decisão 27); `fb_capture.py`; checagem de campos de dashboard | N0 |
+| N1 ✅ | Pacotes de referência: nginx, ssh, system; pacote opentelemetry removido (decisão 27); `fb_capture.py` (3.2–latest); checagem de campos de dashboard | N0 |
 | N2 | Receptores (só envelope): custom-logs, syslog-server, tcp/udp-json, http-endpoint, fluent-forward, mqtt, kafka-consumer, splunk-hec, elasticsearch-bulk, blob, serial, agent-self | N0 |
 | N3 | Aplicações (semconv `db.*`, `messaging.*`, `http.*`): traefik, mysql, postgres, mongo, redis, rabbitmq, kafka | N1 |
 | N4 | Containers e cluster: docker-events, kubernetes-events | N1 |
@@ -311,7 +319,7 @@ Tipo de evento marcado "?" = confirmar na página do plugin em F2.
 | `host-metrics` | `node_exporter_metrics`, `process_exporter_metrics`, `gpu_metrics` (?) |
 | `prometheus` | `prometheus_scrape`, `prometheus_textfile` (?) |
 | `prometheus-remote-write` | `prometheus_remote_write` (receptor) |
-| `opentelemetry` | `opentelemetry` (receptor OTLP logs/metrics/traces) |
+| ~~`opentelemetry`~~ | removido (decisão 27): OTLP de aplicações vai por OTel Collector → Data Prepper |
 | `statsd` | `statsd` |
 | `collectd` | `collectd` |
 | `docker-metrics` | `docker` |
@@ -373,6 +381,6 @@ scripts/                     validate.py (1.x), validate_v2.py, build_index.py, 
 - **Nada que execute código no host** (decisão 8).
 - **Pacote não declara output** (decisão 4).
 - **i18n:** todo texto de UI em `en`, `es`, `pt`.
-- **Fluent Bit mínimo 3.2** (requisito do VeloxAgent). Parâmetro mais novo
+- **Fluent Bit mínimo 3.2, testado em 3.2, 4.x e 5.x** (decisão 28). Parâmetro mais novo
   declara `since:` e o Mesh esconde para agente com FB antigo.
 - Commits com sign-off (`git commit -s`). Branch por fase.

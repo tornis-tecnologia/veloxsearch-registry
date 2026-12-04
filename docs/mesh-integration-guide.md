@@ -647,7 +647,7 @@ Mesmo fluxo do "Upgrade integration" do Fleet:
 - [ ] Aliases de correlação nos templates OCSF (`normlib.correlation_aliases`).
 - [ ] Output `opensearch` com `index: <data stream>`, `pipeline: <pipeline da versão>`, `write_operation: create`; carimbos `resource.attributes.host.name`/`os.type` ou `device.hostname`.
 - [ ] Grant do coletor: além de `veloxagent-*`, regex `/(logs|ocsf)-[a-z0-9_]+\.[a-z0-9_]+-[a-z0-9_]+/` (casa só datasets com ponto; nunca `logs-otel-v1-*` do Data Prepper).
-- [ ] Index patterns por dataset e os transversais `logs-*.*-*` e `ocsf-*.*-*`.
+- [ ] Index patterns por dataset e os transversais `logs-*.*-*` e `ocsf-*-default`.
 - [ ] Security Analytics: detectores por pacote, opt-in por deployment, desligado por padrão.
 
 **Console**
@@ -733,9 +733,8 @@ outputs:
     # host, tls, credenciais: como hoje (§7)
 ```
 
-`ocsf` carimba só `device.hostname`. `raw` (traces) não carimba nem usa
-pipeline. As chaves com ponto chegam como chaves literais; o `@final` põe cada
-uma no lugar.
+`ocsf` carimba só `device.hostname`. As chaves com ponto chegam como chaves
+literais; o `@final` põe cada uma no lugar.
 
 Os parsers e processors `parser` do pacote vêm antes dos carimbos: o agente
 estrutura o registro (spec §16.8) e o pipeline normaliza. Requisitos do
@@ -744,19 +743,42 @@ agente:
 - **`TZ` do host.** Parsers de formato sem fuso usam `time_system_timezone`;
   o VeloxAgent exporta `TZ` com o fuso do host para o Fluent Bit (sem isso,
   UTC).
-- **Fluent Bit 5.x.** Os testes do registry rodam no 5.0 e no latest.
-- **OTLP.** O output `opensearch` descarta os metadados OTLP; o input
-  `opentelemetry` só faz sentido com output OTLP (Data Prepper / coletor).
-  Eventos OpenTelemetry ficam fora desta normalização (decisão 27). O processor
-  `journald_otel` (5.2+) tem o mesmo problema: grava nos metadados OTLP.
+- **Fluent Bit 3.2 ou superior.** Mínimo 3.2 (processors em YAML); os testes
+  do registry rodam em 3.2, 4.0, 4.2, 5.0 e latest com o mesmo resultado.
+  Parâmetro que não existe em alguma versão declara `since` (ex.: `workers` do
+  `tcp`/`udp` some no 5.0 e volta no 5.1: `since: 5.1.0`).
+- **Só logs e métricas (decisão 27).** O agente não recebe OTLP de
+  aplicações nem coleta traces: isso é OTel Collector → Data Prepper →
+  OpenSearch (arquitetura de observabilidade do OpenSearch). O output
+  `opensearch` descarta os metadados OTLP; o processor `journald_otel` (5.2+)
+  também grava neles e não serve.
+
+#### Destino: OpenSearch direto ou Data Prepper
+
+O OpenSearch documenta dois caminhos para logs de coletor: `Fluent Bit →
+OpenSearch` e `Fluent Bit → Data Prepper → OpenSearch`. A normalização do
+pacote roda no OpenSearch (`index.default_pipeline` + `index.final_pipeline`
+do data stream), então vale nos dois, desde que o documento chegue ao data
+stream certo com `create`:
+
+| | OpenSearch direto (hoje) | Via Data Prepper (proposta) |
+| --- | --- | --- |
+| Output do agente | `opensearch`, `index: <data stream>`, `pipeline: <pipeline do pacote>`, `write_operation: create` | `http`, `uri: /log/ingest`, `format: json`, porta 2021 |
+| Quem escolhe o data stream | o output | o sink `opensearch` do Data Prepper: `index: "${/<campo>}"`, `action: create` |
+| Pipeline do pacote | `pipeline` no output e `index.default_pipeline` | `index.default_pipeline` (o sink não precisa saber) |
+
+Para o caminho Data Prepper o agente precisaria levar o nome do data stream no
+registro (um campo interno que o `@final` remove) e o deployment, um pipeline
+Data Prepper com source `http` e sink `opensearch` dinâmico. Fica como
+proposta até decisão do core.
 
 ### 14.4 Consultas e correlação
 
 - Index patterns por dataset (`logs-nginx.access-*`) e transversais:
-  `logs-*.*-*` (todos os logs Velox, sem os do Data Prepper) e `ocsf-*.*-*`.
+  `logs-*.*-*` (todos os logs Velox, sem os do Data Prepper) e `ocsf-*-default`.
 - `host.name`, `user.name`, `client.address`, `process.pid` e `trace_id` têm o
   mesmo nome nas duas famílias (aliases; spec §16.6). Uma busca por
-  `host.name: web-01` em `logs-*.*-*,ocsf-*.*-*` traz observabilidade e
+  `host.name: web-01` em `logs-*.*-*,ocsf-*-default` traz observabilidade e
   segurança juntas.
 
 ### 14.5 Pontos em aberto

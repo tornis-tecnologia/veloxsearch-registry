@@ -430,10 +430,12 @@ gerado por script.
 | --- | --- | --- | --- |
 | `otel` | observabilidade | modelo de log OpenTelemetry na forma do template "standard" do Data Prepper (`logs-otel-v1`) | semconv **1.45.0** |
 | `ocsf` | segurança | evento OCSF nativo, sempre com `raw_data` | OCSF **1.10.0** |
-| `raw` | `opentelemetry/traces` até a fase GenAI | OTLP como recebido, sem pipeline | — |
 
-Stream `metrics` não tem família (não grava no OpenSearch). Stream `logs` ou
-`traces` sem família só é aceito enquanto listado em
+Stream `metrics` não tem família (não grava no OpenSearch). O Fluent Bit
+coleta só logs e métricas (decisão 27): stream `traces` é recusado; traces e
+logs de aplicações instrumentadas com OpenTelemetry seguem o caminho do
+OpenSearch (OTel Collector → Data Prepper, §16.8). Stream `logs` sem família
+só é aceito enquanto listado em
 `tests/normalization-pending.txt` (migração por fases; a lista some na N6).
 
 ### 16.2 Declaração
@@ -444,7 +446,7 @@ schema:
   ocsf_classes: [3002, 4007]   # a primeira é a classe primária (§16.6)
 ```
 
-- **R25** `family: otel|ocsf` exige `event_type: logs`; `raw` exige `traces`.
+- **R25** `family: otel|ocsf` exige `event_type: logs`; stream `traces` não existe.
   `ocsf_classes` só em `ocsf`, com classes existentes e não deprecadas no OCSF
   1.10.0. O dataset (`<pacote>.<stream>`, `-` → `_`) casa
   `^[a-z0-9_]+\.[a-z0-9_]+$` e não começa com `otel.` (`logs-otel-v1-*` é do
@@ -452,8 +454,11 @@ schema:
 
 ### 16.3 Nomes
 
-`<tipo>-<dataset>-<namespace>`, com `tipo` = `logs` (otel), `ocsf` ou `traces`
-(raw) e `namespace` = `default` nesta etapa.
+`<tipo>-<dataset>-<namespace>`, com `tipo` = `logs` (otel) ou `ocsf` e
+`namespace` = `default` (fixo). Buscas transversais: `logs-*.*-*` (não pega o
+`logs-otel-v1-*` do Data Prepper; some-o à busca para incluir logs OTLP) e
+`ocsf-*-default` (não pega os `ocsf-<versão>-<classe>` da integração OCSF do
+OpenSearch).
 
 | Objeto | Nome (ex. `nginx/access`, versão 1.0.0) | Quem cria |
 | --- | --- | --- |
@@ -534,7 +539,7 @@ nunca é editado à mão; `base/` é gerado dele por `scripts/gen_base.py`.
 ### 16.6 Correlação
 
 `base/correlation.json`: `host.name`, `user.name`, `client.address`,
-`process.pid` e `trace_id` respondem pelo mesmo nome em `logs-*` e `ocsf-*`.
+`process.pid` e `trace_id` respondem pelo mesmo nome em `logs-*.*-*` e `ocsf-*-default` (o sufixo `-default` exclui os índices `ocsf-<versão>-<classe>` da integração OCSF do OpenSearch).
 No `otel` são aliases da base para `resource.attributes.host.name`,
 `attributes.user.name`, `attributes.client.address`,
 `attributes.process.pid` e `traceId`. No `ocsf`, se o caminho existe em alguma
@@ -581,9 +586,10 @@ padrão.
 - Sem Lua nem scripts no agente (decisão 8): o que pede lógica fica no pipeline.
 
 **Testes.** `scripts/fb_capture.py` roda o stream renderizado num Fluent Bit
-real (5.0, em Docker) sobre `test/<caso>.log` e grava o que o agente enviaria
-em `test/<caso>.fb.json`; `pipeline_test.py` usa esse arquivo como entrada. O
-CI recaptura no 5.0 e no latest e falha se divergir. Inputs que não rodam em
+real (Docker) sobre `test/<caso>.log` e grava o que o agente enviaria em
+`test/<caso>.fb.json`; `pipeline_test.py` usa esse arquivo como entrada. O CI
+recaptura em 3.2, 4.0, 4.2, 5.0 e latest e falha se alguma versão divergir:
+o pacote funciona igual do mínimo (3.2) ao atual. Inputs que não rodam em
 container (`systemd`, `kmsg`) usam `test/<caso>.in.json` capturado uma vez de
 um host real, com valores sintéticos.
 
@@ -592,8 +598,14 @@ estar mapeado (base + `@package` + aliases), ser agregável quando agregado,
 aparecer na saída de algum caso de teste, e o histograma de datas usa o campo
 de tempo do stream (`@timestamp` ou `time`).
 
-**Fora do Fluent Bit (decisão 27).** O Fluent Bit coleta logs e métricas; o
-output `opensearch` descarta os metadados OTLP (resource, escopo, severidade,
-atributos, trace) e não há como copiá-los para o registro sem script. Eventos
-OpenTelemetry (OTLP de aplicações, traces) são tratados fora desta
-normalização.
+**Papel do Fluent Bit (decisão 27).** Segue a arquitetura de ingestão de
+observabilidade do OpenSearch: o Fluent Bit é coletor de **logs** (e de
+métricas, por OTLP); entrega no OpenSearch direto (output `opensearch`, o data
+stream com o pipeline do pacote) ou ao Data Prepper (output `http`, source
+`http` em `/log/ingest`). Aplicações instrumentadas com OpenTelemetry (logs,
+traces) vão por OTel Collector → Data Prepper → OpenSearch (`logs-otel-v1-*`,
+`otel-v1-apm-span-*`), fora do Fluent Bit: o output `opensearch` descarta os
+metadados OTLP e copiá-los exigiria script (decisão 8). Por isso não há pacote
+`opentelemetry` nem família para traces. O envelope `otel` é o mesmo do Data
+Prepper: logs de arquivo (Velox) e logs OTLP (Data Prepper) têm os mesmos
+nomes de campo e se consultam juntos.
