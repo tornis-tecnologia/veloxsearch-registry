@@ -1,6 +1,6 @@
 # Spec 2.0 — pacotes de integração do veloxsearch-registry
 
-**Status:** rascunho para revisão, 2026-11-12 · **Schemas:** [`schemas/`](../../schemas/) ·
+**Status:** rascunho para revisão, 2026-11-12; normalização (§16) 2026-12-03 · **Schemas:** [`schemas/`](../../schemas/) ·
 **Exemplo de conformidade:** [`examples/custom-logs/1.0.0/`](examples/custom-logs/1.0.0/) ·
 **Guia para o VeloxMesh:** [`../mesh-integration-guide.md`](../mesh-integration-guide.md)
 
@@ -228,6 +228,9 @@ Só em strings de `fixed`. Resolvidas pelo core na compilação.
 
 ### 8.1 Nome do artefato
 
+> Streams normalizados (com `schema.family`, §16) usam os nomes de §16.3; esta
+> seção vale só para streams ainda pendentes de migração.
+
 `N = veloxagent-<stream>.<integração>-v<major>`, onde `<major>` é a major da
 versão do pacote. O mesmo `N` nomeia data stream, component template
 `N@package`, index template, ingest pipeline, política ISM e index pattern. O
@@ -391,6 +394,11 @@ Além dos schemas, `scripts/validate_v2.py` (F3) aplica:
 | R22 | nome `N` válido e ≤ 200 | §8.1 |
 | R23 | changelog tem a entrada da própria versão | — |
 | R24 | todo `ingest-pipeline.json` passa nos casos de `test/` via `_simulate` | §2 |
+| R25 | stream `logs`/`traces` declara `schema.family`; dataset e classes OCSF válidos | §16.2 |
+| R26 | todo campo está no vocabulário (semconv 1.45.0 / OCSF 1.10.0) ou no namespace do pacote | §16.5 |
+| R27 | envelope completo em todo documento de teste | §16.5 |
+| R28 | nenhum nome ECS, deprecado ou fora do envelope | §16.5 |
+| R29 | tipo do campo igual ao do vocabulário e nunca alterado no dataset | §16.5 |
 
 ---
 
@@ -400,6 +408,148 @@ Além dos schemas, `scripts/validate_v2.py` (F3) aplica:
 | --- | --- | --- |
 | `scripts/check_spec.py` | F1 | schemas válidos, exemplo conforme, variantes inválidas recusadas |
 | `scripts/inventory.py` | F1 | gera e confere `files:` |
-| `scripts/validate_v2.py` | F3 | R1–R24 |
+| `scripts/validate_v2.py` | F3 | R1–R29 |
+| `scripts/vocab.py` | N0 | gera `vocab/` do semconv, do OCSF e do template do Data Prepper |
+| `scripts/gen_base.py` | N0 | gera `base/` a partir de `vocab/`; `--check` no CI |
+| `scripts/check_normalization.py` | N0 | R25–R29 recusam as variantes inválidas; `base/` atual |
+| `scripts/install_backend.py` | N0 | instalação de referência do backend (base + pacote) |
 | `scripts/build_index.py` | F3 | `packages/index.json` |
 | `scripts/render.py` | F3 | compilador de referência: pacote + ativação → YAML do Fluent Bit; CI roda `fluent-bit --dry-run` |
+
+---
+
+## 16. Normalização (OpenTelemetry e OCSF)
+
+Decisões 18–25 do `CLAUDE.md`. Nenhum campo ECS: cada stream que grava no
+OpenSearch pertence a uma família, e o vocabulário vem das fontes oficiais,
+gerado por script.
+
+### 16.1 Famílias
+
+| `schema.family` | Para | Forma do documento | Fonte do vocabulário |
+| --- | --- | --- | --- |
+| `otel` | observabilidade | modelo de log OpenTelemetry na forma do template "standard" do Data Prepper (`logs-otel-v1`) | semconv **1.45.0** |
+| `ocsf` | segurança | evento OCSF nativo, sempre com `raw_data` | OCSF **1.10.0** |
+| `raw` | `opentelemetry/traces` até a fase GenAI | OTLP como recebido, sem pipeline | — |
+
+Stream `metrics` não tem família (não grava no OpenSearch). Stream `logs` ou
+`traces` sem família só é aceito enquanto listado em
+`tests/normalization-pending.txt` (migração por fases; a lista some na N6).
+
+### 16.2 Declaração
+
+```yaml
+schema:
+  family: ocsf
+  ocsf_classes: [3002, 4007]   # a primeira é a classe primária (§16.6)
+```
+
+- **R25** `family: otel|ocsf` exige `event_type: logs`; `raw` exige `traces`.
+  `ocsf_classes` só em `ocsf`, com classes existentes e não deprecadas no OCSF
+  1.10.0. O dataset (`<pacote>.<stream>`, `-` → `_`) casa
+  `^[a-z0-9_]+\.[a-z0-9_]+$` e não começa com `otel.` (`logs-otel-v1-*` é do
+  Data Prepper).
+
+### 16.3 Nomes
+
+`<tipo>-<dataset>-<namespace>`, com `tipo` = `logs` (otel), `ocsf` ou `traces`
+(raw) e `namespace` = `default` nesta etapa.
+
+| Objeto | Nome (ex. `nginx/access`, versão 1.0.0) | Quem cria |
+| --- | --- | --- |
+| data stream | `logs-nginx.access-default` | OpenSearch, na 1ª escrita |
+| index template | `logs-nginx.access` (casa `logs-nginx.access-*`) | core, a partir do pacote |
+| component templates | `velox-otel-logs@base` (ou `velox-ocsf-<class_uid>@base` por classe) → `logs-nginx.access@package` → `logs-nginx.access@custom` | base: `base/`; pacote; operador |
+| ingest pipeline do pacote | `logs-nginx.access-1.0.0` (versão no nome) | core, a partir do pacote |
+| hook do operador | `logs-nginx.access@custom` (pipeline, chamado no fim do do pacote) | operador |
+| pipeline final | `velox-otel-logs@final` / `velox-ocsf@final`, via `index.final_pipeline` | `base/` |
+| ISM | `logs-nginx.access` | core |
+| index pattern | `logs-nginx.access` (título `logs-nginx.access-*`) | core |
+| saved objects | `velox-<pacote>-<id local>` | core |
+
+O template do dataset é sempre o da maior versão instalada; o output do Fluent
+Bit de cada agente indica o pipeline da versão da sua policy (`pipeline:`). Todas
+as versões gravam no mesmo data stream, então um campo **nunca** muda de tipo
+num dataset (R29), nem entre majors. Data stream OCSF usa `time` (epoch ms)
+como campo de timestamp.
+
+Convivência no cluster: Data Prepper (`logs-otel-v1-*`, `otel-v1-apm-span-*`,
+`metrics-otel-v1-*`), integração OCSF do OpenSearch (`ocsf-1.1.0-<classe>*`) e
+SS4O (`ss4o_*`) não colidem. O pattern `logs-*.*-*` pega todos os datasets
+Velox e exclui os do Data Prepper (o dataset sempre tem um ponto).
+
+### 16.4 Quem grava o quê
+
+1. **Agente** (o compilador põe no Fluent Bit): `otel` →
+   `resource.attributes.host.name` = `${VELOX_HOST_NAME}`,
+   `resource.attributes.os.type` = `${VELOX_OS_TYPE}`; `ocsf` →
+   `device.hostname` = `${VELOX_HOST_NAME}`. O VeloxAgent exporta as duas
+   variáveis. O output grava em `<data stream>` com `write_operation: create` e
+   `pipeline: <pipeline do pacote>`.
+2. **Pipeline do pacote**: o compilador acrescenta no início a identidade
+   (`instrumentationScope.{name,version}` = `velox.<pacote>`, versão; ou
+   `metadata.product.{name,version,vendor_name}`) e no fim a chamada do hook
+   `@custom`. O resto é do autor: levar o registro ao vocabulário.
+3. **Pipeline final** (gerado, igual para todos): garante o envelope.
+   - `otel`: `@timestamp`/`time`/`observedTime`, `severity.number` a partir do
+     texto, chaves com ponto do agente nos seus lugares, e qualquer outra chave
+     de raiz vira atributo (no OTel, campo de registro é atributo).
+   - `ocsf`: `metadata.version`, `time` (de `@timestamp`), `category_uid`,
+     `type_uid`, `class_name`, `category_name`, `severity`, padrões
+     `activity_id`/`severity_id` = 0, chaves com ponto expandidas, e chave de
+     raiz fora da classe vai para `unmapped`.
+
+### 16.5 Regras do vocabulário
+
+`vocab/` é gerado por `scripts/vocab.py` (semconv no tarball da tag, OCSF na
+API do servidor de schema da versão, template do Data Prepper na tag 2.17.1) e
+nunca é editado à mão; `base/` é gerado dele por `scripts/gen_base.py`.
+
+- **R26** `otel`: toda chave em `attributes` e `resource.attributes` é um
+  atributo do semconv 1.45.0 (ou fica abaixo de um atributo `template[...]`),
+  ou está no namespace do pacote (`<pacote com _>.*`, ex. `custom_logs.*`).
+  `ocsf`: todo caminho resolve na classe do documento (pelos objetos), ou fica
+  em `unmapped.*`. Vale para o `@package` template e para os documentos
+  esperados dos testes.
+- **R27** Envelope em todo documento esperado (saída do pipeline do pacote +
+  final). `otel`: `@timestamp`, `time`, `observedTime`, `body`,
+  `instrumentationScope.name/version` (do pacote),
+  `resource.attributes.host.name`; `severity.number` em 0..24. `ocsf`:
+  `class_uid` entre as declaradas, `activity_id` do enum da classe,
+  `type_uid = class_uid*100 + activity_id`, `category_uid`, `severity_id` e
+  `status_id` dos enums, `metadata.version` = `1.10.0`,
+  `metadata.product.name/version` do pacote, `raw_data`, e todo atributo
+  obrigatório da classe (os de profile só quando o profile se aplica).
+- **R28** Nenhum nome ECS (`message`, `event.*`, `log.level`, `client.ip`, ...),
+  nenhum atributo deprecado no semconv (a mensagem diz o substituto) e, em
+  `otel`, nenhuma chave de raiz fora do envelope; o `@package` template de
+  `otel` só mapeia `attributes`, `resource` e `body`.
+- **R29** Tipo do valor e do mapping igual ao do vocabulário (semconv
+  `string`→keyword/text, `int`→long, ...; OCSF pelo tipo de dado: `ip_t`→ip,
+  `timestamp_t`→date epoch_millis, ...), e o tipo de um campo nunca muda entre
+  versões de um dataset normalizado.
+- Stream normalizado tem pipeline e casos de teste (R24 vira erro); os
+  documentos esperados são completos e comparados por igualdade.
+
+### 16.6 Correlação
+
+`base/correlation.json`: `host.name`, `user.name`, `client.address`,
+`process.pid` e `trace_id` respondem pelo mesmo nome em `logs-*` e `ocsf-*`.
+No `otel` são aliases da base para `resource.attributes.host.name`,
+`attributes.user.name`, `attributes.client.address`,
+`attributes.process.pid` e `traceId`. No `ocsf`, se o caminho existe em alguma
+classe do stream o campo é nativo; senão o compilador cria um alias para o
+candidato da classe primária (`device.hostname`, `actor.user.name`,
+`src_endpoint.ip`, `actor.process.pid`). Limite conhecido: eventos de classe
+secundária com o dado em outro caminho não entram na correlação.
+
+### 16.7 Base
+
+`base/component-templates/velox-otel-logs@base.json`: envelope do Data
+Prepper 2.17.1 com duas correções (`observedTime` vinha com `"path"` em vez de
+`"type"`; `severity.text.ignore_above` como string), `eventName` e
+`schemaUrl` acrescentados, raiz `dynamic: false` e atributos dinâmicos.
+`velox-ocsf-<class_uid>@base.json`: uma por classe não deprecada; objetos
+tipados até dois níveis abaixo da raiz, mais fundo (ou em ciclo) vira
+`flat_object` (pesquisável por caminho, sem explodir o mapping).
+`base/index.json` traz as versões das fontes e o sha256 de cada arquivo.

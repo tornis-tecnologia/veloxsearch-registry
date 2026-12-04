@@ -29,6 +29,7 @@ except ImportError:
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import v2lib as L  # noqa: E402
+import normlib as N  # noqa: E402
 
 errors: list[str] = []
 
@@ -347,6 +348,52 @@ def check_stream(pkg: L.Package, st: L.Stream, cat: L.Catalog | None):
     sample = st.dir / "sample-event.json"
     if not sample.is_file():
         err(f"{where}: sample-event.json missing")
+    check_normalization(pkg, st, where)
+
+
+# ---------------------------------------------------------------------------
+# Normalization (spec §16, R25–R29)
+# ---------------------------------------------------------------------------
+
+PENDING = N.pending()
+
+
+def check_normalization(pkg: L.Package, st: L.Stream, where: str):
+    # the pending list covers packages/ only; the spec example is normalized
+    key = f"{pkg.id}/{st.id}" if pkg.dir.is_relative_to(L.PACKAGES) else None
+    fam = N.family(st.doc)
+    if fam is None:
+        if st.doc.get("event_type") in ("logs", "traces") and key not in PENDING:
+            err(f"{where}: R25 a {st.doc.get('event_type')} stream declares schema.family "
+                f"(or is listed in tests/normalization-pending.txt while it is migrated)")
+        return
+    if key in PENDING:
+        err(f"{where}: declares schema.family; remove {key} from tests/normalization-pending.txt")
+    for e in N.check_stream_decl(pkg.id, st.id, st.doc):
+        err(f"{where}: {e}")
+    if fam == "raw":
+        return
+    classes = N.ocsf_classes(st.doc)
+    be = st.doc.get("backend") or {}
+    if be.get("index_template"):
+        tpl = L.load_json(st.dir / be["index_template"])
+        props = ((tpl.get("template") or {}).get("mappings") or {}).get("properties") or {}
+        errs = N.check_otel_mapping(props, pkg.id) if fam == "otel" else N.check_ocsf_mapping(props, classes)
+        for e in errs:
+            err(f"{where}/{be['index_template']}: {e}")
+    # Conformance is proven by the pipeline tests: every case's expected
+    # documents are complete outputs (package pipeline + @final) and must pass
+    # the envelope and vocabulary rules.
+    tdir = st.dir / "test"
+    exp = sorted(tdir.glob("*.expected.json")) if tdir.is_dir() else []
+    if not be.get("ingest_pipeline") or not exp:
+        err(f"{where}: R24 a normalized stream ships an ingest pipeline and test/ cases")
+    for f in exp:
+        for i, doc in enumerate(L.load_json(f)):
+            errs = (N.check_otel_doc(doc, pkg.id, pkg.version) if fam == "otel"
+                    else N.check_ocsf_doc(doc, classes, pkg.id, pkg.version))
+            for e in errs:
+                err(f"{where}/test/{f.name}#{i}: {e}")
 
 
 def check_dashboards(pkg: L.Package):
@@ -489,12 +536,46 @@ def mapping_fields(tpl: dict, prefix="") -> dict[str, str]:
     return out
 
 
+# Decision 24: the normalization migration rewrites the unpublished-in-practice
+# 1.0.0 packages in place. Listed versions are exempt from R19; the list is
+# emptied when the migration is merged.
+REWRITE_FILE = L.ROOT / "tests" / "r19-rewrite.txt"
+REWRITE = ({ln.split("#", 1)[0].strip() for ln in REWRITE_FILE.read_text().splitlines()} - {""}
+           if REWRITE_FILE.is_file() else set())
+
+
+def check_dataset_types(pkg: L.Package, base_ref: str, published: dict[str, str]):
+    """R29 across versions: a normalized dataset never changes a field's type,
+    not even across majors (every version writes to the same data stream)."""
+    for st in pkg.streams:
+        if not N.family(st.doc) or not (st.doc.get("backend") or {}).get("index_template"):
+            continue
+        new = mapping_fields((L.load_json(st.dir / st.doc["backend"]["index_template"]).get("template") or {}).get("mappings") or {})
+        for ver in published:
+            if ver == pkg.version:
+                continue
+            s = subprocess.run(["git", "show", f"{base_ref}:packages/{pkg.id}/{ver}/streams/{st.id}/stream.yaml"],
+                               capture_output=True, text=True, cwd=L.ROOT)
+            if s.returncode or not N.family(yaml.safe_load(s.stdout) or {}):
+                continue
+            r = subprocess.run(["git", "show", f"{base_ref}:packages/{pkg.id}/{ver}/streams/{st.id}/index-template.json"],
+                               capture_output=True, text=True, cwd=L.ROOT)
+            if r.returncode:
+                continue
+            old = mapping_fields((json.loads(r.stdout).get("template") or {}).get("mappings") or {})
+            for f, t in old.items():
+                if f in new and new[f] != t:
+                    err(f"{pkg.id}/{pkg.version}/streams/{st.id}: R29 field {f!r} is {t} in {ver}, {new[f]} here; "
+                        f"a dataset never changes a field's type")
+
+
 def check_history(pkg: L.Package, base_ref: str):
     label = f"{pkg.id}/{pkg.version}"
     published = git_versions(base_ref, pkg.id)
+    check_dataset_types(pkg, base_ref, published)
     if pkg.version in published:
         old, new = published[pkg.version], (pkg.dir / "manifest.yaml").read_text()
-        if old != new and not signing_only(old, new):
+        if old != new and not signing_only(old, new) and label not in REWRITE:
             err(f"{label}: version already published on {base_ref}; a change needs a new version (R19)")
         return
     newer = [v for v in published if L.semver_key(v) >= L.semver_key(pkg.version)]

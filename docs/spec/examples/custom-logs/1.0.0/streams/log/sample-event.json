@@ -1,7 +1,10 @@
 {
   "@timestamp": "2026-11-12T10:15:02.123Z",
-  "message": "GET /health 200 1ms",
-  "event": {"original": "GET /health 200 1ms"},
-  "velox": {"integration": "custom-logs", "stream": "log", "package_version": "1.0.0"},
-  "host": {"name": "app-01"}
+  "time": "2026-11-12T10:15:02.123Z",
+  "observedTime": "2026-11-12T10:15:02.200Z",
+  "severity": {"text": "INFO", "number": 9},
+  "body": "2026-11-12 10:15:02 INFO GET /health 200 1ms",
+  "attributes": {"log.file.path": "/var/log/app/app.log"},
+  "resource": {"attributes": {"host.name": "app-01", "os.type": "linux"}},
+  "instrumentationScope": {"name": "velox.custom-logs", "version": "1.0.0"}
 }

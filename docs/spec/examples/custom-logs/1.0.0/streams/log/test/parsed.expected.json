@@ -1,0 +1,48 @@
+[
+  {
+    "severity": {
+      "number": 13,
+      "text": "warn"
+    },
+    "instrumentationScope": {
+      "name": "velox.custom-logs",
+      "version": "1.0.0"
+    },
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "resource": {
+      "attributes": {
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "attributes": {
+      "custom_logs": {
+        "duration_ms": 1234,
+        "user_id": "u-42"
+      },
+      "log.file.path": "/var/log/app/app.json"
+    },
+    "time": "2026-01-01T00:00:00.000Z",
+    "body": "slow query",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "instrumentationScope": {
+      "name": "velox.custom-logs",
+      "version": "1.0.0"
+    },
+    "resource": {
+      "attributes": {
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "attributes": {
+      "log.file.path": "/var/log/app/app.log"
+    },
+    "time": "2026-01-01T00:00:00.000Z",
+    "body": "plain line from a file",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  }
+]

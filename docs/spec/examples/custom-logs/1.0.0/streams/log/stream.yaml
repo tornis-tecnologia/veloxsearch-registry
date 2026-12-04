@@ -6,6 +6,8 @@ description:
   pt: Lê qualquer arquivo de log do host e envia cada linha como um evento.
 signal: logs
 event_type: logs
+schema:
+  family: otel           # OpenTelemetry log model + semconv (spec §16)
 enabled: true
 os: [linux, windows, darwin]
 
@@ -15,6 +17,7 @@ input:
     db: "{state_dir}/tail-{stream_tag}.db"
     mem_buf_limit: 5MB
     skip_long_lines: true
+    path_key: log.file.path   # semconv attribute; @final moves it under attributes
   fields:
     - name: paths
       type: string
@@ -66,7 +69,7 @@ parsers:
     format: json
     time_key: time
     time_format: "%Y-%m-%dT%H:%M:%S.%L%z"
-    time_keep: true
+    time_keep: false
   - name: logfmt
     title: {en: logfmt, es: logfmt, pt: logfmt}
     format: logfmt
@@ -109,11 +112,11 @@ backend:
       group: advanced
       title: {en: Replicas, es: Réplicas, pt: Réplicas}
       bind: {template: settings.index.number_of_replicas}
-    - name: keep_original
+    - name: severity_from_body
       type: bool
       default: true
-      title: {en: Keep original line, es: Conservar línea original, pt: Manter linha original}
-      bind: {pipeline_toggle: keep_original}
+      title: {en: Detect severity in the line, es: Detectar severidad en la línea, pt: Detectar severidade na linha}
+      bind: {pipeline_toggle: severity_from_body}
     - name: delete_after
       type: duration
       default: 30d

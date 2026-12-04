@@ -1,0 +1,6298 @@
+{
+ "version": "1.45.0",
+ "source": "https://codeload.github.com/open-telemetry/semantic-conventions/tar.gz/refs/tags/v1.45.0",
+ "attributes": {
+  "android.app.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "created",
+    "background",
+    "foreground"
+   ]
+  },
+  "android.os.api_level": {
+   "type": "string",
+   "stability": "development"
+  },
+  "android.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "created",
+    "background",
+    "foreground"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "android.app.state"
+   }
+  },
+  "app.build_id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "app.crash.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "app.installation.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "app.jank.frame_count": {
+   "type": "int",
+   "stability": "development"
+  },
+  "app.jank.period": {
+   "type": "double",
+   "stability": "development"
+  },
+  "app.jank.threshold": {
+   "type": "double",
+   "stability": "development"
+  },
+  "app.screen.coordinate.x": {
+   "type": "int",
+   "stability": "development"
+  },
+  "app.screen.coordinate.y": {
+   "type": "int",
+   "stability": "development"
+  },
+  "app.screen.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "app.screen.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "app.widget.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "app.widget.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "artifact.attestation.filename": {
+   "type": "string",
+   "stability": "development"
+  },
+  "artifact.attestation.hash": {
+   "type": "string",
+   "stability": "development"
+  },
+  "artifact.attestation.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "artifact.filename": {
+   "type": "string",
+   "stability": "development"
+  },
+  "artifact.hash": {
+   "type": "string",
+   "stability": "development"
+  },
+  "artifact.purl": {
+   "type": "string",
+   "stability": "development"
+  },
+  "artifact.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aspnetcore.authentication.result": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "success",
+    "failure",
+    "none"
+   ]
+  },
+  "aspnetcore.authentication.scheme": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aspnetcore.authorization.policy": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aspnetcore.authorization.result": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "success",
+    "failure"
+   ]
+  },
+  "aspnetcore.diagnostics.exception.result": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "handled",
+    "unhandled",
+    "skipped",
+    "aborted"
+   ]
+  },
+  "aspnetcore.diagnostics.handler.type": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "aspnetcore.identity.error_code": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aspnetcore.identity.password_check_result": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "success",
+    "success_rehash_needed",
+    "failure",
+    "password_missing",
+    "user_missing"
+   ]
+  },
+  "aspnetcore.identity.result": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "success",
+    "failure"
+   ]
+  },
+  "aspnetcore.identity.sign_in.result": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "success",
+    "locked_out",
+    "not_allowed",
+    "requires_two_factor",
+    "failure"
+   ]
+  },
+  "aspnetcore.identity.sign_in.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "password",
+    "two_factor_recovery_code",
+    "two_factor_authenticator",
+    "two_factor",
+    "external",
+    "passkey"
+   ]
+  },
+  "aspnetcore.identity.token_purpose": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "reset_password",
+    "change_phone_number",
+    "email_confirmation",
+    "change_email",
+    "two_factor",
+    "_OTHER"
+   ]
+  },
+  "aspnetcore.identity.token_verified": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "success",
+    "failure"
+   ]
+  },
+  "aspnetcore.identity.user.update_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "update",
+    "user_name",
+    "add_password",
+    "change_password",
+    "security_stamp",
+    "reset_password",
+    "remove_login",
+    "add_login",
+    "add_claims",
+    "replace_claim",
+    "remove_claims",
+    "add_to_roles",
+    "remove_from_roles",
+    "set_email",
+    "confirm_email",
+    "password_rehash",
+    "remove_password",
+    "change_email",
+    "set_phone_number",
+    "change_phone_number",
+    "set_two_factor_enabled",
+    "set_lockout_enabled",
+    "set_lockout_end_date",
+    "access_failed",
+    "reset_access_failed_count",
+    "set_authentication_token",
+    "remove_authentication_token",
+    "reset_authenticator_key",
+    "generate_new_two_factor_recovery_codes",
+    "redeem_two_factor_recovery_code",
+    "set_passkey",
+    "remove_passkey",
+    "_OTHER"
+   ]
+  },
+  "aspnetcore.identity.user_type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aspnetcore.memory_pool.owner": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aspnetcore.rate_limiting.policy": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "aspnetcore.rate_limiting.result": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "acquired",
+    "endpoint_limiter",
+    "global_limiter",
+    "request_canceled"
+   ]
+  },
+  "aspnetcore.request.is_unhandled": {
+   "type": "boolean",
+   "stability": "stable"
+  },
+  "aspnetcore.routing.is_fallback": {
+   "type": "boolean",
+   "stability": "stable"
+  },
+  "aspnetcore.routing.match_status": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "success",
+    "failure"
+   ]
+  },
+  "aspnetcore.sign_in.is_persistent": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "aspnetcore.user.is_authenticated": {
+   "type": "boolean",
+   "stability": "stable"
+  },
+  "aws.bedrock.guardrail.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.bedrock.knowledge_base.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.dynamodb.attribute_definitions": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.dynamodb.attributes_to_get": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.dynamodb.consistent_read": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "aws.dynamodb.consumed_capacity": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.dynamodb.count": {
+   "type": "int",
+   "stability": "development"
+  },
+  "aws.dynamodb.exclusive_start_table": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.dynamodb.global_secondary_index_updates": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.dynamodb.global_secondary_indexes": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.dynamodb.index_name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.dynamodb.item_collection_metrics": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.dynamodb.limit": {
+   "type": "int",
+   "stability": "development"
+  },
+  "aws.dynamodb.local_secondary_indexes": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.dynamodb.projection": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.dynamodb.provisioned_read_capacity": {
+   "type": "double",
+   "stability": "development"
+  },
+  "aws.dynamodb.provisioned_write_capacity": {
+   "type": "double",
+   "stability": "development"
+  },
+  "aws.dynamodb.scan_forward": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "aws.dynamodb.scanned_count": {
+   "type": "int",
+   "stability": "development"
+  },
+  "aws.dynamodb.segment": {
+   "type": "int",
+   "stability": "development"
+  },
+  "aws.dynamodb.select": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.dynamodb.table_count": {
+   "type": "int",
+   "stability": "development"
+  },
+  "aws.dynamodb.table_names": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.dynamodb.total_segments": {
+   "type": "int",
+   "stability": "development"
+  },
+  "aws.ecs.cluster.arn": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.ecs.container.arn": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.ecs.launchtype": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "ec2",
+    "fargate"
+   ]
+  },
+  "aws.ecs.task.arn": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.ecs.task.family": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.ecs.task.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.ecs.task.revision": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.eks.cluster.arn": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.extended_request_id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.kinesis.stream_name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.lambda.invoked_arn": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.lambda.resource_mapping.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.log.group.arns": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.log.group.names": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.log.stream.arns": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.log.stream.names": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "aws.request_id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.s3.bucket": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.s3.copy_source": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.s3.delete": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.s3.key": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.s3.part_number": {
+   "type": "int",
+   "stability": "development"
+  },
+  "aws.s3.upload_id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.secretsmanager.secret.arn": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.sns.topic.arn": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.sqs.queue.url": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.step_functions.activity.arn": {
+   "type": "string",
+   "stability": "development"
+  },
+  "aws.step_functions.state_machine.arn": {
+   "type": "string",
+   "stability": "development"
+  },
+  "az.namespace": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.resource_provider.namespace"
+   }
+  },
+  "az.service_request_id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.service.request.id"
+   }
+  },
+  "azure.client.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "azure.cosmosdb.connection.mode": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "gateway",
+    "direct"
+   ]
+  },
+  "azure.cosmosdb.consistency.level": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "Strong",
+    "BoundedStaleness",
+    "Session",
+    "Eventual",
+    "ConsistentPrefix"
+   ]
+  },
+  "azure.cosmosdb.operation.contacted_regions": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "azure.cosmosdb.operation.request_charge": {
+   "type": "double",
+   "stability": "development"
+  },
+  "azure.cosmosdb.request.body.size": {
+   "type": "int",
+   "stability": "development"
+  },
+  "azure.cosmosdb.response.sub_status_code": {
+   "type": "int",
+   "stability": "development"
+  },
+  "azure.eventhubs.message.enqueued_time": {
+   "type": "int",
+   "stability": "development"
+  },
+  "azure.resource_group.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "azure.resource_provider.namespace": {
+   "type": "string",
+   "stability": "development"
+  },
+  "azure.service.request.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "azure.servicebus.disposition_status": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "complete",
+    "abandon",
+    "dead_letter",
+    "defer"
+   ]
+  },
+  "azure.servicebus.message.delivery_count": {
+   "type": "int",
+   "stability": "development"
+  },
+  "azure.servicebus.message.enqueued_time": {
+   "type": "int",
+   "stability": "development"
+  },
+  "browser.brands": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "browser.document.url.full": {
+   "type": "string",
+   "stability": "development"
+  },
+  "browser.language": {
+   "type": "string",
+   "stability": "development"
+  },
+  "browser.mobile": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "browser.platform": {
+   "type": "string",
+   "stability": "development"
+  },
+  "browser.web_vital.delta": {
+   "type": "double",
+   "stability": "development"
+  },
+  "browser.web_vital.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "browser.web_vital.name": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "cls",
+    "lcp",
+    "fcp",
+    "inp",
+    "ttfb",
+    "fid"
+   ]
+  },
+  "browser.web_vital.navigation_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "navigate",
+    "reload",
+    "back-forward",
+    "back-forward-cache",
+    "prerender",
+    "restore"
+   ]
+  },
+  "browser.web_vital.rating": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "good",
+    "needs-improvement",
+    "poor"
+   ]
+  },
+  "browser.web_vital.value": {
+   "type": "double",
+   "stability": "development"
+  },
+  "cassandra.consistency.level": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "all",
+    "each_quorum",
+    "quorum",
+    "local_quorum",
+    "one",
+    "two",
+    "three",
+    "local_one",
+    "any",
+    "serial",
+    "local_serial"
+   ]
+  },
+  "cassandra.coordinator.dc": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cassandra.coordinator.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cassandra.page.size": {
+   "type": "int",
+   "stability": "development"
+  },
+  "cassandra.query.idempotent": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "cassandra.speculative_execution.count": {
+   "type": "int",
+   "stability": "development"
+  },
+  "cicd.pipeline.action.name": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "BUILD",
+    "RUN",
+    "SYNC"
+   ]
+  },
+  "cicd.pipeline.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "cicd.pipeline.result": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "success",
+    "failure",
+    "error",
+    "timeout",
+    "cancellation",
+    "skip"
+   ]
+  },
+  "cicd.pipeline.run.id": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "cicd.pipeline.run.state": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "pending",
+    "executing",
+    "finalizing"
+   ]
+  },
+  "cicd.pipeline.run.url.full": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "cicd.pipeline.task.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "cicd.pipeline.task.run.id": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "cicd.pipeline.task.run.result": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "success",
+    "failure",
+    "error",
+    "timeout",
+    "cancellation",
+    "skip"
+   ]
+  },
+  "cicd.pipeline.task.run.url.full": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "cicd.pipeline.task.type": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "build",
+    "test",
+    "deploy"
+   ]
+  },
+  "cicd.system.component": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "cicd.worker.id": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "cicd.worker.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "cicd.worker.state": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "available",
+    "busy",
+    "offline"
+   ]
+  },
+  "cicd.worker.url.full": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "client.address": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "client.as.number": {
+   "type": "int",
+   "stability": "development"
+  },
+  "client.as.organization": {
+   "type": "string",
+   "stability": "development"
+  },
+  "client.mac.address": {
+   "type": "string",
+   "stability": "development"
+  },
+  "client.port": {
+   "type": "int",
+   "stability": "stable"
+  },
+  "client.prefix": {
+   "type": "string",
+   "stability": "development"
+  },
+  "client.service.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "client.service.namespace": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloud.account.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloud.availability_zone": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloud.platform": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "akamai_cloud.compute",
+    "alibaba_cloud_ecs",
+    "alibaba_cloud_fc",
+    "alibaba_cloud_openshift",
+    "aws_ec2",
+    "aws_ecs",
+    "aws_eks",
+    "aws_lambda",
+    "aws_elastic_beanstalk",
+    "aws_app_runner",
+    "aws_openshift",
+    "azure.vm",
+    "azure.container_apps",
+    "azure.container_instances",
+    "azure.aks",
+    "azure.functions",
+    "azure.app_service",
+    "azure.openshift",
+    "azure_vm",
+    "azure_container_apps",
+    "azure_container_instances",
+    "azure_aks",
+    "azure_functions",
+    "azure_app_service",
+    "azure_openshift",
+    "gcp.agent_engine",
+    "gcp_bare_metal_solution",
+    "gcp_compute_engine",
+    "gcp_cloud_run",
+    "gcp_kubernetes_engine",
+    "gcp_cloud_functions",
+    "gcp_app_engine",
+    "gcp_openshift",
+    "hetzner.cloud_server",
+    "ibm_cloud_openshift",
+    "oracle_cloud_compute",
+    "oracle_cloud_oke",
+    "scaleway_cloud_compute",
+    "tencent_cloud_cvm",
+    "tencent_cloud_eks",
+    "tencent_cloud_scf",
+    "vultr.cloud_compute"
+   ]
+  },
+  "cloud.provider": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "akamai_cloud",
+    "alibaba_cloud",
+    "aws",
+    "azure",
+    "gcp",
+    "heroku",
+    "hetzner",
+    "ibm_cloud",
+    "oracle_cloud",
+    "scaleway_cloud",
+    "tencent_cloud",
+    "vultr"
+   ]
+  },
+  "cloud.region": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloud.resource_id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudevents.event_id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudevents.event_source": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudevents.event_spec_version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudevents.event_subject": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudevents.event_type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.app.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.app.instance.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.app.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.org.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.org.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.process.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.process.type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.space.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.space.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.system.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cloudfoundry.system.instance.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "code.column": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "code.column.number"
+   }
+  },
+  "code.column.number": {
+   "type": "int",
+   "stability": "stable"
+  },
+  "code.file.path": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "code.filepath": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "code.file.path"
+   }
+  },
+  "code.function": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "code.function.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "code.line.number": {
+   "type": "int",
+   "stability": "stable"
+  },
+  "code.lineno": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "code.line.number"
+   }
+  },
+  "code.namespace": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "code.stacktrace": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "container.command": {
+   "type": "string",
+   "stability": "development"
+  },
+  "container.command_args": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "container.command_line": {
+   "type": "string",
+   "stability": "development"
+  },
+  "container.cpu.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "user",
+    "system",
+    "kernel"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "cpu.mode"
+   }
+  },
+  "container.csi.plugin.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "container.csi.volume.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "container.id": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "container.image.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "container.image.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "container.image.repo_digests": {
+   "type": "string[]",
+   "stability": "stable"
+  },
+  "container.image.tags": {
+   "type": "string[]",
+   "stability": "stable"
+  },
+  "container.label": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "container.labels": {
+   "type": "string",
+   "stability": "development",
+   "template": true,
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "container.label"
+   }
+  },
+  "container.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "container.runtime": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "container.runtime.name"
+   }
+  },
+  "container.runtime.description": {
+   "type": "string",
+   "stability": "development"
+  },
+  "container.runtime.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "container.runtime.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "cpu.logical_number": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "cpu.mode": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "user",
+    "system",
+    "nice",
+    "idle",
+    "iowait",
+    "interrupt",
+    "steal",
+    "kernel"
+   ]
+  },
+  "cpython.gc.generation": {
+   "type": "int",
+   "stability": "development",
+   "enum": [
+    0,
+    1,
+    2
+   ]
+  },
+  "db.cassandra.consistency_level": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "all",
+    "each_quorum",
+    "quorum",
+    "local_quorum",
+    "one",
+    "two",
+    "three",
+    "local_one",
+    "any",
+    "serial",
+    "local_serial"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "cassandra.consistency.level"
+   }
+  },
+  "db.cassandra.coordinator.dc": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "cassandra.coordinator.dc"
+   }
+  },
+  "db.cassandra.coordinator.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "cassandra.coordinator.id"
+   }
+  },
+  "db.cassandra.idempotence": {
+   "type": "boolean",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "cassandra.query.idempotent"
+   }
+  },
+  "db.cassandra.page_size": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "cassandra.page.size"
+   }
+  },
+  "db.cassandra.speculative_execution_count": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "cassandra.speculative_execution.count"
+   }
+  },
+  "db.cassandra.table": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.collection.name"
+   }
+  },
+  "db.client.connection.pool.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "db.client.connection.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "idle",
+    "used"
+   ]
+  },
+  "db.client.connections.pool.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.client.connection.pool.name"
+   }
+  },
+  "db.client.connections.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "idle",
+    "used"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.client.connection.state"
+   }
+  },
+  "db.collection.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "db.connection_string": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "db.cosmosdb.client_id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.client.id"
+   }
+  },
+  "db.cosmosdb.connection_mode": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "gateway",
+    "direct"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.cosmosdb.connection.mode"
+   }
+  },
+  "db.cosmosdb.consistency_level": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "Strong",
+    "BoundedStaleness",
+    "Session",
+    "Eventual",
+    "ConsistentPrefix"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.cosmosdb.consistency.level"
+   }
+  },
+  "db.cosmosdb.container": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.collection.name"
+   }
+  },
+  "db.cosmosdb.operation_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "batch",
+    "create",
+    "delete",
+    "execute",
+    "execute_javascript",
+    "invalid",
+    "head",
+    "head_feed",
+    "patch",
+    "query",
+    "query_plan",
+    "read",
+    "read_feed",
+    "replace",
+    "upsert"
+   ],
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "db.cosmosdb.regions_contacted": {
+   "type": "string[]",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.cosmosdb.operation.contacted_regions"
+   }
+  },
+  "db.cosmosdb.request_charge": {
+   "type": "double",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.cosmosdb.operation.request_charge"
+   }
+  },
+  "db.cosmosdb.request_content_length": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.cosmosdb.request.body.size"
+   }
+  },
+  "db.cosmosdb.status_code": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "db.cosmosdb.sub_status_code": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.cosmosdb.response.sub_status_code"
+   }
+  },
+  "db.elasticsearch.cluster.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.namespace"
+   }
+  },
+  "db.elasticsearch.node.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "elasticsearch.node.name"
+   }
+  },
+  "db.elasticsearch.path_parts": {
+   "type": "string",
+   "stability": "development",
+   "template": true,
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.operation.parameter"
+   }
+  },
+  "db.instance.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "db.jdbc.driver_classname": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "db.mongodb.collection": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.collection.name"
+   }
+  },
+  "db.mssql.instance_name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "db.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.namespace"
+   }
+  },
+  "db.namespace": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "db.operation": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.operation.name"
+   }
+  },
+  "db.operation.batch.size": {
+   "type": "int",
+   "stability": "stable"
+  },
+  "db.operation.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "db.operation.parameter": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "db.query.parameter": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "db.query.summary": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "db.query.text": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "db.redis.database_index": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "db.response.returned_rows": {
+   "type": "int",
+   "stability": "development"
+  },
+  "db.response.status_code": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "db.sql.table": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "db.statement": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.query.text"
+   }
+  },
+  "db.stored_procedure.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "db.system": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "other_sql",
+    "adabas",
+    "cache",
+    "intersystems_cache",
+    "cassandra",
+    "clickhouse",
+    "cloudscape",
+    "cockroachdb",
+    "coldfusion",
+    "cosmosdb",
+    "couchbase",
+    "couchdb",
+    "db2",
+    "derby",
+    "dynamodb",
+    "edb",
+    "elasticsearch",
+    "filemaker",
+    "firebird",
+    "firstsql",
+    "geode",
+    "h2",
+    "hanadb",
+    "hbase",
+    "hive",
+    "hsqldb",
+    "influxdb",
+    "informix",
+    "ingres",
+    "instantdb",
+    "interbase",
+    "mariadb",
+    "maxdb",
+    "memcached",
+    "mongodb",
+    "mssql",
+    "mssqlcompact",
+    "mysql",
+    "neo4j",
+    "netezza",
+    "opensearch",
+    "oracle",
+    "pervasive",
+    "pointbase",
+    "postgresql",
+    "progress",
+    "redis",
+    "redshift",
+    "spanner",
+    "sqlite",
+    "sybase",
+    "teradata",
+    "trino",
+    "vertica"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.system.name"
+   }
+  },
+  "db.system.name": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "other_sql",
+    "softwareag.adabas",
+    "actian.ingres",
+    "aws.dynamodb",
+    "aws.redshift",
+    "azure.cosmosdb",
+    "intersystems.cache",
+    "cassandra",
+    "clickhouse",
+    "cockroachdb",
+    "couchbase",
+    "couchdb",
+    "derby",
+    "elasticsearch",
+    "firebirdsql",
+    "gcp.spanner",
+    "geode",
+    "h2database",
+    "hbase",
+    "hive",
+    "hsqldb",
+    "ibm.db2",
+    "ibm.informix",
+    "ibm.netezza",
+    "influxdb",
+    "instantdb",
+    "mariadb",
+    "memcached",
+    "mongodb",
+    "microsoft.sql_server",
+    "mysql",
+    "neo4j",
+    "opensearch",
+    "oracle.db",
+    "postgresql",
+    "redis",
+    "sap.hana",
+    "sap.maxdb",
+    "sqlite",
+    "teradata",
+    "trino"
+   ]
+  },
+  "db.user": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "deployment.environment": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "deployment.environment.name"
+   }
+  },
+  "deployment.environment.name": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "production",
+    "staging",
+    "test",
+    "development"
+   ]
+  },
+  "deployment.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "deployment.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "deployment.status": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "failed",
+    "succeeded"
+   ]
+  },
+  "destination.address": {
+   "type": "string",
+   "stability": "development"
+  },
+  "destination.as.number": {
+   "type": "int",
+   "stability": "development"
+  },
+  "destination.as.organization": {
+   "type": "string",
+   "stability": "development"
+  },
+  "destination.mac.address": {
+   "type": "string",
+   "stability": "development"
+  },
+  "destination.port": {
+   "type": "int",
+   "stability": "development"
+  },
+  "destination.prefix": {
+   "type": "string",
+   "stability": "development"
+  },
+  "device.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "device.manufacturer": {
+   "type": "string",
+   "stability": "development"
+  },
+  "device.model.identifier": {
+   "type": "string",
+   "stability": "development"
+  },
+  "device.model.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "disk.io.direction": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "read",
+    "write"
+   ]
+  },
+  "dns.answers": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "dns.question.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "dotnet.gc.heap.generation": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "gen0",
+    "gen1",
+    "gen2",
+    "loh",
+    "poh"
+   ]
+  },
+  "elasticsearch.node.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "enduser.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "enduser.pseudo.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "enduser.role": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "enduser.scope": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "error.message": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "error.type": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "_OTHER"
+   ]
+  },
+  "event.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "exception.escaped": {
+   "type": "boolean",
+   "stability": "stable",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "exception.message": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "exception.stacktrace": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "exception.type": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "faas.coldstart": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "faas.cron": {
+   "type": "string",
+   "stability": "development"
+  },
+  "faas.document.collection": {
+   "type": "string",
+   "stability": "development"
+  },
+  "faas.document.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "faas.document.operation": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "insert",
+    "edit",
+    "delete"
+   ]
+  },
+  "faas.document.time": {
+   "type": "string",
+   "stability": "development"
+  },
+  "faas.instance": {
+   "type": "string",
+   "stability": "development"
+  },
+  "faas.invocation.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "faas.invocation.start_time": {
+   "type": "string",
+   "stability": "development"
+  },
+  "faas.invocation_id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "faas.invocation.id"
+   }
+  },
+  "faas.invoked_name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "faas.invoked_provider": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "alibaba_cloud",
+    "aws",
+    "azure",
+    "gcp",
+    "tencent_cloud"
+   ]
+  },
+  "faas.invoked_region": {
+   "type": "string",
+   "stability": "development"
+  },
+  "faas.max_memory": {
+   "type": "int",
+   "stability": "development"
+  },
+  "faas.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "faas.time": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "faas.invocation.start_time"
+   }
+  },
+  "faas.trigger": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "datasource",
+    "http",
+    "pubsub",
+    "timer",
+    "other"
+   ]
+  },
+  "faas.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "feature_flag.context.id": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "feature_flag.error.message": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "feature_flag.evaluation.error.message": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "feature_flag.error.message"
+   }
+  },
+  "feature_flag.evaluation.reason": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "static",
+    "default",
+    "targeting_match",
+    "split",
+    "cached",
+    "disabled",
+    "unknown",
+    "stale",
+    "error"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "feature_flag.result.reason"
+   }
+  },
+  "feature_flag.key": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "feature_flag.provider.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "feature_flag.provider_name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "feature_flag.provider.name"
+   }
+  },
+  "feature_flag.result.reason": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "static",
+    "default",
+    "targeting_match",
+    "split",
+    "cached",
+    "disabled",
+    "unknown",
+    "stale",
+    "error"
+   ]
+  },
+  "feature_flag.result.value": {
+   "type": "any",
+   "stability": "release_candidate"
+  },
+  "feature_flag.result.variant": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "feature_flag.set.id": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "feature_flag.variant": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "feature_flag.result.variant"
+   }
+  },
+  "feature_flag.version": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "file.accessed": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.attributes": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "file.changed": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.created": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.directory": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.extension": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.fork_name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.group.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.group.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.inode": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.lock.mechanism": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.lock.mode": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.lock.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "read",
+    "write"
+   ]
+  },
+  "file.mode": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.modified": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.owner.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.owner.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.path": {
+   "type": "string",
+   "stability": "development"
+  },
+  "file.size": {
+   "type": "int",
+   "stability": "development"
+  },
+  "file.symbolic_link.target_path": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.apphub.application.container": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.apphub.application.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.apphub.application.location": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.apphub.service.criticality_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "MISSION_CRITICAL",
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+   ]
+  },
+  "gcp.apphub.service.environment_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "PRODUCTION",
+    "STAGING",
+    "TEST",
+    "DEVELOPMENT"
+   ]
+  },
+  "gcp.apphub.service.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.apphub.workload.criticality_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "MISSION_CRITICAL",
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+   ]
+  },
+  "gcp.apphub.workload.environment_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "PRODUCTION",
+    "STAGING",
+    "TEST",
+    "DEVELOPMENT"
+   ]
+  },
+  "gcp.apphub.workload.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.apphub_destination.application.container": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.apphub_destination.application.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.apphub_destination.application.location": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.apphub_destination.service.criticality_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "MISSION_CRITICAL",
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+   ]
+  },
+  "gcp.apphub_destination.service.environment_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "PRODUCTION",
+    "STAGING",
+    "TEST",
+    "DEVELOPMENT"
+   ]
+  },
+  "gcp.apphub_destination.service.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.apphub_destination.workload.criticality_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "MISSION_CRITICAL",
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+   ]
+  },
+  "gcp.apphub_destination.workload.environment_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "PRODUCTION",
+    "STAGING",
+    "TEST",
+    "DEVELOPMENT"
+   ]
+  },
+  "gcp.apphub_destination.workload.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.client.service": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.cloud_run.job.execution": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.cloud_run.job.task_index": {
+   "type": "int",
+   "stability": "development"
+  },
+  "gcp.gce.instance.hostname": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.gce.instance.labels": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "gcp.gce.instance.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.gce.instance_group_manager.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.gce.instance_group_manager.region": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.gce.instance_group_manager.zone": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.pubsub.message.ack_deadline": {
+   "type": "int",
+   "stability": "development"
+  },
+  "gcp.pubsub.message.ack_id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gcp.pubsub.message.delivery_attempt": {
+   "type": "int",
+   "stability": "development"
+  },
+  "gcp.pubsub.message.ordering_key": {
+   "type": "string",
+   "stability": "development"
+  },
+  "gen_ai.agent.description": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.agent.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.agent.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.agent.version": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.completion": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "gen_ai.conversation.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.data_source.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.embeddings.dimension.count": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.evaluation.explanation": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.evaluation.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.evaluation.score.label": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.evaluation.score.value": {
+   "type": "double",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.input.messages": {
+   "type": "any",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.openai.request.response_format": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "text",
+    "json_object",
+    "json_schema"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.openai.request.seed": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.openai.request.service_tier": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "auto",
+    "default"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.openai.response.service_tier": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.openai.response.system_fingerprint": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.operation.name": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "chat",
+    "generate_content",
+    "text_completion",
+    "embeddings",
+    "retrieval",
+    "create_agent",
+    "invoke_agent",
+    "execute_tool",
+    "invoke_workflow"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.output.messages": {
+   "type": "any",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.output.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "text",
+    "json",
+    "image",
+    "speech"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.prompt": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "gen_ai.prompt.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.provider.name": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "openai",
+    "gcp.gen_ai",
+    "gcp.vertex_ai",
+    "gcp.gemini",
+    "anthropic",
+    "cohere",
+    "azure.ai.inference",
+    "azure.ai.openai",
+    "ibm.watsonx.ai",
+    "aws.bedrock",
+    "perplexity",
+    "x_ai",
+    "deepseek",
+    "groq",
+    "mistral_ai"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.choice.count": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.encoding_formats": {
+   "type": "string[]",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.frequency_penalty": {
+   "type": "double",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.max_tokens": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.model": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.presence_penalty": {
+   "type": "double",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.seed": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.stop_sequences": {
+   "type": "string[]",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.stream": {
+   "type": "boolean",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.temperature": {
+   "type": "double",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.top_k": {
+   "type": "double",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.request.top_p": {
+   "type": "double",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.response.finish_reasons": {
+   "type": "string[]",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.response.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.response.model": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.response.time_to_first_chunk": {
+   "type": "double",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.retrieval.documents": {
+   "type": "any",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.retrieval.query.text": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.system": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "openai",
+    "gcp.gen_ai",
+    "gcp.vertex_ai",
+    "gcp.gemini",
+    "vertex_ai",
+    "gemini",
+    "anthropic",
+    "cohere",
+    "az.ai.inference",
+    "az.ai.openai",
+    "azure.ai.inference",
+    "azure.ai.openai",
+    "ibm.watsonx.ai",
+    "aws.bedrock",
+    "perplexity",
+    "xai",
+    "deepseek",
+    "groq",
+    "mistral_ai"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.system_instructions": {
+   "type": "any",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.token.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "input",
+    "output",
+    "output"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.tool.call.arguments": {
+   "type": "any",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.tool.call.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.tool.call.result": {
+   "type": "any",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.tool.definitions": {
+   "type": "any",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.tool.description": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.tool.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.tool.type": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.usage.cache_creation.input_tokens": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.usage.cache_read.input_tokens": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.usage.completion_tokens": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.usage.input_tokens": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.usage.output_tokens": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.usage.prompt_tokens": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.usage.reasoning.output_tokens": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "gen_ai.workflow.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "geo.continent.code": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "AF",
+    "AN",
+    "AS",
+    "EU",
+    "NA",
+    "OC",
+    "SA"
+   ]
+  },
+  "geo.country.iso_code": {
+   "type": "string",
+   "stability": "development"
+  },
+  "geo.locality.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "geo.location.lat": {
+   "type": "double",
+   "stability": "development"
+  },
+  "geo.location.lon": {
+   "type": "double",
+   "stability": "development"
+  },
+  "geo.postal_code": {
+   "type": "string",
+   "stability": "development"
+  },
+  "geo.region.iso_code": {
+   "type": "string",
+   "stability": "development"
+  },
+  "go.cpu.detailed_state": {
+   "type": "string",
+   "stability": "development"
+  },
+  "go.cpu.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "user",
+    "gc",
+    "scavenge",
+    "idle"
+   ]
+  },
+  "go.memory.detailed_type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "go.memory.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "stack",
+    "other"
+   ]
+  },
+  "graphql.document": {
+   "type": "string",
+   "stability": "development"
+  },
+  "graphql.operation.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "graphql.operation.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "query",
+    "mutation",
+    "subscription"
+   ]
+  },
+  "heroku.app.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "heroku.release.commit": {
+   "type": "string",
+   "stability": "development"
+  },
+  "heroku.release.creation_timestamp": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.arch": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "amd64",
+    "arm32",
+    "arm64",
+    "ia64",
+    "ppc32",
+    "ppc64",
+    "s390x",
+    "x86"
+   ]
+  },
+  "host.cpu.cache.l2.size": {
+   "type": "int",
+   "stability": "development"
+  },
+  "host.cpu.family": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.cpu.model.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.cpu.model.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.cpu.stepping": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.cpu.vendor.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.image.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.image.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.image.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.ip": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "host.mac": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "host.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "host.type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "http.client_ip": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "client.address"
+   }
+  },
+  "http.connection.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "active",
+    "idle"
+   ]
+  },
+  "http.flavor": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "1.0",
+    "1.1",
+    "2.0",
+    "3.0",
+    "SPDY",
+    "QUIC"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "http.host": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "http.method": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "http.request.method"
+   }
+  },
+  "http.request.body.content": {
+   "type": "any",
+   "stability": "development"
+  },
+  "http.request.body.size": {
+   "type": "int",
+   "stability": "development"
+  },
+  "http.request.header": {
+   "type": "string[]",
+   "stability": "stable",
+   "template": true
+  },
+  "http.request.method": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "CONNECT",
+    "DELETE",
+    "GET",
+    "HEAD",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT",
+    "TRACE",
+    "QUERY",
+    "_OTHER"
+   ]
+  },
+  "http.request.method_original": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "http.request.resend_count": {
+   "type": "int",
+   "stability": "stable"
+  },
+  "http.request.size": {
+   "type": "int",
+   "stability": "development"
+  },
+  "http.request_content_length": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "http.request_content_length_uncompressed": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "http.request.body.size"
+   }
+  },
+  "http.response.body.content": {
+   "type": "any",
+   "stability": "development"
+  },
+  "http.response.body.size": {
+   "type": "int",
+   "stability": "development"
+  },
+  "http.response.header": {
+   "type": "string[]",
+   "stability": "stable",
+   "template": true
+  },
+  "http.response.size": {
+   "type": "int",
+   "stability": "development"
+  },
+  "http.response.status_code": {
+   "type": "int",
+   "stability": "stable"
+  },
+  "http.response_content_length": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "http.response_content_length_uncompressed": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "http.response.body.size"
+   }
+  },
+  "http.route": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "http.scheme": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "url.scheme"
+   }
+  },
+  "http.server_name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "server.address"
+   }
+  },
+  "http.status_code": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "http.response.status_code"
+   }
+  },
+  "http.target": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "http.url": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "url.full"
+   }
+  },
+  "http.user_agent": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "user_agent.original"
+   }
+  },
+  "hw.battery.capacity": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.battery.chemistry": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.battery.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "charging",
+    "discharging"
+   ]
+  },
+  "hw.bios_version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.driver_version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.enclosure.type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.firmware_version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.gpu.task": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "decoder",
+    "encoder",
+    "general"
+   ]
+  },
+  "hw.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.limit_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "critical",
+    "degraded",
+    "high.critical",
+    "high.degraded",
+    "low.critical",
+    "low.degraded",
+    "max",
+    "throttled",
+    "turbo"
+   ]
+  },
+  "hw.logical_disk.raid_level": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.logical_disk.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "used",
+    "free"
+   ]
+  },
+  "hw.memory.type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.model": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.network.logical_addresses": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "hw.network.physical_address": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.parent": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.physical_disk.smart_attribute": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.physical_disk.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "remaining"
+   ]
+  },
+  "hw.physical_disk.type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.sensor_location": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.serial_number": {
+   "type": "string",
+   "stability": "development"
+  },
+  "hw.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "degraded",
+    "failed",
+    "needs_cleaning",
+    "ok",
+    "predicted_failure"
+   ]
+  },
+  "hw.tape_drive.operation_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "mount",
+    "unmount",
+    "clean"
+   ]
+  },
+  "hw.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "battery",
+    "cpu",
+    "disk_controller",
+    "enclosure",
+    "fan",
+    "gpu",
+    "logical_disk",
+    "memory",
+    "network",
+    "physical_disk",
+    "power_supply",
+    "tape_drive",
+    "temperature",
+    "voltage"
+   ]
+  },
+  "hw.vendor": {
+   "type": "string",
+   "stability": "development"
+  },
+  "ios.app.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "active",
+    "inactive",
+    "background",
+    "foreground",
+    "terminate"
+   ]
+  },
+  "ios.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "active",
+    "inactive",
+    "background",
+    "foreground",
+    "terminate"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "ios.app.state"
+   }
+  },
+  "jsonrpc.protocol.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "jsonrpc.request.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "jvm.buffer.pool.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "jvm.executor.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "jvm.executor.owner.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "jvm.executor.thread.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "active",
+    "idle"
+   ]
+  },
+  "jvm.executor.type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "jvm.gc.action": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "jvm.gc.cause": {
+   "type": "string",
+   "stability": "development"
+  },
+  "jvm.gc.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "jvm.memory.pool.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "jvm.memory.type": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "heap",
+    "non_heap"
+   ]
+  },
+  "jvm.thread.daemon": {
+   "type": "boolean",
+   "stability": "stable"
+  },
+  "jvm.thread.state": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "new",
+    "runnable",
+    "blocked",
+    "waiting",
+    "timed_waiting",
+    "terminated"
+   ]
+  },
+  "k8s.cluster.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.cluster.uid": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.container.ephemeral_storage.fs_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "rootfs",
+    "logs"
+   ]
+  },
+  "k8s.container.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.container.restart_count": {
+   "type": "int",
+   "stability": "stable"
+  },
+  "k8s.container.status.last_terminated_reason": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.container.status.reason": {
+   "type": "string",
+   "stability": "experimental",
+   "enum": [
+    "ContainerCreating",
+    "CrashLoopBackOff",
+    "CreateContainerConfigError",
+    "ErrImagePull",
+    "ImagePullBackOff",
+    "OOMKilled",
+    "Completed",
+    "Error",
+    "ContainerCannotRun"
+   ]
+  },
+  "k8s.container.status.state": {
+   "type": "string",
+   "stability": "experimental",
+   "enum": [
+    "terminated",
+    "running",
+    "waiting"
+   ]
+  },
+  "k8s.cronjob.annotation": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.cronjob.label": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.cronjob.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.cronjob.uid": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.daemonset.annotation": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.daemonset.label": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.daemonset.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.daemonset.uid": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.deployment.annotation": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.deployment.label": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.deployment.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.deployment.uid": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.hpa.metric.type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.hpa.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.hpa.scaletargetref.api_version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.hpa.scaletargetref.kind": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.hpa.scaletargetref.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.hpa.uid": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.hugepage.size": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.job.annotation": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.job.label": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.job.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.job.uid": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.namespace.annotation": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.namespace.label": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.namespace.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.namespace.phase": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "active",
+    "terminating"
+   ]
+  },
+  "k8s.node.annotation": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.node.condition.status": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "true",
+    "false",
+    "unknown"
+   ]
+  },
+  "k8s.node.condition.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "Ready",
+    "DiskPressure",
+    "MemoryPressure",
+    "PIDPressure",
+    "NetworkUnavailable"
+   ]
+  },
+  "k8s.node.label": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.node.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.node.system_container.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.node.uid": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.persistentvolume.annotation": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "k8s.persistentvolume.label": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "k8s.persistentvolume.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.persistentvolume.reclaim_policy": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "Delete",
+    "Recycle",
+    "Retain"
+   ]
+  },
+  "k8s.persistentvolume.status.phase": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "Available",
+    "Bound",
+    "Failed",
+    "Pending",
+    "Released"
+   ]
+  },
+  "k8s.persistentvolume.uid": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.persistentvolumeclaim.annotation": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "k8s.persistentvolumeclaim.label": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "k8s.persistentvolumeclaim.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.persistentvolumeclaim.status.phase": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "Bound",
+    "Lost",
+    "Pending"
+   ]
+  },
+  "k8s.persistentvolumeclaim.uid": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.pod.annotation": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.pod.hostname": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.pod.ip": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.pod.label": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.pod.labels": {
+   "type": "string",
+   "stability": "development",
+   "template": true,
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "k8s.pod.label"
+   }
+  },
+  "k8s.pod.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.pod.start_time": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.pod.status.phase": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "Pending",
+    "Running",
+    "Succeeded",
+    "Failed",
+    "Unknown"
+   ]
+  },
+  "k8s.pod.status.reason": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "Evicted",
+    "NodeAffinity",
+    "NodeLost",
+    "Shutdown",
+    "UnexpectedAdmissionError"
+   ]
+  },
+  "k8s.pod.uid": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.replicaset.annotation": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.replicaset.label": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.replicaset.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.replicaset.uid": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.replicationcontroller.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.replicationcontroller.uid": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.resourcequota.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.resourcequota.resource_name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.resourcequota.uid": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.service.annotation": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "k8s.service.endpoint.address_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "IPv4",
+    "IPv6",
+    "FQDN"
+   ]
+  },
+  "k8s.service.endpoint.condition": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "ready",
+    "serving",
+    "terminating"
+   ]
+  },
+  "k8s.service.endpoint.zone": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.service.label": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "k8s.service.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.service.publish_not_ready_addresses": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "k8s.service.selector": {
+   "type": "string",
+   "stability": "development",
+   "template": true
+  },
+  "k8s.service.traffic_distribution": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.service.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "ClusterIP",
+    "NodePort",
+    "LoadBalancer",
+    "ExternalName"
+   ]
+  },
+  "k8s.service.uid": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.statefulset.annotation": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.statefulset.label": {
+   "type": "string",
+   "stability": "stable",
+   "template": true
+  },
+  "k8s.statefulset.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.statefulset.uid": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "k8s.storageclass.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.volume.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "k8s.volume.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "persistentVolumeClaim",
+    "configMap",
+    "downwardAPI",
+    "emptyDir",
+    "secret",
+    "local"
+   ]
+  },
+  "kafka.cluster.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "kafka.message.key": {
+   "type": "string",
+   "stability": "development"
+  },
+  "kafka.message.tombstone": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "kafka.offset": {
+   "type": "int",
+   "stability": "development"
+  },
+  "linux.memory.slab.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "reclaimable",
+    "unreclaimable"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "system.memory.linux.slab.state"
+   }
+  },
+  "log.file.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "log.file.name_resolved": {
+   "type": "string",
+   "stability": "development"
+  },
+  "log.file.path": {
+   "type": "string",
+   "stability": "development"
+  },
+  "log.file.path_resolved": {
+   "type": "string",
+   "stability": "development"
+  },
+  "log.iostream": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "stdout",
+    "stderr"
+   ]
+  },
+  "log.record.original": {
+   "type": "string",
+   "stability": "development"
+  },
+  "log.record.uid": {
+   "type": "string",
+   "stability": "development"
+  },
+  "mainframe.lpar.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "mcp.method.name": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "notifications/cancelled",
+    "initialize",
+    "notifications/initialized",
+    "notifications/progress",
+    "ping",
+    "resources/list",
+    "resources/templates/list",
+    "resources/read",
+    "notifications/resources/list_changed",
+    "resources/subscribe",
+    "resources/unsubscribe",
+    "notifications/resources/updated",
+    "prompts/list",
+    "prompts/get",
+    "notifications/prompts/list_changed",
+    "tools/list",
+    "tools/call",
+    "notifications/tools/list_changed",
+    "logging/setLevel",
+    "notifications/message",
+    "sampling/createMessage",
+    "completion/complete",
+    "roots/list",
+    "notifications/roots/list_changed",
+    "elicitation/create"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "mcp.protocol.version": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "mcp.resource.uri": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "mcp.session.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "message.compressed_size": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "message.id": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "message.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "SENT",
+    "RECEIVED"
+   ],
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "message.uncompressed_size": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "messaging.batch.message_count": {
+   "type": "int",
+   "stability": "development"
+  },
+  "messaging.client.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "messaging.client_id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "messaging.client.id"
+   }
+  },
+  "messaging.consumer.group.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "messaging.destination.anonymous": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "messaging.destination.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "messaging.destination.partition.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "messaging.destination.subscription.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "messaging.destination.template": {
+   "type": "string",
+   "stability": "development"
+  },
+  "messaging.destination.temporary": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "messaging.destination_publish.anonymous": {
+   "type": "boolean",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "messaging.destination_publish.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "messaging.eventhubs.consumer.group": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "messaging.consumer.group.name"
+   }
+  },
+  "messaging.eventhubs.message.enqueued_time": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.eventhubs.message.enqueued_time"
+   }
+  },
+  "messaging.gcp_pubsub.message.ack_deadline": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "gcp.pubsub.message.ack_deadline"
+   }
+  },
+  "messaging.gcp_pubsub.message.ack_id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "gcp.pubsub.message.ack_id"
+   }
+  },
+  "messaging.gcp_pubsub.message.delivery_attempt": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "gcp.pubsub.message.delivery_attempt"
+   }
+  },
+  "messaging.gcp_pubsub.message.ordering_key": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "gcp.pubsub.message.ordering_key"
+   }
+  },
+  "messaging.kafka.cluster.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "kafka.cluster.id"
+   }
+  },
+  "messaging.kafka.consumer.group": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "messaging.consumer.group.name"
+   }
+  },
+  "messaging.kafka.destination.partition": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "messaging.kafka.message.key": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "kafka.message.key"
+   }
+  },
+  "messaging.kafka.message.offset": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "kafka.offset"
+   }
+  },
+  "messaging.kafka.message.tombstone": {
+   "type": "boolean",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "kafka.message.tombstone"
+   }
+  },
+  "messaging.kafka.offset": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "kafka.offset"
+   }
+  },
+  "messaging.message.body.size": {
+   "type": "int",
+   "stability": "development"
+  },
+  "messaging.message.conversation_id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "messaging.message.envelope.size": {
+   "type": "int",
+   "stability": "development"
+  },
+  "messaging.message.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "messaging.operation": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "messaging.operation.type"
+   }
+  },
+  "messaging.operation.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "messaging.operation.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "create",
+    "send",
+    "receive",
+    "process",
+    "settle",
+    "deliver",
+    "publish"
+   ]
+  },
+  "messaging.rabbitmq.destination.routing_key": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rabbitmq.destination.routing_key"
+   }
+  },
+  "messaging.rabbitmq.message.delivery_tag": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rabbitmq.message.delivery_tag"
+   }
+  },
+  "messaging.rocketmq.client_group": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "messaging.rocketmq.consumption_model": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "clustering",
+    "broadcasting"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rocketmq.consumption_model"
+   }
+  },
+  "messaging.rocketmq.message.delay_time_level": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rocketmq.message.delay_time_level"
+   }
+  },
+  "messaging.rocketmq.message.delivery_timestamp": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rocketmq.message.delivery_timestamp"
+   }
+  },
+  "messaging.rocketmq.message.group": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rocketmq.message.group"
+   }
+  },
+  "messaging.rocketmq.message.keys": {
+   "type": "string[]",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rocketmq.message.keys"
+   }
+  },
+  "messaging.rocketmq.message.tag": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rocketmq.message.tag"
+   }
+  },
+  "messaging.rocketmq.message.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "normal",
+    "fifo",
+    "delay",
+    "transaction"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rocketmq.message.type"
+   }
+  },
+  "messaging.rocketmq.namespace": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rocketmq.namespace"
+   }
+  },
+  "messaging.servicebus.destination.subscription_name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "messaging.destination.subscription.name"
+   }
+  },
+  "messaging.servicebus.disposition_status": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "complete",
+    "abandon",
+    "dead_letter",
+    "defer"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.servicebus.disposition_status"
+   }
+  },
+  "messaging.servicebus.message.delivery_count": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.servicebus.message.delivery_count"
+   }
+  },
+  "messaging.servicebus.message.enqueued_time": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "azure.servicebus.message.enqueued_time"
+   }
+  },
+  "messaging.system": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "activemq",
+    "aws.sns",
+    "aws_sqs",
+    "eventgrid",
+    "eventhubs",
+    "servicebus",
+    "gcp_pubsub",
+    "jms",
+    "kafka",
+    "rabbitmq",
+    "rocketmq",
+    "pulsar"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "messaging.system.name"
+   }
+  },
+  "messaging.system.name": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "activemq",
+    "aws.sns",
+    "aws.sqs",
+    "azure.eventgrid",
+    "azure.eventhubs",
+    "azure.servicebus",
+    "gcp.pubsub",
+    "jms",
+    "kafka",
+    "rabbitmq",
+    "rocketmq",
+    "pulsar"
+   ]
+  },
+  "net.host.ip": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "network.local.address"
+   }
+  },
+  "net.host.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "server.address"
+   }
+  },
+  "net.host.port": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "server.port"
+   }
+  },
+  "net.peer.ip": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "network.peer.address"
+   }
+  },
+  "net.peer.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "net.peer.port": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "net.protocol.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "network.protocol.name"
+   }
+  },
+  "net.protocol.version": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "network.protocol.version"
+   }
+  },
+  "net.sock.family": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "inet",
+    "inet6",
+    "unix"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "net.sock.host.addr": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "network.local.address"
+   }
+  },
+  "net.sock.host.port": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "network.local.port"
+   }
+  },
+  "net.sock.peer.addr": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "network.peer.address"
+   }
+  },
+  "net.sock.peer.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "net.sock.peer.port": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "network.peer.port"
+   }
+  },
+  "net.transport": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "ip_tcp",
+    "ip_udp",
+    "pipe",
+    "inproc",
+    "other"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "network.transport"
+   }
+  },
+  "network.carrier.icc": {
+   "type": "string",
+   "stability": "development"
+  },
+  "network.carrier.mcc": {
+   "type": "string",
+   "stability": "development"
+  },
+  "network.carrier.mnc": {
+   "type": "string",
+   "stability": "development"
+  },
+  "network.carrier.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "network.connection.state": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "closed",
+    "close_wait",
+    "closing",
+    "established",
+    "fin_wait_1",
+    "fin_wait_2",
+    "last_ack",
+    "listen",
+    "syn_received",
+    "syn_sent",
+    "time_wait"
+   ]
+  },
+  "network.connection.subtype": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "gprs",
+    "edge",
+    "umts",
+    "cdma",
+    "evdo_0",
+    "evdo_a",
+    "cdma2000_1xrtt",
+    "hsdpa",
+    "hsupa",
+    "hspa",
+    "iden",
+    "evdo_b",
+    "lte",
+    "ehrpd",
+    "hspap",
+    "gsm",
+    "td_scdma",
+    "iwlan",
+    "nr",
+    "nrnsa",
+    "lte_ca"
+   ]
+  },
+  "network.connection.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "wifi",
+    "wired",
+    "cell",
+    "unavailable",
+    "unknown"
+   ]
+  },
+  "network.interface.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "network.io.direction": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "transmit",
+    "receive"
+   ]
+  },
+  "network.local.address": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "network.local.as.number": {
+   "type": "int",
+   "stability": "development"
+  },
+  "network.local.as.organization": {
+   "type": "string",
+   "stability": "development"
+  },
+  "network.local.mac.address": {
+   "type": "string",
+   "stability": "development"
+  },
+  "network.local.port": {
+   "type": "int",
+   "stability": "stable"
+  },
+  "network.local.prefix": {
+   "type": "string",
+   "stability": "development"
+  },
+  "network.peer.address": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "network.peer.as.number": {
+   "type": "int",
+   "stability": "development"
+  },
+  "network.peer.as.organization": {
+   "type": "string",
+   "stability": "development"
+  },
+  "network.peer.mac.address": {
+   "type": "string",
+   "stability": "development"
+  },
+  "network.peer.port": {
+   "type": "int",
+   "stability": "stable"
+  },
+  "network.peer.prefix": {
+   "type": "string",
+   "stability": "development"
+  },
+  "network.protocol.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "network.protocol.version": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "network.transport": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "tcp",
+    "udp",
+    "pipe",
+    "unix",
+    "quic"
+   ]
+  },
+  "network.type": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "ipv4",
+    "ipv6"
+   ]
+  },
+  "nfs.operation.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "nfs.server.repcache.status": {
+   "type": "string",
+   "stability": "development"
+  },
+  "nodejs.eventloop.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "active",
+    "idle"
+   ]
+  },
+  "oci.manifest.digest": {
+   "type": "string",
+   "stability": "development"
+  },
+  "onc_rpc.procedure.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "onc_rpc.procedure.number": {
+   "type": "int",
+   "stability": "development"
+  },
+  "onc_rpc.program.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "onc_rpc.version": {
+   "type": "int",
+   "stability": "development"
+  },
+  "openai.api.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "chat_completions",
+    "responses"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "openai.request.service_tier": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "auto",
+    "default"
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "openai.response.service_tier": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "openai.response.system_fingerprint": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "openshift.clusterquota.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "openshift.clusterquota.uid": {
+   "type": "string",
+   "stability": "development"
+  },
+  "opentracing.ref_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "child_of",
+    "follows_from"
+   ],
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "oracle.db.domain": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "oracle.db.instance.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "oracle.db.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "oracle.db.pdb": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "oracle.db.service": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "oracle_cloud.realm": {
+   "type": "string",
+   "stability": "development"
+  },
+  "os.build_id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "os.description": {
+   "type": "string",
+   "stability": "development"
+  },
+  "os.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "os.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "windows",
+    "linux",
+    "darwin",
+    "freebsd",
+    "netbsd",
+    "openbsd",
+    "dragonflybsd",
+    "hpux",
+    "aix",
+    "solaris",
+    "z_os",
+    "zos"
+   ]
+  },
+  "os.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "otel.component.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "otel.component.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "batching_span_processor",
+    "simple_span_processor",
+    "batching_log_processor",
+    "simple_log_processor",
+    "otlp_grpc_span_exporter",
+    "otlp_http_span_exporter",
+    "otlp_http_json_span_exporter",
+    "zipkin_http_span_exporter",
+    "otlp_grpc_log_exporter",
+    "otlp_http_log_exporter",
+    "otlp_http_json_log_exporter",
+    "periodic_metric_reader",
+    "otlp_grpc_metric_exporter",
+    "otlp_http_metric_exporter",
+    "otlp_http_json_metric_exporter",
+    "prometheus_http_text_metric_exporter"
+   ]
+  },
+  "otel.event.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "otel.library.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "otel.scope.name"
+   }
+  },
+  "otel.library.version": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "otel.scope.version"
+   }
+  },
+  "otel.scope.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "otel.scope.schema_url": {
+   "type": "string",
+   "stability": "development"
+  },
+  "otel.scope.version": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "otel.span.parent.origin": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "none",
+    "local",
+    "remote"
+   ]
+  },
+  "otel.span.sampling_result": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "DROP",
+    "RECORD_ONLY",
+    "RECORD_AND_SAMPLE"
+   ]
+  },
+  "otel.status_code": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "OK",
+    "ERROR"
+   ]
+  },
+  "otel.status_description": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "peer.service": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "pool.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.client.connection.pool.name"
+   }
+  },
+  "pprof.location.is_folded": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "pprof.mapping.has_filenames": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "pprof.mapping.has_functions": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "pprof.mapping.has_inline_frames": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "pprof.mapping.has_line_numbers": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "pprof.profile.comment": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "pprof.profile.doc_url": {
+   "type": "string",
+   "stability": "development"
+  },
+  "pprof.profile.drop_frames": {
+   "type": "string",
+   "stability": "development"
+  },
+  "pprof.profile.keep_frames": {
+   "type": "string",
+   "stability": "development"
+  },
+  "pprof.scope.default_sample_type": {
+   "type": "string",
+   "stability": "development"
+  },
+  "pprof.scope.sample_type_order": {
+   "type": "int[]",
+   "stability": "development"
+  },
+  "process.args_count": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "process.command": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.command_args": {
+   "type": "string[]",
+   "stability": "release_candidate"
+  },
+  "process.command_line": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.context_switch.type": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "voluntary",
+    "involuntary"
+   ]
+  },
+  "process.context_switch_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "voluntary",
+    "involuntary"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "process.context_switch.type"
+   }
+  },
+  "process.cpu.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "system",
+    "user",
+    "wait"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "cpu.mode"
+   }
+  },
+  "process.creation.time": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.environment_variable": {
+   "type": "string",
+   "stability": "release_candidate",
+   "template": true
+  },
+  "process.executable.build_id.gnu": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.executable.build_id.go": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.executable.build_id.htlhash": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.executable.build_id.profiling": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "process.executable.build_id.htlhash"
+   }
+  },
+  "process.executable.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.executable.path": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.exit.code": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "process.exit.time": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.group_leader.pid": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "process.interactive": {
+   "type": "boolean",
+   "stability": "release_candidate"
+  },
+  "process.linux.cgroup": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.owner": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.paging.fault_type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "major",
+    "minor"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "system.paging.fault.type"
+   }
+  },
+  "process.parent_pid": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "process.pid": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "process.real_user.id": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "process.real_user.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.runtime.description": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.runtime.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.runtime.version": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.saved_user.id": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "process.saved_user.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.session_leader.pid": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "process.state": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "running",
+    "sleeping",
+    "stopped",
+    "defunct"
+   ]
+  },
+  "process.title": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.user.id": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "process.user.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "process.vpid": {
+   "type": "int",
+   "stability": "release_candidate"
+  },
+  "process.working_directory": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "profile.frame.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "dotnet",
+    "jvm",
+    "kernel",
+    "native",
+    "perl",
+    "php",
+    "cpython",
+    "ruby",
+    "v8js",
+    "beam",
+    "go",
+    "rust",
+    "luajit",
+    "cuda"
+   ]
+  },
+  "rabbitmq.destination.routing_key": {
+   "type": "string",
+   "stability": "development"
+  },
+  "rabbitmq.message.delivery_tag": {
+   "type": "int",
+   "stability": "development"
+  },
+  "rocketmq.consumption_model": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "clustering",
+    "broadcasting"
+   ]
+  },
+  "rocketmq.message.delay_time_level": {
+   "type": "int",
+   "stability": "development"
+  },
+  "rocketmq.message.delivery_timestamp": {
+   "type": "int",
+   "stability": "development"
+  },
+  "rocketmq.message.group": {
+   "type": "string",
+   "stability": "development"
+  },
+  "rocketmq.message.keys": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "rocketmq.message.tag": {
+   "type": "string",
+   "stability": "development"
+  },
+  "rocketmq.message.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "normal",
+    "fifo",
+    "delay",
+    "transaction"
+   ]
+  },
+  "rocketmq.namespace": {
+   "type": "string",
+   "stability": "development"
+  },
+  "rpc.connect_rpc.error_code": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "cancelled",
+    "unknown",
+    "invalid_argument",
+    "deadline_exceeded",
+    "not_found",
+    "already_exists",
+    "permission_denied",
+    "resource_exhausted",
+    "failed_precondition",
+    "aborted",
+    "out_of_range",
+    "unimplemented",
+    "internal",
+    "unavailable",
+    "data_loss",
+    "unauthenticated"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rpc.status_code"
+   }
+  },
+  "rpc.connect_rpc.request.metadata": {
+   "type": "string[]",
+   "stability": "development",
+   "template": true,
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rpc.request.header"
+   }
+  },
+  "rpc.connect_rpc.response.metadata": {
+   "type": "string[]",
+   "stability": "development",
+   "template": true,
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "rpc.grpc.request.metadata": {
+   "type": "string[]",
+   "stability": "development",
+   "template": true,
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rpc.request.header"
+   }
+  },
+  "rpc.grpc.response.metadata": {
+   "type": "string[]",
+   "stability": "development",
+   "template": true,
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "rpc.grpc.status_code": {
+   "type": "int",
+   "stability": "development",
+   "enum": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "rpc.jsonrpc.error_code": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "rpc.jsonrpc.error_message": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "rpc.jsonrpc.request_id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "jsonrpc.request.id"
+   }
+  },
+  "rpc.jsonrpc.version": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "jsonrpc.protocol.version"
+   }
+  },
+  "rpc.message.compressed_size": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "rpc.message.id": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "rpc.message.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "SENT",
+    "RECEIVED"
+   ],
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "rpc.message.uncompressed_size": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "obsoleted"
+   }
+  },
+  "rpc.method": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "rpc.method_original": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "rpc.request.header": {
+   "type": "string[]",
+   "stability": "release_candidate",
+   "template": true
+  },
+  "rpc.request.metadata": {
+   "type": "string[]",
+   "stability": "development",
+   "template": true,
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rpc.request.header"
+   }
+  },
+  "rpc.response.header": {
+   "type": "string[]",
+   "stability": "release_candidate",
+   "template": true
+  },
+  "rpc.response.metadata": {
+   "type": "string[]",
+   "stability": "development",
+   "template": true,
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "rpc.response.status_code": {
+   "type": "string",
+   "stability": "release_candidate",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rpc.status_code"
+   }
+  },
+  "rpc.response.trailer": {
+   "type": "string[]",
+   "stability": "release_candidate",
+   "template": true
+  },
+  "rpc.service": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "rpc.status_code": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "rpc.system": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "grpc",
+    "java_rmi",
+    "dotnet_wcf",
+    "apache_dubbo",
+    "connect_rpc",
+    "onc_rpc",
+    "jsonrpc"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "rpc.system.name"
+   }
+  },
+  "rpc.system.name": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "grpc",
+    "dubbo",
+    "connectrpc",
+    "jsonrpc"
+   ]
+  },
+  "security_rule.category": {
+   "type": "string",
+   "stability": "development"
+  },
+  "security_rule.description": {
+   "type": "string",
+   "stability": "development"
+  },
+  "security_rule.license": {
+   "type": "string",
+   "stability": "development"
+  },
+  "security_rule.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "security_rule.reference": {
+   "type": "string",
+   "stability": "development"
+  },
+  "security_rule.ruleset.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "security_rule.uuid": {
+   "type": "string",
+   "stability": "development"
+  },
+  "security_rule.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "server.address": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "server.as.number": {
+   "type": "int",
+   "stability": "development"
+  },
+  "server.as.organization": {
+   "type": "string",
+   "stability": "development"
+  },
+  "server.mac.address": {
+   "type": "string",
+   "stability": "development"
+  },
+  "server.port": {
+   "type": "int",
+   "stability": "stable"
+  },
+  "server.prefix": {
+   "type": "string",
+   "stability": "development"
+  },
+  "server.service.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "server.service.namespace": {
+   "type": "string",
+   "stability": "development"
+  },
+  "service.criticality": {
+   "type": "string",
+   "stability": "alpha",
+   "enum": [
+    "critical",
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "service.instance.cost_center.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "service.instance.cost_center.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "service.instance.id": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "service.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "service.namespace": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "service.peer.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "service.peer.namespace": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "service.version": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "session.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "session.previous_id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "signalr.connection.status": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "normal_closure",
+    "timeout",
+    "app_shutdown"
+   ]
+  },
+  "signalr.transport": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "server_sent_events",
+    "long_polling",
+    "web_sockets"
+   ]
+  },
+  "source.address": {
+   "type": "string",
+   "stability": "development"
+  },
+  "source.as.number": {
+   "type": "int",
+   "stability": "development"
+  },
+  "source.as.organization": {
+   "type": "string",
+   "stability": "development"
+  },
+  "source.mac.address": {
+   "type": "string",
+   "stability": "development"
+  },
+  "source.port": {
+   "type": "int",
+   "stability": "development"
+  },
+  "source.prefix": {
+   "type": "string",
+   "stability": "development"
+  },
+  "state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "idle",
+    "used"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "db.client.connection.state"
+   }
+  },
+  "system.cpu.logical_number": {
+   "type": "int",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "cpu.logical_number"
+   }
+  },
+  "system.cpu.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "user",
+    "system",
+    "nice",
+    "idle",
+    "iowait",
+    "interrupt",
+    "steal"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "cpu.mode"
+   }
+  },
+  "system.device": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "system.device.name"
+   }
+  },
+  "system.device.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "system.filesystem.mode": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "system.filesystem.mountpoint": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "system.filesystem.state": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "used",
+    "free",
+    "reserved"
+   ]
+  },
+  "system.filesystem.type": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "fat32",
+    "exfat",
+    "ntfs",
+    "refs",
+    "hfsplus",
+    "ext4"
+   ]
+  },
+  "system.memory.linux.hugepages.state": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "free",
+    "used"
+   ]
+  },
+  "system.memory.linux.slab.state": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "reclaimable",
+    "unreclaimable"
+   ]
+  },
+  "system.memory.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "used",
+    "available",
+    "free",
+    "shared",
+    "buffers",
+    "cached"
+   ]
+  },
+  "system.network.state": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "close",
+    "close_wait",
+    "closing",
+    "delete",
+    "established",
+    "fin_wait_1",
+    "fin_wait_2",
+    "last_ack",
+    "listen",
+    "syn_recv",
+    "syn_sent",
+    "time_wait"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "network.connection.state"
+   }
+  },
+  "system.paging.direction": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "in",
+    "out"
+   ]
+  },
+  "system.paging.fault.type": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "major",
+    "minor"
+   ]
+  },
+  "system.paging.state": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "used",
+    "free"
+   ]
+  },
+  "system.paging.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "major",
+    "minor"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "system.paging.fault.type"
+   }
+  },
+  "system.process.status": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "running",
+    "sleeping",
+    "stopped",
+    "defunct"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "process.state"
+   }
+  },
+  "system.processes.status": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "running",
+    "sleeping",
+    "stopped",
+    "defunct"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "process.state"
+   }
+  },
+  "telemetry.distro.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "telemetry.distro.version": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "telemetry.sdk.language": {
+   "type": "string",
+   "stability": "stable",
+   "enum": [
+    "cpp",
+    "dotnet",
+    "erlang",
+    "go",
+    "java",
+    "kotlin",
+    "nodejs",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "webjs"
+   ]
+  },
+  "telemetry.sdk.name": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "telemetry.sdk.version": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "test.case.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "test.case.result.status": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "pass",
+    "fail"
+   ]
+  },
+  "test.suite.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "test.suite.run.status": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "success",
+    "failure",
+    "skipped",
+    "aborted",
+    "timed_out",
+    "in_progress"
+   ]
+  },
+  "thread.id": {
+   "type": "int",
+   "stability": "development"
+  },
+  "thread.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.cipher": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.client.certificate": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.client.certificate_chain": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "tls.client.hash.md5": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.client.hash.sha1": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.client.hash.sha256": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.client.issuer": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.client.ja3": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.client.not_after": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.client.not_before": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.client.server_name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "server.address"
+   }
+  },
+  "tls.client.subject": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.client.supported_ciphers": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "tls.curve": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.established": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "tls.next_protocol": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.protocol.name": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "ssl",
+    "tls"
+   ]
+  },
+  "tls.protocol.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.resumed": {
+   "type": "boolean",
+   "stability": "development"
+  },
+  "tls.server.certificate": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.server.certificate_chain": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "tls.server.hash.md5": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.server.hash.sha1": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.server.hash.sha256": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.server.issuer": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.server.ja3s": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.server.not_after": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.server.not_before": {
+   "type": "string",
+   "stability": "development"
+  },
+  "tls.server.subject": {
+   "type": "string",
+   "stability": "development"
+  },
+  "url.domain": {
+   "type": "string",
+   "stability": "development"
+  },
+  "url.extension": {
+   "type": "string",
+   "stability": "development"
+  },
+  "url.fragment": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "url.full": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "url.original": {
+   "type": "string",
+   "stability": "development"
+  },
+  "url.path": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "url.port": {
+   "type": "int",
+   "stability": "development"
+  },
+  "url.query": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "url.registered_domain": {
+   "type": "string",
+   "stability": "development"
+  },
+  "url.scheme": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "url.subdomain": {
+   "type": "string",
+   "stability": "development"
+  },
+  "url.template": {
+   "type": "string",
+   "stability": "development"
+  },
+  "url.top_level_domain": {
+   "type": "string",
+   "stability": "development"
+  },
+  "user.email": {
+   "type": "string",
+   "stability": "development"
+  },
+  "user.full_name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "user.hash": {
+   "type": "string",
+   "stability": "development"
+  },
+  "user.id": {
+   "type": "string",
+   "stability": "development"
+  },
+  "user.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "user.roles": {
+   "type": "string[]",
+   "stability": "development"
+  },
+  "user_agent.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "user_agent.original": {
+   "type": "string",
+   "stability": "stable"
+  },
+  "user_agent.os.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "user_agent.os.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "user_agent.synthetic.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "bot",
+    "test"
+   ]
+  },
+  "user_agent.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "v8js.gc.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "major",
+    "minor",
+    "incremental",
+    "weakcb"
+   ]
+  },
+  "v8js.heap.space.name": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "new_space",
+    "old_space",
+    "code_space",
+    "map_space",
+    "large_object_space",
+    "read_only_space",
+    "shared_space",
+    "trusted_space",
+    "shared_trusted_space",
+    "new_large_object_space",
+    "code_large_object_space",
+    "shared_large_object_space",
+    "shared_trusted_large_object_space",
+    "trusted_large_object_space"
+   ]
+  },
+  "v8js.resource.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "Immediate",
+    "TCPServerWrap",
+    "TCPWrap",
+    "Timeout",
+    "TTYWrap"
+   ]
+  },
+  "vcs.change.id": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "vcs.change.state": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "open",
+    "wip",
+    "closed",
+    "merged"
+   ]
+  },
+  "vcs.change.title": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "vcs.line_change.type": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "added",
+    "removed"
+   ]
+  },
+  "vcs.owner.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "vcs.provider.name": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "github",
+    "gitlab",
+    "gittea",
+    "gitea",
+    "bitbucket"
+   ]
+  },
+  "vcs.ref.base.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "vcs.ref.base.revision": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "vcs.ref.base.type": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "branch",
+    "tag"
+   ]
+  },
+  "vcs.ref.head.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "vcs.ref.head.revision": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "vcs.ref.head.type": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "branch",
+    "tag"
+   ]
+  },
+  "vcs.ref.type": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "branch",
+    "tag"
+   ]
+  },
+  "vcs.repository.change.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "vcs.change.id"
+   }
+  },
+  "vcs.repository.change.title": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "vcs.change.title"
+   }
+  },
+  "vcs.repository.name": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "vcs.repository.ref.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "vcs.ref.head.name"
+   }
+  },
+  "vcs.repository.ref.revision": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "vcs.ref.head.revision"
+   }
+  },
+  "vcs.repository.ref.type": {
+   "type": "string",
+   "stability": "development",
+   "enum": [
+    "branch",
+    "tag"
+   ],
+   "deprecated": {
+    "reason": "renamed",
+    "renamed_to": "vcs.ref.head.type"
+   }
+  },
+  "vcs.repository.url.full": {
+   "type": "string",
+   "stability": "release_candidate"
+  },
+  "vcs.revision_delta.direction": {
+   "type": "string",
+   "stability": "release_candidate",
+   "enum": [
+    "behind",
+    "ahead"
+   ]
+  },
+  "webengine.description": {
+   "type": "string",
+   "stability": "development"
+  },
+  "webengine.name": {
+   "type": "string",
+   "stability": "development"
+  },
+  "webengine.version": {
+   "type": "string",
+   "stability": "development"
+  },
+  "zos.smf.id": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  },
+  "zos.sysplex.name": {
+   "type": "string",
+   "stability": "development",
+   "deprecated": {
+    "reason": "uncategorized"
+   }
+  }
+ }
+}

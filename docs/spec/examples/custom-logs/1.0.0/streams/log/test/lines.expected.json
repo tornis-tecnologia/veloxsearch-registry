@@ -1,0 +1,58 @@
+[
+  {
+    "severity": {
+      "number": 9,
+      "text": "INFO"
+    },
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "instrumentationScope": {
+      "name": "velox.custom-logs",
+      "version": "1.0.0"
+    },
+    "resource": {
+      "attributes": {
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "time": "2026-01-01T00:00:00.000Z",
+    "body": "2026-11-12 10:15:02 INFO GET /health 200 1ms",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "instrumentationScope": {
+      "name": "velox.custom-logs",
+      "version": "1.0.0"
+    },
+    "resource": {
+      "attributes": {
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "time": "2026-01-01T00:00:00.000Z",
+    "body": "something happened without a level",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "severity": {
+      "number": 17,
+      "text": "ERROR"
+    },
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "instrumentationScope": {
+      "name": "velox.custom-logs",
+      "version": "1.0.0"
+    },
+    "resource": {
+      "attributes": {
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "time": "2026-01-01T00:00:00.000Z",
+    "body": "ERROR db connection refused",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  }
+]

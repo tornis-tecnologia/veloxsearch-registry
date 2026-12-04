@@ -1,0 +1,38 @@
+# Decision 24: package versions rewritten in place by the normalization
+# migration (no deployment uses them yet). Exempt from R19 until the migration
+# is merged; then this file is emptied.
+agent-self/1.0.0
+blob/1.0.0
+collectd/1.0.0
+custom-logs/1.0.0
+docker-events/1.0.0
+docker-metrics/1.0.0
+ebpf/1.0.0
+elasticsearch-bulk/1.0.0
+fluent-forward/1.0.0
+gpu/1.0.0
+http-endpoint/1.0.0
+kafka-consumer/1.0.0
+kafka/1.0.0
+kubernetes-events/1.0.0
+mongo/1.0.0
+mqtt/1.0.0
+mysql/1.0.0
+nginx/1.0.0
+opentelemetry/1.0.0
+podman-metrics/1.0.0
+postgres/1.0.0
+processes/1.0.0
+prometheus/1.0.0
+rabbitmq/1.0.0
+redis/1.0.0
+serial/1.0.0
+splunk-hec/1.0.0
+ssh/1.0.0
+statsd/1.0.0
+syslog-server/1.0.0
+system/1.0.0
+tcp-json/1.0.0
+traefik/1.0.0
+udp-json/1.0.0
+windows/1.0.0

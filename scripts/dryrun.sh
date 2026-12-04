@@ -53,7 +53,7 @@ for d in "${dirs[@]}"; do
         if grep -q "no stream enabled" "$OUT/$name.$v.render.err"; then echo "skip $name  (no stream enabled by default)"; continue; fi
         echo "::error::$name: render failed"; cat "$OUT/$name.$v.render.err"; fail=1; continue
       fi
-      if docker run --rm -e VELOX_OS_USER=u -e VELOX_OS_PASSWORD=p -e VELOX_OTLP_USER=u -e VELOX_OTLP_PASSWORD=p \
+      if docker run --rm -e VELOX_OS_USER=u -e VELOX_OS_PASSWORD=p -e VELOX_OTLP_USER=u -e VELOX_OTLP_PASSWORD=p -e VELOX_HOST_NAME=h -e VELOX_OS_TYPE=linux \
           -v "$OUT:/cfg:ro" "fluent/fluent-bit:$v" /fluent-bit/bin/fluent-bit -c "/cfg/$name.$v.yaml" --dry-run >"$OUT/$name.$v.log" 2>&1 \
          && grep -q "configuration test is successful" "$OUT/$name.$v.log"; then
         echo "ok   $name  fluent-bit:$v"

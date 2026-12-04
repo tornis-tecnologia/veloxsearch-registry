@@ -28,6 +28,52 @@
     "event_type": {
       "$ref": "common.schema.json#/$defs/event_type"
     },
+    "schema": {
+      "description": "Normalization family (spec §16). otel: OpenTelemetry log model + semconv; ocsf: OCSF event classes; raw: stored as received (traces until the GenAI phase). Absent only for metrics streams and streams listed in tests/normalization-pending.txt.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family"
+      ],
+      "properties": {
+        "family": {
+          "enum": [
+            "otel",
+            "ocsf",
+            "raw"
+          ]
+        },
+        "ocsf_classes": {
+          "description": "OCSF class_uid values the stream emits; the first is the primary class (correlation aliases follow it).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "family": {
+            "const": "ocsf"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "ocsf_classes"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "ocsf_classes"
+          ]
+        }
+      }
+    },
     "enabled": {
       "type": "boolean",
       "default": true,
