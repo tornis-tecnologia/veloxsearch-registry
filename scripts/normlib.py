@@ -20,8 +20,9 @@ SEMCONV_VERSION = "1.45.0"
 OCSF_VERSION = "1.10.0"
 NAMESPACE = "default"
 
-FAMILIES = {"otel": "logs", "ocsf": "ocsf", "raw": "traces"}
-FAMILY_EVENT_TYPE = {"otel": "logs", "ocsf": "logs", "raw": "traces"}
+# Fluent Bit collects logs and metrics only (decision 27): no traces family.
+FAMILIES = {"otel": "logs", "ocsf": "ocsf"}
+FAMILY_EVENT_TYPE = {"otel": "logs", "ocsf": "logs"}
 DATASET_RE = re.compile(r"^[a-z0-9_]+\.[a-z0-9_]+$")
 RESERVED_DATASET_PREFIXES = ("otel.",)          # logs-otel-v1-* belongs to Data Prepper
 
@@ -72,6 +73,8 @@ def names(package_id: str, version: str, stream_id: str, stream_doc: dict) -> di
     typ = FAMILIES[fam]
     ds = dataset(package_id, stream_id)
     base = f"{typ}-{ds}"
+    # OCSF: the primary class (first declared) is composed last, so its
+    # mapping wins where classes disagree on a field
     bases = (["velox-otel-logs@base"] if fam == "otel"
              else [f"velox-ocsf-{c}@base" for c in reversed(ocsf_classes(stream_doc))] if fam == "ocsf"
              else [])

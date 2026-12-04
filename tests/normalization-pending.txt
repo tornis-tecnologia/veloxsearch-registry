@@ -21,8 +21,6 @@ mongo/log
 mqtt/messages
 mysql/error
 mysql/slowlog
-opentelemetry/logs
-opentelemetry/traces
 postgres/log
 processes/process
 rabbitmq/log

@@ -277,8 +277,6 @@ def compile_policy(pkg: L.Package, activation: dict | None, ctx: dict, cat: L.Ca
                     "resource.attributes.os.type": "${VELOX_OS_TYPE}"}
         elif fam == "ocsf":
             meta = {"device.hostname": "${VELOX_HOST_NAME}"}
-        elif fam == "raw":
-            meta = {}
         if et == "metrics":
             chain.append({"name": "labels", "insert": [f"{k.replace('.', '_')} {v}" for k, v in meta.items()]})
         else:
@@ -308,7 +306,7 @@ def compile_policy(pkg: L.Package, activation: dict | None, ctx: dict, cat: L.Ca
                 "index": artifact, "write_operation": "create", "suppress_type_name": "on",
                 "trace_error": "on",
             }
-            if nm and nm["family"] != "raw":
+            if nm:
                 # the pipeline of this policy's package version (decision 19)
                 out["pipeline"] = nm["pipeline"]
             if o.get("path"):
@@ -420,7 +418,7 @@ def compile_backend_normalized(pkg: L.Package, st: L.Stream, sa: dict | None) ->
     if hooks:
         objs[f"_component_template/{nm['custom_template']} (create if absent)"] = {"template": {}}
         objs[f"_ingest/pipeline/{nm['custom_pipeline']} (create if absent)"] = {"processors": []}
-    if pipe is not None and nm["family"] != "raw":
+    if pipe is not None:
         pipe["processors"] = identity_processors(pkg, nm["family"]) + pipe["processors"]
         if hooks:
             pipe["processors"].append({"pipeline": {"name": nm["custom_pipeline"]}})
@@ -429,7 +427,7 @@ def compile_backend_normalized(pkg: L.Package, st: L.Stream, sa: dict | None) ->
         objs[f"_plugins/_ism/policies/{nm['ism_policy']}"] = ism_policy(
             life, f"{pkg.id}/{st.id}", nm["index_template"])
     settings = {}
-    if pipe is not None and nm["family"] != "raw":
+    if pipe is not None:
         settings["index.default_pipeline"] = nm["pipeline"]
     if nm["final_pipeline"]:
         settings["index.final_pipeline"] = nm["final_pipeline"]

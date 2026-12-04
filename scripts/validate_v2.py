@@ -363,16 +363,17 @@ def check_normalization(pkg: L.Package, st: L.Stream, where: str):
     key = f"{pkg.id}/{st.id}" if pkg.dir.is_relative_to(L.PACKAGES) else None
     fam = N.family(st.doc)
     if fam is None:
-        if st.doc.get("event_type") in ("logs", "traces") and key not in PENDING:
-            err(f"{where}: R25 a {st.doc.get('event_type')} stream declares schema.family "
+        if st.doc.get("event_type") == "traces":
+            err(f"{where}: R25 Fluent Bit collects logs and metrics only; traces go through "
+                f"the OpenTelemetry Collector and Data Prepper (decision 27)")
+        elif st.doc.get("event_type") == "logs" and key not in PENDING:
+            err(f"{where}: R25 a logs stream declares schema.family "
                 f"(or is listed in tests/normalization-pending.txt while it is migrated)")
         return
     if key in PENDING:
         err(f"{where}: declares schema.family; remove {key} from tests/normalization-pending.txt")
     for e in N.check_stream_decl(pkg.id, st.id, st.doc):
         err(f"{where}: {e}")
-    if fam == "raw":
-        return
     classes = N.ocsf_classes(st.doc)
     be = st.doc.get("backend") or {}
     if be.get("index_template"):
@@ -417,7 +418,7 @@ def check_dashboard_fields(pkg: L.Package, obj: dict, where: str):
     sid = next((str(r.get("id"))[7:] for r in obj.get("references") or []
                 if r.get("type") == "index-pattern" and str(r.get("id", "")).startswith("stream:")), None)
     st = next((s for s in pkg.streams if s.id == sid), None)
-    if st is None or N.family(st.doc) in (None, "raw"):
+    if st is None or N.family(st.doc) is None:
         return
     be = st.doc.get("backend") or {}
     props = {}

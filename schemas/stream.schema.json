@@ -29,7 +29,7 @@
       "$ref": "common.schema.json#/$defs/event_type"
     },
     "schema": {
-      "description": "Normalization family (spec §16). otel: OpenTelemetry log model + semconv; ocsf: OCSF event classes; raw: stored as received (traces until the GenAI phase). Absent only for metrics streams and streams listed in tests/normalization-pending.txt.",
+      "description": "Normalization family (spec §16). otel: OpenTelemetry log model + semconv; ocsf: OCSF event classes. Fluent Bit collects logs and metrics only (decision 27): a traces stream has no family and is refused. Absent only for metrics streams and streams listed in tests/normalization-pending.txt.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -39,8 +39,7 @@
         "family": {
           "enum": [
             "otel",
-            "ocsf",
-            "raw"
+            "ocsf"
           ]
         },
         "ocsf_classes": {

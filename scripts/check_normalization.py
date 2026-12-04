@@ -104,6 +104,10 @@ nm = N.names("custom-logs", "1.2.0", "log", {"schema": {"family": "otel"}})
 if (nm["data_stream"], nm["pipeline"]) != ("logs-custom_logs.log-default", "logs-custom_logs.log-1.2.0"):
     failures.append(f"names: {nm}")
 
+nm = N.names("system", "1.0.0", "auth", {"schema": {"family": "ocsf", "ocsf_classes": [3002, 1007, 0]}})
+if nm["base_templates"][-1] != "velox-ocsf-3002@base":
+    failures.append(f"primary OCSF class must compose last: {nm['base_templates']}")
+
 gen = subprocess.run([sys.executable, str(N.ROOT / "scripts" / "gen_base.py"), "--check"], capture_output=True, text=True)
 if gen.returncode:
     failures.append("base/ is out of date:\n" + gen.stderr)
