@@ -277,8 +277,6 @@ def compile_policy(pkg: L.Package, activation: dict | None, ctx: dict, cat: L.Ca
                     "resource.attributes.os.type": "${VELOX_OS_TYPE}"}
         elif fam == "ocsf":
             meta = {"device.hostname": "${VELOX_HOST_NAME}"}
-        elif fam == "raw":
-            meta = {}
         if et == "metrics":
             chain.append({"name": "labels", "insert": [f"{k.replace('.', '_')} {v}" for k, v in meta.items()]})
         else:
@@ -308,7 +306,7 @@ def compile_policy(pkg: L.Package, activation: dict | None, ctx: dict, cat: L.Ca
                 "index": artifact, "write_operation": "create", "suppress_type_name": "on",
                 "trace_error": "on",
             }
-            if nm and nm["family"] != "raw":
+            if nm:
                 # the pipeline of this policy's package version (decision 19)
                 out["pipeline"] = nm["pipeline"]
             if o.get("path"):
@@ -409,17 +407,18 @@ def compile_backend_normalized(pkg: L.Package, st: L.Stream, sa: dict | None) ->
         return objs
     tpl, pipe, life = backend_assets(st, sa)
     template = copy.deepcopy(tpl["template"])
+    # OCSF correlation aliases point at fields of the class base templates. A
+    # component template is validated on its own, so they live in the index
+    # template's own mappings, which are validated after composition.
+    alias_props = {}
     if nm["family"] == "ocsf":
-        aliases = N.correlation_aliases(N.ocsf_classes(s))
-        if aliases:
-            props = template.setdefault("mappings", {}).setdefault("properties", {})
-            for alias, target in aliases.items():
-                set_path(props, ".properties.".join(alias.split(".")), {"type": "alias", "path": target})
+        for alias, target in N.correlation_aliases(N.ocsf_classes(s)).items():
+            set_path(alias_props, ".properties.".join(alias.split(".")), {"type": "alias", "path": target})
     objs[f"_component_template/{nm['package_template']}"] = {"template": template}
     if hooks:
         objs[f"_component_template/{nm['custom_template']} (create if absent)"] = {"template": {}}
         objs[f"_ingest/pipeline/{nm['custom_pipeline']} (create if absent)"] = {"processors": []}
-    if pipe is not None and nm["family"] != "raw":
+    if pipe is not None:
         pipe["processors"] = identity_processors(pkg, nm["family"]) + pipe["processors"]
         if hooks:
             pipe["processors"].append({"pipeline": {"name": nm["custom_pipeline"]}})
@@ -428,7 +427,7 @@ def compile_backend_normalized(pkg: L.Package, st: L.Stream, sa: dict | None) ->
         objs[f"_plugins/_ism/policies/{nm['ism_policy']}"] = ism_policy(
             life, f"{pkg.id}/{st.id}", nm["index_template"])
     settings = {}
-    if pipe is not None and nm["family"] != "raw":
+    if pipe is not None:
         settings["index.default_pipeline"] = nm["pipeline"]
     if nm["final_pipeline"]:
         settings["index.final_pipeline"] = nm["final_pipeline"]
@@ -436,7 +435,8 @@ def compile_backend_normalized(pkg: L.Package, st: L.Stream, sa: dict | None) ->
     objs[f"_index_template/{nm['index_template']}"] = {
         "index_patterns": nm["index_patterns"], "data_stream": ds, "priority": 200,
         "composed_of": nm["base_templates"] + [nm["package_template"]] + ([nm["custom_template"]] if hooks else []),
-        "template": {"settings": settings} if settings else {},
+        "template": {**({"settings": settings} if settings else {}),
+                     **({"mappings": {"properties": alias_props}} if alias_props else {})},
         "_meta": {"package": pkg.id, "version": pkg.version, "stream": st.id, "family": nm["family"]},
     }
     objs[f"index-pattern/{nm['index_pattern']}"] = {"title": f"{nm['index_template']}-*",

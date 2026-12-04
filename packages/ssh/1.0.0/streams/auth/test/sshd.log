@@ -8,6 +8,8 @@ Nov 12 10:15:31 web-01 sshd[2260]: Disconnected from user deploy 10.0.0.5 port 4
 Nov 12 10:15:40 web-01 sshd[2270]: error: maximum authentication attempts exceeded for invalid user test from 203.0.113.50 port 60000 ssh2 [preauth]
 Nov 12 10:15:41 web-01 sshd[2271]: Connection closed by 192.0.2.10 port 33000 [preauth]
 Nov 12 10:15:42 web-01 sshd-session[2272]: Failed password for ubuntu from 203.0.113.77 port 41000 ssh2
+Nov 12 10:15:50 web-01 sshd[2280]: Server listening on 0.0.0.0 port 22.
+2026-11-12T10:16:05.123456-03:00 web-01 sshd[2290]: Accepted password for alice from 192.0.2.20 port 50500 ssh2
 Nov 12 10:16:00 web-01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
 Nov  3 09:01:00 web-01 CRON[999]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
 this line is not syslog at all

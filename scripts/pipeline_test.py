@@ -10,7 +10,9 @@ per line of the .log; keys absent from the expected document are ignored, so
 an expectation can be partial; `null` means the field must be absent).
 A <case>.in.json (a JSON list of documents) is the input for streams whose
 records do not start as a `log` line (journald, kmsg); its expectation is
-<case>.expected.json as well.
+<case>.expected.json as well. For a normalized stream the agent parses the
+line (decision 26), so a <case>.log is fed as <case>.fb.json: what Fluent Bit
+sent for it (scripts/fb_capture.py).
 
 A stream whose backend has no `ingest_pipeline` or no test/ directory is
 reported as "no test" (a warning, not a failure) so coverage is visible.
@@ -158,12 +160,22 @@ def main():
                     # already-structured input (a journal entry, a kmsg record)
                     docs = L.load_json(case)
                     exp_file = case.with_name(case.name[:-len(".in.json")] + ".expected.json")
+                elif normalized:
+                    # what the agent sends for these lines (scripts/fb_capture.py, decision 26)
+                    fb = case.with_name(case.name[:-len(".log")] + ".fb.json")
+                    if not fb.is_file():
+                        failures.append(f"{label}/{case.name}: no {fb.name} (run scripts/fb_capture.py)")
+                        continue
+                    docs = L.load_json(fb)
+                    exp_file = case.with_suffix(".expected.json")
                 else:
                     lines = [ln for ln in case.read_text().splitlines() if ln.strip()]
                     docs = [{"log": ln, "@timestamp": FIXED_TS} for ln in lines]
                     exp_file = case.with_suffix(".expected.json")
                 if normalized:
-                    docs = [{"@timestamp": FIXED_TS, "observedTime": FIXED_TS, **AGENT_STAMPS[fam], **d} for d in docs]
+                    docs = [{"@timestamp": FIXED_TS, **AGENT_STAMPS[fam], **d} for d in docs]
+                    if fam == "otel":
+                        docs = [{**d, "observedTime": FIXED_TS} for d in docs]
                 got = simulate(url, pipeline, docs)
                 if args.update:
                     exp_file.write_text(json.dumps(got, indent=2, ensure_ascii=False) + "\n")

@@ -76,10 +76,16 @@ jobs:
       - name: packages/index.json is current
         run: '[ -d packages ] && python3 -I scripts/build_index.py --check || echo "no packages/ yet"'
       # Every package renders with its defaults (and every tests/activations
-      # fixture) into a configuration that Fluent Bit 3.2 and the current
-      # release both accept.
+      # fixture) into a configuration that the minimum Fluent Bit (3.2), the
+      # last 4.x, 5.0 and the current release all accept.
       - name: Render and dry-run with Fluent Bit
-        run: FB_VERSIONS="3.2 latest" scripts/dryrun.sh
+        run: FB_VERSIONS="3.2 4.2 5.0 latest" scripts/dryrun.sh
+      # Normalized streams parse at the agent (decision 26): what Fluent Bit
+      # sends for each test line is committed as test/<case>.fb.json and fed to
+      # the ingest pipeline tests. Any supported Fluent Bit that parses
+      # differently fails here.
+      - name: Fluent Bit captures are current
+        run: python3 -I scripts/fb_capture.py --examples --check --fb 3.2,4.0,4.2,5.0,latest
       - name: Dry-run the spec example too
         run: |
           out=$(mktemp -d)

@@ -1,72 +1,25 @@
 {
-  "description": "system/syslog: BSD and RFC 5424-style syslog lines",
+  "description": "system/syslog: syslog header split by the agent's parser, mapped to OpenTelemetry semantic conventions 1.45.0",
   "processors": [
     {
       "script": {
-        "tag": "keep_original",
-        "if": "ctx.log != null",
+        "tag": "normalize",
         "lang": "painless",
-        "source": "ctx.event = ctx.event == null ? new HashMap() : ctx.event; ctx.event.original = ctx.log;"
+        "source": "void put(Map m, String k, def v) { String[] p = k.splitOnToken('.'); Map c = m; for (int i = 0; i < p.length - 1; i++) { if (!(c.get(p[i]) instanceof Map)) { c.put(p[i], new HashMap()); } c = (Map) c.get(p[i]); } c.put(p[p.length - 1], v); } Map a = ctx.attributes instanceof Map ? ctx.attributes : new HashMap();\nMap ren = ['ident': 'process.executable.name', 'pid': 'process.pid', 'host': 'system.syslog.hostname', 'log.file.path': 'log.file.path'];\nfor (def e : ren.entrySet()) { if (ctx.containsKey(e.getKey())) { def v = ctx.remove(e.getKey()); if (v != null && v != '') { put(a, e.getValue(), v); } } }\ndef line = ctx.remove('log');\nctx._original = line;\nctx.body = ctx.containsKey('message') ? ctx.remove('message') : line;\nif (!a.isEmpty()) { ctx.attributes = a; }"
       }
     },
     {
-      "grok": {
-        "tag": "parse",
-        "field": "log",
-        "ignore_missing": true,
-        "patterns": [
-          "^%{SYSLOGTIMESTAMP:_ts} %{SYSLOGHOST:host.name} %{PROG:process.name}(?:\\[%{POSINT:process.pid:int}\\])?: ?%{GREEDYDATA:message}$",
-          "^%{TIMESTAMP_ISO8601:_ts} %{SYSLOGHOST:host.name} %{PROG:process.name}(?:\\[%{POSINT:process.pid:int}\\])?: ?%{GREEDYDATA:message}$"
-        ],
-        "pattern_definitions": {
-          "PROG": "[A-Za-z0-9._/@-]+"
-        },
-        "on_failure": [
-          {
-            "rename": {
-              "field": "log",
-              "target_field": "message",
-              "ignore_missing": true
-            }
-          },
-          {
-            "set": {
-              "field": "event.outcome",
-              "value": "unparsed"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "date": {
-        "tag": "timestamp",
-        "if": "ctx._ts != null",
-        "field": "_ts",
-        "formats": [
-          "MMM dd HH:mm:ss",
-          "MMM  d HH:mm:ss",
-          "MMM d HH:mm:ss",
-          "ISO8601"
-        ],
-        "target_field": "@timestamp",
-        "on_failure": [
-          {
-            "remove": {
-              "field": "_ts",
-              "ignore_missing": true
-            }
-          }
-        ]
+      "script": {
+        "tag": "keep_original",
+        "lang": "painless",
+        "if": "ctx._original != null && ctx._original != ctx.body",
+        "source": "void put(Map m, String k, def v) { String[] p = k.splitOnToken('.'); Map c = m; for (int i = 0; i < p.length - 1; i++) { if (!(c.get(p[i]) instanceof Map)) { c.put(p[i], new HashMap()); } c = (Map) c.get(p[i]); } c.put(p[p.length - 1], v); } if (ctx.attributes == null) { ctx.attributes = new HashMap(); } put(ctx.attributes, 'log.record.original', ctx._original);"
       }
     },
     {
       "remove": {
         "tag": "cleanup",
-        "field": [
-          "_ts",
-          "log"
-        ],
+        "field": "_original",
         "ignore_missing": true
       }
     }

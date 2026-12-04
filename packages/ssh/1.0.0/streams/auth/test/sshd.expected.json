@@ -1,269 +1,569 @@
 [
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2231
+    "activity_name": "Logon",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:02.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 2,
+    "activity_id": 1,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "ssh": {
-      "method": "password"
-    },
-    "source": {
+    "raw_data": "Nov 12 10:15:02 web-01 sshd[2231]: Failed password for invalid user admin from 203.0.113.9 port 51022 ssh2",
+    "class_name": "Authentication",
+    "severity": "Low",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 51022,
       "ip": "203.0.113.9"
     },
     "message": "Failed password for invalid user admin from 203.0.113.9 port 51022 ssh2",
-    "event": {
-      "category": "authentication",
-      "action": "login",
-      "outcome": "failure"
+    "status_detail": "Failed",
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2231
+      }
     },
+    "auth_protocol": "password",
+    "service": {
+      "name": "sshd"
+    },
+    "auth_protocol_id": 99,
+    "class_uid": 3002,
+    "severity_id": 2,
+    "time": 1794478502000,
     "user": {
       "name": "admin"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300201,
+    "status": "Failure"
   },
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2240
+    "activity_name": "Logon",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:09.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 1,
+    "activity_id": 1,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "ssh": {
-      "method": "publickey"
-    },
-    "source": {
+    "raw_data": "Nov 12 10:15:09 web-01 sshd[2240]: Accepted publickey for deploy from 10.0.0.5 port 40112 ssh2: ED25519 SHA256:abcdEFGH1234",
+    "class_name": "Authentication",
+    "severity": "Informational",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 40112,
       "ip": "10.0.0.5"
     },
     "message": "Accepted publickey for deploy from 10.0.0.5 port 40112 ssh2: ED25519 SHA256:abcdEFGH1234",
-    "event": {
-      "category": "authentication",
-      "action": "login",
-      "outcome": "success"
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2240
+      }
     },
+    "auth_protocol": "publickey",
+    "service": {
+      "name": "sshd"
+    },
+    "auth_protocol_id": 99,
+    "class_uid": 3002,
+    "severity_id": 1,
+    "time": 1794478509000,
     "user": {
       "name": "deploy"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300201,
+    "status": "Success"
   },
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2245
+    "activity_name": "Logon",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:12.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 1,
+    "activity_id": 1,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "ssh": {
-      "method": "password"
-    },
-    "source": {
+    "raw_data": "Nov 12 10:15:12 web-01 sshd[2245]: Accepted password for root from 2001:db8::7 port 55123 ssh2",
+    "class_name": "Authentication",
+    "severity": "Informational",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 55123,
       "ip": "2001:db8::7"
     },
     "message": "Accepted password for root from 2001:db8::7 port 55123 ssh2",
-    "event": {
-      "category": "authentication",
-      "action": "login",
-      "outcome": "success"
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2245
+      }
     },
+    "auth_protocol": "password",
+    "service": {
+      "name": "sshd"
+    },
+    "auth_protocol_id": 99,
+    "class_uid": 3002,
+    "severity_id": 1,
+    "time": 1794478512000,
     "user": {
       "name": "root"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300201,
+    "status": "Success"
   },
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2251
+    "activity_name": "Logon",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:20.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 2,
+    "activity_id": 1,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "source": {
+    "raw_data": "Nov 12 10:15:20 web-01 sshd[2251]: Invalid user oracle from 198.51.100.7 port 40222",
+    "class_name": "Authentication",
+    "severity": "Low",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 40222,
       "ip": "198.51.100.7"
     },
     "message": "Invalid user oracle from 198.51.100.7 port 40222",
-    "event": {
-      "category": "authentication",
-      "action": "invalid_user",
-      "outcome": "failure"
+    "status_detail": "Invalid user",
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2251
+      }
     },
+    "service": {
+      "name": "sshd"
+    },
+    "class_uid": 3002,
+    "severity_id": 2,
+    "time": 1794478520000,
     "user": {
       "name": "oracle"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300201,
+    "status": "Failure"
   },
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2251
+    "activity_name": "Logoff",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:21.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 2,
+    "activity_id": 2,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "source": {
+    "raw_data": "Nov 12 10:15:21 web-01 sshd[2251]: Connection closed by invalid user oracle 198.51.100.7 port 40222 [preauth]",
+    "class_name": "Authentication",
+    "severity": "Low",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 40222,
       "ip": "198.51.100.7"
     },
     "message": "Connection closed by invalid user oracle 198.51.100.7 port 40222 [preauth]",
-    "event": {
-      "category": "authentication",
-      "action": "connection_closed",
-      "outcome": "unknown"
+    "status_detail": "Connection closed (preauth)",
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2251
+      }
     },
+    "service": {
+      "name": "sshd"
+    },
+    "class_uid": 3002,
+    "severity_id": 2,
+    "time": 1794478521000,
     "user": {
       "name": "oracle"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300202,
+    "status": "Failure"
   },
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2260
+    "activity_name": "Logoff",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:30.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 2,
+    "activity_id": 2,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "source": {
+    "raw_data": "Nov 12 10:15:30 web-01 sshd[2260]: Disconnected from authenticating user root 198.51.100.8 port 2222 [preauth]",
+    "class_name": "Authentication",
+    "severity": "Low",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 2222,
       "ip": "198.51.100.8"
     },
     "message": "Disconnected from authenticating user root 198.51.100.8 port 2222 [preauth]",
-    "event": {
-      "category": "authentication",
-      "action": "disconnect",
-      "outcome": "unknown"
+    "status_detail": "Disconnected (preauth)",
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2260
+      }
     },
+    "service": {
+      "name": "sshd"
+    },
+    "class_uid": 3002,
+    "severity_id": 2,
+    "time": 1794478530000,
     "user": {
       "name": "root"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300202,
+    "status": "Failure"
   },
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2260
+    "severity": "Informational",
+    "activity_name": "Logoff",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:31.000Z",
-    "host": {
-      "name": "web-01"
-    },
-    "source": {
+    "category_uid": 3,
+    "category_name": "Identity & Access Management",
+    "src_endpoint": {
       "port": 40112,
       "ip": "10.0.0.5"
     },
+    "is_remote": true,
     "message": "Disconnected from user deploy 10.0.0.5 port 40112",
-    "event": {
-      "category": "authentication",
-      "action": "disconnect",
-      "outcome": "unknown"
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2260
+      }
     },
+    "status_id": 1,
+    "service": {
+      "name": "sshd"
+    },
+    "activity_id": 2,
+    "class_uid": 3002,
+    "dst_endpoint": {
+      "hostname": "web-01"
+    },
+    "severity_id": 1,
+    "time": 1794478531000,
+    "raw_data": "Nov 12 10:15:31 web-01 sshd[2260]: Disconnected from user deploy 10.0.0.5 port 40112",
+    "class_name": "Authentication",
     "user": {
       "name": "deploy"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300202,
+    "status": "Success"
   },
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2270
+    "activity_name": "Logon",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:40.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 2,
+    "activity_id": 1,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "source": {
+    "raw_data": "Nov 12 10:15:40 web-01 sshd[2270]: error: maximum authentication attempts exceeded for invalid user test from 203.0.113.50 port 60000 ssh2 [preauth]",
+    "class_name": "Authentication",
+    "severity": "Medium",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 60000,
       "ip": "203.0.113.50"
     },
     "message": "error: maximum authentication attempts exceeded for invalid user test from 203.0.113.50 port 60000 ssh2 [preauth]",
-    "event": {
-      "category": "authentication",
-      "action": "max_auth_attempts",
-      "outcome": "failure"
+    "status_detail": "maximum authentication attempts exceeded",
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2270
+      }
     },
+    "service": {
+      "name": "sshd"
+    },
+    "class_uid": 3002,
+    "severity_id": 3,
+    "time": 1794478540000,
     "user": {
       "name": "test"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300201,
+    "status": "Failure"
   },
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2271
+    "activity_name": "Logoff",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:41.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 2,
+    "activity_id": 2,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "source": {
+    "raw_data": "Nov 12 10:15:41 web-01 sshd[2271]: Connection closed by 192.0.2.10 port 33000 [preauth]",
+    "class_name": "Authentication",
+    "severity": "Low",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 33000,
       "ip": "192.0.2.10"
     },
     "message": "Connection closed by 192.0.2.10 port 33000 [preauth]",
-    "event": {
-      "category": "authentication",
-      "action": "connection_closed",
-      "outcome": "unknown"
-    }
+    "status_detail": "Connection closed (preauth)",
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2271
+      }
+    },
+    "service": {
+      "name": "sshd"
+    },
+    "class_uid": 3002,
+    "severity_id": 2,
+    "time": 1794478541000,
+    "user": {
+      "type_id": 0
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300202,
+    "status": "Failure"
   },
   {
-    "process": {
-      "name": "sshd-session",
-      "pid": 2272
+    "activity_name": "Logon",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:42.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 2,
+    "activity_id": 1,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "ssh": {
-      "method": "password"
-    },
-    "source": {
+    "raw_data": "Nov 12 10:15:42 web-01 sshd-session[2272]: Failed password for ubuntu from 203.0.113.77 port 41000 ssh2",
+    "class_name": "Authentication",
+    "severity": "Low",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 41000,
       "ip": "203.0.113.77"
     },
     "message": "Failed password for ubuntu from 203.0.113.77 port 41000 ssh2",
-    "event": {
-      "category": "authentication",
-      "action": "login",
-      "outcome": "failure"
+    "status_detail": "Failed",
+    "actor": {
+      "process": {
+        "name": "sshd-session",
+        "pid": 2272
+      }
     },
+    "auth_protocol": "password",
+    "service": {
+      "name": "sshd"
+    },
+    "auth_protocol_id": 99,
+    "class_uid": 3002,
+    "severity_id": 2,
+    "time": 1794478542000,
     "user": {
       "name": "ubuntu"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300201,
+    "status": "Failure"
   },
   {
-    "host": {
-      "name": "web-01"
+    "severity": "Informational",
+    "activity_name": "Other",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "process": {
-      "name": "sudo"
+    "category_uid": 0,
+    "message": "Server listening on 0.0.0.0 port 22.",
+    "unmapped": {
+      "host": "web-01"
     },
-    "@timestamp": "2026-11-12T10:16:00.000Z",
-    "message": "  deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx"
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2280
+      }
+    },
+    "class_uid": 0,
+    "activity_id": 99,
+    "severity_id": 1,
+    "time": 1794478550000,
+    "raw_data": "Nov 12 10:15:50 web-01 sshd[2280]: Server listening on 0.0.0.0 port 22.",
+    "class_name": "Base Event",
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 99
   },
   {
-    "host": {
-      "name": "web-01"
+    "activity_name": "Logon",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.ssh",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "process": {
-      "name": "CRON",
-      "pid": 999
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 1,
+    "activity_id": 1,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "@timestamp": "2026-11-03T09:01:00.000Z",
-    "message": "pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)"
-  },
-  {
-    "@timestamp": "2026-01-01T00:00:00.000Z",
-    "message": "this line is not syslog at all",
-    "event": {
-      "outcome": "unparsed"
-    }
+    "raw_data": "2026-11-12T10:16:05.123456-03:00 web-01 sshd[2290]: Accepted password for alice from 192.0.2.20 port 50500 ssh2",
+    "class_name": "Authentication",
+    "severity": "Informational",
+    "category_uid": 3,
+    "src_endpoint": {
+      "port": 50500,
+      "ip": "192.0.2.20"
+    },
+    "message": "Accepted password for alice from 192.0.2.20 port 50500 ssh2",
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2290
+      }
+    },
+    "auth_protocol": "password",
+    "service": {
+      "name": "sshd"
+    },
+    "auth_protocol_id": 99,
+    "class_uid": 3002,
+    "severity_id": 1,
+    "time": 1794489365123,
+    "user": {
+      "name": "alice"
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300201,
+    "status": "Success"
   }
 ]

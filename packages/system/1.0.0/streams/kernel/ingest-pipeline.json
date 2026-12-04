@@ -1,17 +1,12 @@
 {
-  "description": "system/kernel: kmsg records (priority, sequence, msg)",
+  "description": "system/kernel: kmsg records (already structured by the kmsg input) mapped to OpenTelemetry semantic conventions 1.45.0",
   "processors": [
-    {"rename": {"tag": "message", "field": "msg", "target_field": "message", "ignore_missing": true}},
-    {"convert": {"tag": "priority", "field": "priority", "target_field": "log.syslog.priority", "type": "integer", "ignore_missing": true, "ignore_failure": true}},
     {
       "script": {
-        "tag": "severity",
-        "if": "ctx.log?.syslog?.priority != null",
+        "tag": "normalize",
         "lang": "painless",
-        "source": "def names = ['emergency','alert','critical','error','warning','notice','informational','debug']; int p = ctx.log.syslog.priority; if (p >= 0 && p < 8) { ctx.log.level = names[p]; }"
+        "source": "void put(Map m, String k, def v) { String[] p = k.splitOnToken('.'); Map c = m; for (int i = 0; i < p.length - 1; i++) { if (!(c.get(p[i]) instanceof Map)) { c.put(p[i], new HashMap()); } c = (Map) c.get(p[i]); } c.put(p[p.length - 1], v); } \nMap a = ctx.attributes instanceof Map ? ctx.attributes : new HashMap();\nif (ctx.containsKey('priority')) { def lv = ['0': 'emerg', '1': 'alert', '2': 'crit', '3': 'err', '4': 'warning', '5': 'notice', '6': 'info', '7': 'debug'].get(ctx.remove('priority').toString()); if (lv != null) { ctx.severity = ['text': lv]; } }\nif (ctx.containsKey('sequence')) { put(a, 'system.kernel.sequence', ((Number) ctx.remove('sequence')).longValue()); }\nctx.body = ctx.containsKey('msg') ? ctx.remove('msg') : '';\nctx.remove('sec'); ctx.remove('usec');\nif (!a.isEmpty()) { ctx.attributes = a; }"
       }
-    },
-    {"convert": {"tag": "sequence", "field": "sequence", "target_field": "event.sequence", "type": "long", "ignore_missing": true, "ignore_failure": true}},
-    {"remove": {"tag": "cleanup", "field": ["priority", "sequence", "sec", "usec"], "ignore_missing": true}}
+    }
   ]
 }

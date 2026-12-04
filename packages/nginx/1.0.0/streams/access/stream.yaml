@@ -8,6 +8,20 @@ signal: logs
 event_type: logs
 enabled: true
 os: [linux]
+schema: {family: otel}
+
+# Fluent Bit splits the line (decision 26); the ingest pipeline maps the
+# captures to OpenTelemetry semantic conventions. Based on Fluent Bit's
+# built-in `nginx` parser, extended with the protocol version and the query.
+parsers:
+  - name: access
+    title: {en: nginx combined, es: nginx combined, pt: nginx combined}
+    format: regex
+    regex: '^(?<remote>[^ ]+) (?<ident>[^ ]+) (?<user>[^ ]+) \[(?<time>[^\]]+)\] "(?:(?<method>[A-Z]+) (?<path>[^ ?"]*)(?:\?(?<query>[^ "]*))?(?: (?<protocol>[A-Z]+)/(?<protocol_version>[0-9.]+))?|(?<request>[^"]*))" (?<code>[0-9]{3}) (?<size>[0-9]+|-)(?: "(?<referer>[^"]*)" "(?<agent>[^"]*)")?'
+    time_key: time
+    time_format: "%d/%b/%Y:%H:%M:%S %z"
+    time_keep: false
+    types: code:integer size:integer
 
 input:
   plugin: tail
@@ -16,6 +30,7 @@ input:
     mem_buf_limit: 5MB
     skip_long_lines: true
     key: log
+    path_key: log.file.path
   fields:
     - name: paths
       type: string
@@ -72,6 +87,19 @@ processors:
           placeholder: "log \\.(css|js|png|ico)( |\\?)"
           title: {en: Rules, es: Reglas, pt: Regras}
           bind: {key: exclude, repeat: true}
+    - id: parse
+      plugin: parser
+      locked: true
+      title: {en: Parse the access line, es: Analizar la línea de acceso, pt: Analisar a linha de acesso}
+      description:
+        en: Splits the combined log line into fields; the original line is kept for the record body.
+        es: Separa la línea en formato combined en campos; la línea original se conserva como cuerpo del registro.
+        pt: Separa a linha no formato combined em campos; a linha original é mantida como corpo do registro.
+      fixed:
+        key_name: log
+        parser: "{integration}.{stream}.access"
+        preserve_key: true
+        reserve_data: true
   allow: [grep, modify, record_modifier, nest, parser, content_modifier, sql, throttle]
 
 backend:
@@ -93,7 +121,7 @@ backend:
       default: true
       title: {en: Parse the user agent, es: Analizar el user agent, pt: Analisar o user agent}
       description:
-        en: Break the user agent into browser, OS and device (user_agent.name, user_agent.os.name, ...).
-        es: Separa el user agent en navegador, SO y dispositivo (user_agent.name, user_agent.os.name, ...).
-        pt: Separa o user agent em navegador, SO e dispositivo (user_agent.name, user_agent.os.name, ...).
+        en: Break the user agent into browser and OS (user_agent.name, user_agent.version, user_agent.os.name, user_agent.os.version).
+        es: Separa el user agent en navegador y SO (user_agent.name, user_agent.version, user_agent.os.name, user_agent.os.version).
+        pt: Separa o user agent em navegador e SO (user_agent.name, user_agent.version, user_agent.os.name, user_agent.os.version).
       bind: {pipeline_toggle: user_agent}

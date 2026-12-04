@@ -1,87 +1,296 @@
 [
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2231
+    "activity_name": "Logon",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.system",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:02.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 2,
+    "activity_id": 1,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "ssh": {
-      "method": "password"
-    },
-    "source": {
+    "raw_data": "Nov 12 10:15:02 web-01 sshd[2231]: Failed password for invalid user admin from 203.0.113.9 port 51022 ssh2",
+    "class_name": "Authentication",
+    "severity": "Low",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 51022,
       "ip": "203.0.113.9"
     },
     "message": "Failed password for invalid user admin from 203.0.113.9 port 51022 ssh2",
-    "event": {
-      "category": "authentication",
-      "outcome": "failure"
+    "status_detail": "Failed",
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2231
+      }
     },
+    "auth_protocol": "password",
+    "service": {
+      "name": "sshd"
+    },
+    "auth_protocol_id": 99,
+    "class_uid": 3002,
+    "severity_id": 2,
+    "time": 1794478502000,
     "user": {
       "name": "admin"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300201,
+    "status": "Failure"
   },
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2240
+    "activity_name": "Logon",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.system",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:15:09.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 1,
+    "activity_id": 1,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "ssh": {
-      "method": "publickey"
-    },
-    "source": {
+    "raw_data": "Nov 12 10:15:09 web-01 sshd[2240]: Accepted publickey for deploy from 10.0.0.5 port 40112 ssh2: ED25519 SHA256:abc",
+    "class_name": "Authentication",
+    "severity": "Informational",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 40112,
       "ip": "10.0.0.5"
     },
     "message": "Accepted publickey for deploy from 10.0.0.5 port 40112 ssh2: ED25519 SHA256:abc",
-    "event": {
-      "category": "authentication",
-      "outcome": "success"
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2240
+      }
     },
+    "auth_protocol": "publickey",
+    "service": {
+      "name": "sshd"
+    },
+    "auth_protocol_id": 99,
+    "class_uid": 3002,
+    "severity_id": 1,
+    "time": 1794478509000,
     "user": {
       "name": "deploy"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300201,
+    "status": "Success"
   },
   {
+    "severity": "Informational",
+    "activity_name": "Launch",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.system",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
+    },
     "process": {
-      "name": "sudo",
-      "command_line": "/usr/bin/systemctl restart nginx"
+      "cmd_line": "/usr/bin/systemctl restart nginx",
+      "user": {
+        "name": "root"
+      },
+      "working_directory": "/home/deploy"
     },
-    "@timestamp": "2026-11-12T10:16:00.000Z",
-    "host": {
-      "name": "web-01"
+    "category_uid": 1,
+    "category_name": "System Activity",
+    "message": "deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx",
+    "unmapped": {
+      "tty": "pts/0"
     },
-    "message": "  deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx",
-    "event": {
-      "category": "process"
+    "actor": {
+      "user": {
+        "name": "deploy"
+      },
+      "process": {
+        "name": "sudo"
+      }
     },
-    "user": {
-      "name": "deploy"
-    }
+    "class_uid": 1007,
+    "activity_id": 1,
+    "severity_id": 1,
+    "time": 1794478560000,
+    "raw_data": "Nov 12 10:16:00 web-01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx",
+    "class_name": "Process Activity",
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 100701
   },
   {
-    "process": {
-      "name": "sshd",
-      "pid": 2250
+    "activity_name": "Logoff",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.system",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
     },
-    "@timestamp": "2026-11-12T10:16:01.000Z",
-    "host": {
-      "name": "web-01"
+    "category_name": "Identity & Access Management",
+    "is_remote": true,
+    "status_id": 2,
+    "activity_id": 2,
+    "dst_endpoint": {
+      "hostname": "web-01"
     },
-    "source": {
+    "raw_data": "Nov 12 10:16:01 web-01 sshd[2250]: Disconnected from authenticating user root 198.51.100.7 port 2222 [preauth]",
+    "class_name": "Authentication",
+    "severity": "Low",
+    "category_uid": 3,
+    "src_endpoint": {
       "port": 2222,
       "ip": "198.51.100.7"
     },
     "message": "Disconnected from authenticating user root 198.51.100.7 port 2222 [preauth]",
+    "status_detail": "Disconnected (preauth)",
+    "actor": {
+      "process": {
+        "name": "sshd",
+        "pid": 2250
+      }
+    },
+    "service": {
+      "name": "sshd"
+    },
+    "class_uid": 3002,
+    "severity_id": 2,
+    "time": 1794478561000,
     "user": {
       "name": "root"
-    }
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300202,
+    "status": "Failure"
+  },
+  {
+    "activity_name": "Account Switch",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.system",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
+    },
+    "category_name": "Identity & Access Management",
+    "is_remote": false,
+    "status_id": 2,
+    "activity_id": 7,
+    "raw_data": "Nov 12 10:16:10 web-01 sudo:    alice : 3 incorrect password attempts ; TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow",
+    "class_name": "Authentication",
+    "severity": "Low",
+    "category_uid": 3,
+    "message": "alice : 3 incorrect password attempts ; TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow",
+    "account_switch_type_id": 1,
+    "unmapped": {
+      "tty": "pts/1",
+      "cwd": "/home/alice",
+      "run_as": "root",
+      "command": "/usr/bin/cat /etc/shadow"
+    },
+    "status_detail": "3 incorrect password attempts",
+    "actor": {
+      "process": {
+        "name": "sudo"
+      }
+    },
+    "service": {
+      "name": "sudo"
+    },
+    "class_uid": 3002,
+    "severity_id": 2,
+    "time": 1794478570000,
+    "user": {
+      "name": "alice"
+    },
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 300207,
+    "status": "Failure"
+  },
+  {
+    "severity": "Informational",
+    "activity_name": "Other",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.system",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
+    },
+    "category_uid": 0,
+    "message": "pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)",
+    "unmapped": {
+      "host": "web-01"
+    },
+    "actor": {
+      "process": {
+        "name": "CRON",
+        "pid": 3001
+      }
+    },
+    "class_uid": 0,
+    "activity_id": 99,
+    "severity_id": 1,
+    "time": 1794478621000,
+    "raw_data": "Nov 12 10:17:01 web-01 CRON[3001]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)",
+    "class_name": "Base Event",
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 99
+  },
+  {
+    "severity": "Informational",
+    "activity_name": "Other",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.system",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.0"
+      }
+    },
+    "category_uid": 0,
+    "message": "this line is not syslog at all",
+    "class_uid": 0,
+    "activity_id": 99,
+    "severity_id": 1,
+    "time": 1767225600000,
+    "raw_data": "this line is not syslog at all",
+    "class_name": "Base Event",
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 99
   }
 ]

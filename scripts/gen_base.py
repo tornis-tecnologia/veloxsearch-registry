@@ -45,7 +45,7 @@ OTEL_ENVELOPE = ["@timestamp", "time", "observedTime", "severity", "body", "attr
                  "instrumentationScope", "traceId", "spanId", "flags", "eventName",
                  "droppedAttributesCount", "schemaUrl"]
 
-# Correlation keys (decision 22): same name in logs-* and ocsf-* indices.
+# Correlation keys (decision 22): same name in logs-*.*-* and ocsf-*-default indices.
 # otel: concrete path in the OTel document; ocsf: candidate paths, first that
 # the stream's primary class has wins. A key concrete in any class of the
 # stream is used natively (no alias).

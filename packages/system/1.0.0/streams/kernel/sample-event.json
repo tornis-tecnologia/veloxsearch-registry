@@ -1,7 +1,27 @@
 {
+  "severity": {
+    "number": 17,
+    "text": "err"
+  },
   "@timestamp": "2026-11-12T10:15:02.000Z",
-  "message": "Out of memory: Killed process 4321 (java) total-vm:8123456kB",
-  "log": {"level": "error", "syslog": {"priority": 3}},
-  "event": {"sequence": 18231},
-  "velox": {"integration": "system", "stream": "kernel", "package_version": "1.0.0"}
+  "instrumentationScope": {
+    "name": "velox.system",
+    "version": "1.0.0"
+  },
+  "resource": {
+    "attributes": {
+      "os.type": "linux",
+      "host.name": "test-host"
+    }
+  },
+  "attributes": {
+    "system": {
+      "kernel": {
+        "sequence": 18231
+      }
+    }
+  },
+  "time": "2026-11-12T10:15:02.000Z",
+  "body": "Out of memory: Killed process 4321 (java) total-vm:8123456kB",
+  "observedTime": "2026-01-01T00:00:00.000Z"
 }

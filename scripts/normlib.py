@@ -20,8 +20,9 @@ SEMCONV_VERSION = "1.45.0"
 OCSF_VERSION = "1.10.0"
 NAMESPACE = "default"
 
-FAMILIES = {"otel": "logs", "ocsf": "ocsf", "raw": "traces"}
-FAMILY_EVENT_TYPE = {"otel": "logs", "ocsf": "logs", "raw": "traces"}
+# Fluent Bit collects logs and metrics only (decision 27): no traces family.
+FAMILIES = {"otel": "logs", "ocsf": "ocsf"}
+FAMILY_EVENT_TYPE = {"otel": "logs", "ocsf": "logs"}
 DATASET_RE = re.compile(r"^[a-z0-9_]+\.[a-z0-9_]+$")
 RESERVED_DATASET_PREFIXES = ("otel.",)          # logs-otel-v1-* belongs to Data Prepper
 
@@ -72,6 +73,8 @@ def names(package_id: str, version: str, stream_id: str, stream_doc: dict) -> di
     typ = FAMILIES[fam]
     ds = dataset(package_id, stream_id)
     base = f"{typ}-{ds}"
+    # OCSF: the primary class (first declared) is composed last, so its
+    # mapping wins where classes disagree on a field
     bases = (["velox-otel-logs@base"] if fam == "otel"
              else [f"velox-ocsf-{c}@base" for c in reversed(ocsf_classes(stream_doc))] if fam == "ocsf"
              else [])
@@ -127,7 +130,8 @@ def semconv_lookup(key: str, pkgns: str) -> tuple[str, str | None]:
         return "ok", a["type"]
     for p in _semconv_prefixes():
         if key.startswith(p + "."):
-            return "ok", None
+            # a template's keys take its type (http.request.header.<key>: string[])
+            return "ok", sc[p]["type"] if sc[p].get("template") else None
     return "unknown", None
 
 
@@ -199,11 +203,36 @@ def mapping_leaves(props: dict, prefix=""):
     """(dotted path, mapping) of every leaf field in a mappings `properties`."""
     for k, v in (props or {}).items():
         p = f"{prefix}.{k}" if prefix else k
-        if "properties" in v and "type" not in v:
+        if "properties" in v and v.get("type", "object") in ("object", "nested"):
             yield from mapping_leaves(v["properties"], p)
         else:
             yield p, v
 
+
+AGGREGATABLE = {"keyword", "long", "integer", "short", "byte", "double", "float", "half_float", "scaled_float",
+                "date", "date_nanos", "ip", "boolean", "unsigned_long"}
+
+
+def composed_fields(package_id: str, version: str, stream_id: str, stream_doc: dict, package_props: dict) -> dict[str, str]:
+    """Field path -> OpenSearch type of a normalized stream's index: the base
+    templates from base/, then the package template; aliases resolve to their
+    target's type. What dashboards may use."""
+    nm = names(package_id, version, stream_id, stream_doc)
+    out, aliases = {}, {}
+    sources = [json.loads((BASE / "component-templates" / f"{b}.json").read_text())["template"]["mappings"].get("properties") or {}
+               for b in nm["base_templates"]]
+    for props in sources + [package_props or {}]:
+        for path, m in mapping_leaves(props):
+            if m.get("type") == "alias":
+                aliases[path] = m.get("path")
+            else:
+                out[path] = m.get("type", "object")
+    if nm["family"] == "ocsf":
+        aliases.update(correlation_aliases(ocsf_classes(stream_doc)))
+    for a, target in aliases.items():
+        if target in out:
+            out[a] = out[target]
+    return out
 
 # ---------------------------------------------------------------------------
 # Rule checks — each returns a list of "Rnn message" strings
@@ -238,7 +267,11 @@ def _attr_keys(m: dict, prefix=""):
     objects joined with dots down to a leaf or a known attribute."""
     for k, v in m.items():
         key = f"{prefix}.{k}" if prefix else str(k)
-        if isinstance(v, dict) and key not in semconv():
+        a = semconv().get(key)
+        # descend into objects: an object below a scalar attribute is nesting
+        # (code.function -> .name), below a template its keys (http.request.header -> .referer);
+        # only a map-valued attribute (`any`) is a leaf
+        if isinstance(v, dict) and (a is None or a.get("template") or a.get("type") != "any"):
             yield from _attr_keys(v, key)
         else:
             yield key, v
@@ -406,6 +439,12 @@ def check_stream_decl(package_id: str, stream_id: str, stream_doc: dict) -> list
             elif cl.get("deprecated"):
                 errs.append(f"R25 OCSF class {c} ({cl['name']}) is deprecated in {OCSF_VERSION}")
     return errs
+
+
+def otel_aliases() -> dict[str, str]:
+    """alias -> target in an OTel index (decision 22)."""
+    corr = json.loads((BASE / "correlation.json").read_text())
+    return {a: c["otel"] for a, c in corr.items() if c.get("otel")}
 
 
 def correlation_aliases(classes: list[int]) -> dict[str, str]:

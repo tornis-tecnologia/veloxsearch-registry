@@ -8,28 +8,55 @@
       }
     },
     "mappings": {
-      "dynamic": true,
       "properties": {
-        "@timestamp": {"type": "date"},
-        "message": {"type": "text"},
-        "event": {
+        "attributes": {
           "properties": {
-            "original": {"type": "keyword", "index": false, "doc_values": false},
-            "outcome": {"type": "keyword"}
-          }
-        },
-        "host": {"properties": {"name": {"type": "keyword"}}},
-        "process": {
-          "properties": {
-            "name": {"type": "keyword"},
-            "pid": {"type": "long"}
-          }
-        },
-        "velox": {
-          "properties": {
-            "integration": {"type": "keyword"},
-            "stream": {"type": "keyword"},
-            "package_version": {"type": "keyword"}
+            "process": {
+              "properties": {
+                "executable": {
+                  "properties": {
+                    "name": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                },
+                "pid": {
+                  "type": "long"
+                }
+              }
+            },
+            "log": {
+              "properties": {
+                "file": {
+                  "properties": {
+                    "path": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                },
+                "record": {
+                  "properties": {
+                    "original": {
+                      "type": "match_only_text"
+                    }
+                  }
+                }
+              }
+            },
+            "system": {
+              "properties": {
+                "syslog": {
+                  "properties": {
+                    "hostname": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

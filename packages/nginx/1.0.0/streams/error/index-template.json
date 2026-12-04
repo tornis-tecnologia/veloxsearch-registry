@@ -8,25 +8,15 @@
       }
     },
     "mappings": {
-      "dynamic": true,
       "properties": {
-        "@timestamp": {
-          "type": "date"
-        },
-        "message": {
-          "type": "text"
-        },
-        "log": {
+        "attributes": {
           "properties": {
-            "level": {
-              "type": "keyword"
-            }
-          }
-        },
-        "process": {
-          "properties": {
-            "pid": {
-              "type": "long"
+            "process": {
+              "properties": {
+                "pid": {
+                  "type": "long"
+                }
+              }
             },
             "thread": {
               "properties": {
@@ -34,89 +24,101 @@
                   "type": "long"
                 }
               }
-            }
-          }
-        },
-        "client": {
-          "properties": {
-            "ip": {
-              "type": "ip"
-            }
-          }
-        },
-        "event": {
-          "properties": {
-            "outcome": {
-              "type": "keyword"
-            }
-          }
-        },
-        "http": {
-          "properties": {
-            "version": {
-              "type": "keyword"
             },
-            "request": {
+            "client": {
               "properties": {
-                "method": {
-                  "type": "keyword"
-                },
-                "referrer": {
+                "address": {
                   "type": "keyword",
-                  "ignore_above": 2048
+                  "ignore_above": 1024
                 }
               }
-            }
-          }
-        },
-        "url": {
-          "properties": {
-            "original": {
-              "type": "text",
-              "fields": {
-                "keyword": {
+            },
+            "server": {
+              "properties": {
+                "address": {
                   "type": "keyword",
-                  "ignore_above": 2048
+                  "ignore_above": 1024
                 }
               }
-            }
-          }
-        },
-        "nginx": {
-          "properties": {
-            "error": {
+            },
+            "http": {
               "properties": {
-                "connection_id": {
-                  "type": "long"
+                "request": {
+                  "properties": {
+                    "method": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    },
+                    "header": {
+                      "properties": {
+                        "host": {
+                          "type": "keyword",
+                          "ignore_above": 1024
+                        },
+                        "referer": {
+                          "type": "keyword",
+                          "ignore_above": 1024
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "url": {
+              "properties": {
+                "path": {
+                  "type": "keyword",
+                  "ignore_above": 1024
                 },
-                "server": {
-                  "type": "keyword"
-                },
-                "host": {
-                  "type": "keyword"
+                "query": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
+            },
+            "network": {
+              "properties": {
+                "protocol": {
+                  "properties": {
+                    "name": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    },
+                    "version": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                }
+              }
+            },
+            "log": {
+              "properties": {
+                "file": {
+                  "properties": {
+                    "path": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                }
+              }
+            },
+            "nginx": {
+              "properties": {
+                "connection": {
+                  "properties": {
+                    "id": {
+                      "type": "long"
+                    }
+                  }
                 },
                 "upstream": {
                   "type": "keyword",
-                  "ignore_above": 2048
-                },
-                "subrequest": {
-                  "type": "keyword",
-                  "ignore_above": 2048
+                  "ignore_above": 1024
                 }
               }
-            }
-          }
-        },
-        "velox": {
-          "properties": {
-            "integration": {
-              "type": "keyword"
-            },
-            "stream": {
-              "type": "keyword"
-            },
-            "package_version": {
-              "type": "keyword"
             }
           }
         }

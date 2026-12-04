@@ -8,6 +8,10 @@ signal: logs
 event_type: logs
 enabled: false
 os: [linux]
+schema: {family: otel}
+
+# The systemd input delivers structured entries; the ingest pipeline maps them
+# to OpenTelemetry semantic conventions (decision 26).
 
 input:
   plugin: systemd
@@ -79,7 +83,7 @@ backend:
       group: advanced
       title: {en: Drop raw journal fields, es: Descartar campos crudos del journal, pt: Descartar campos crus do journal}
       description:
-        en: Remove the raw journald fields (cursor, boot id, cgroup...) and keep only the normalized ones.
-        es: Elimina los campos crudos de journald (cursor, boot id, cgroup...) y conserva solo los normalizados.
-        pt: Remove os campos crus do journald (cursor, boot id, cgroup...) e mantém só os normalizados.
+        en: Drop the journald fields that have no OpenTelemetry name (cgroup, capabilities, audit ids...); when off they are kept in attributes system.journal.fields.
+        es: Descarta los campos de journald sin nombre OpenTelemetry (cgroup, capacidades, ids de auditoría...); desactivado, se guardan en attributes system.journal.fields.
+        pt: Descarta os campos do journald sem nome OpenTelemetry (cgroup, capacidades, ids de auditoria...); desligado, ficam em attributes system.journal.fields.
       bind: {pipeline_toggle: drop_raw}

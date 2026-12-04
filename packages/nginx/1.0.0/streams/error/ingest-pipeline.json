@@ -1,81 +1,11 @@
 {
-  "description": "nginx/error: error.log header (time, level, pid#tid, connection) and the client/server/request/upstream/host tail",
+  "description": "nginx/error: fields split by the agent's parser, mapped to OpenTelemetry semantic conventions 1.45.0",
   "processors": [
     {
-      "rename": {
-        "tag": "message",
-        "field": "log",
-        "target_field": "message",
-        "ignore_missing": true
-      }
-    },
-    {
-      "grok": {
-        "tag": "parse",
-        "field": "message",
-        "patterns": [
-          "^(?<_ts>\\d{4}/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2}) \\[%{WORD:log.level}\\] %{POSINT:process.pid:long}#%{NUMBER:process.thread.id:long}: (?:\\*%{POSINT:nginx.error.connection_id:long} )?%{GREEDYDATA:message}$"
-        ],
-        "on_failure": [
-          {
-            "set": {
-              "field": "event.outcome",
-              "value": "unparsed"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "date": {
-        "tag": "timestamp",
-        "if": "ctx._ts != null",
-        "field": "_ts",
-        "formats": [
-          "yyyy/MM/dd HH:mm:ss"
-        ],
-        "timezone": "UTC",
-        "target_field": "@timestamp",
-        "on_failure": [
-          {
-            "remove": {
-              "field": "_ts",
-              "ignore_missing": true
-            }
-          }
-        ]
-      }
-    },
-    {
-      "grok": {
-        "tag": "tail",
-        "if": "ctx.message != null && ctx.message.contains(', client: ')",
-        "field": "message",
-        "patterns": [
-          "^%{GREEDYDATA:message}, client: %{IP:client.ip}(?:, server: %{DATA:nginx.error.server})?(?:, request: \"%{DATA:_request}\")?(?:, subrequest: \"%{DATA:nginx.error.subrequest}\")?(?:, upstream: \"%{DATA:nginx.error.upstream}\")?(?:, host: \"%{DATA:nginx.error.host}\")?(?:, referrer: \"%{DATA:http.request.referrer}\")?$"
-        ],
-        "ignore_failure": true
-      }
-    },
-    {
-      "grok": {
-        "tag": "request",
-        "if": "ctx._request != null",
-        "field": "_request",
-        "patterns": [
-          "^%{WORD:http.request.method} %{NOTSPACE:url.original}(?: HTTP/%{NUMBER:http.version})?$"
-        ],
-        "ignore_failure": true
-      }
-    },
-    {
-      "remove": {
-        "tag": "cleanup",
-        "field": [
-          "_ts",
-          "_request"
-        ],
-        "ignore_missing": true
+      "script": {
+        "tag": "normalize",
+        "lang": "painless",
+        "source": "void put(Map m, String k, def v) { String[] p = k.splitOnToken('.'); Map c = m; for (int i = 0; i < p.length - 1; i++) { if (!(c.get(p[i]) instanceof Map)) { c.put(p[i], new HashMap()); } c = (Map) c.get(p[i]); } c.put(p[p.length - 1], v); } Map ren = ['pid': 'process.pid', 'tid': 'thread.id', 'cid': 'nginx.connection.id', 'client': 'client.address',\n           'server': 'server.address', 'method': 'http.request.method', 'path': 'url.path', 'query': 'url.query',\n           'protocol_version': 'network.protocol.version', 'upstream': 'nginx.upstream', 'log.file.path': 'log.file.path'];\nMap a = ctx.attributes instanceof Map ? ctx.attributes : new HashMap();\nfor (def e : ren.entrySet()) {\n  if (ctx.containsKey(e.getKey())) { def v = ctx.remove(e.getKey()); if (v != null && v != '' && v != '_') { put(a, e.getValue(), v); } }\n}\nif (ctx.containsKey('protocol')) { put(a, 'network.protocol.name', ctx.remove('protocol').toString().toLowerCase()); }\nif (ctx.containsKey('host')) { def v = ctx.remove('host'); if (v != '') { put(a, 'http.request.header.host', [v]); } }\nif (ctx.containsKey('referrer')) { def v = ctx.remove('referrer'); if (v != '') { put(a, 'http.request.header.referer', [v]); } }\nif (!a.isEmpty()) { ctx.attributes = a; }\nif (ctx.containsKey('level')) { ctx.severity = ['text': ctx.remove('level')]; }\nif (ctx.containsKey('log')) { ctx.body = ctx.remove('log'); }"
       }
     }
   ]

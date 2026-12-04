@@ -8,152 +8,138 @@
       }
     },
     "mappings": {
-      "dynamic": true,
       "properties": {
-        "@timestamp": {
-          "type": "date"
-        },
-        "message": {
-          "type": "text"
-        },
-        "client": {
+        "attributes": {
           "properties": {
-            "ip": {
-              "type": "ip"
-            }
-          }
-        },
-        "user": {
-          "properties": {
-            "name": {
-              "type": "keyword"
-            }
-          }
-        },
-        "event": {
-          "properties": {
-            "outcome": {
-              "type": "keyword"
-            },
-            "category": {
-              "type": "keyword"
-            },
-            "duration": {
-              "type": "long"
-            }
-          }
-        },
-        "http": {
-          "properties": {
-            "version": {
-              "type": "keyword"
-            },
-            "request": {
+            "client": {
               "properties": {
-                "method": {
-                  "type": "keyword"
-                },
-                "referrer": {
-                  "type": "keyword",
-                  "ignore_above": 2048
-                }
-              }
-            },
-            "response": {
-              "properties": {
-                "status_code": {
-                  "type": "integer"
-                },
-                "body": {
-                  "properties": {
-                    "bytes": {
-                      "type": "long"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "url": {
-          "properties": {
-            "original": {
-              "type": "text",
-              "fields": {
-                "keyword": {
-                  "type": "keyword",
-                  "ignore_above": 2048
-                }
-              }
-            }
-          }
-        },
-        "user_agent": {
-          "properties": {
-            "original": {
-              "type": "text",
-              "fields": {
-                "keyword": {
+                "address": {
                   "type": "keyword",
                   "ignore_above": 1024
                 }
               }
             },
-            "name": {
-              "type": "keyword"
-            },
-            "version": {
-              "type": "keyword"
-            },
-            "os": {
+            "user": {
               "properties": {
                 "name": {
-                  "type": "keyword"
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
+            },
+            "http": {
+              "properties": {
+                "request": {
+                  "properties": {
+                    "method": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    },
+                    "header": {
+                      "properties": {
+                        "referer": {
+                          "type": "keyword",
+                          "ignore_above": 1024
+                        }
+                      }
+                    }
+                  }
+                },
+                "response": {
+                  "properties": {
+                    "status_code": {
+                      "type": "long"
+                    },
+                    "body": {
+                      "properties": {
+                        "size": {
+                          "type": "long"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "url": {
+              "properties": {
+                "path": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "query": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
+            },
+            "user_agent": {
+              "properties": {
+                "original": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "name": {
+                  "type": "keyword",
+                  "ignore_above": 1024
                 },
                 "version": {
-                  "type": "keyword"
-                }
-              }
-            },
-            "device": {
-              "properties": {
-                "name": {
-                  "type": "keyword"
-                }
-              }
-            }
-          }
-        },
-        "nginx": {
-          "properties": {
-            "access": {
-              "properties": {
-                "ident": {
-                  "type": "keyword"
+                  "type": "keyword",
+                  "ignore_above": 1024
                 },
-                "raw_request": {
-                  "type": "text",
-                  "fields": {
-                    "keyword": {
+                "os": {
+                  "properties": {
+                    "name": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    },
+                    "version": {
                       "type": "keyword",
                       "ignore_above": 1024
                     }
                   }
                 }
               }
-            }
-          }
-        },
-        "velox": {
-          "properties": {
-            "integration": {
-              "type": "keyword"
             },
-            "stream": {
-              "type": "keyword"
+            "network": {
+              "properties": {
+                "protocol": {
+                  "properties": {
+                    "name": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    },
+                    "version": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                }
+              }
             },
-            "package_version": {
-              "type": "keyword"
+            "log": {
+              "properties": {
+                "file": {
+                  "properties": {
+                    "path": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                }
+              }
+            },
+            "nginx": {
+              "properties": {
+                "ident": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "request": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
             }
           }
         }
