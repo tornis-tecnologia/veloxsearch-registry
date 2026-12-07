@@ -1,0 +1,125 @@
+[
+  {
+    "severity": "Informational",
+    "activity_name": "Launch",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.system",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.1"
+      }
+    },
+    "process": {
+      "cmd_line": "/usr/bin/true",
+      "user": {
+        "name": "root"
+      },
+      "working_directory": "/home/deploy"
+    },
+    "category_uid": 1,
+    "category_name": "System Activity",
+    "message": "deploy :  PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/true",
+    "actor": {
+      "user": {
+        "name": "deploy"
+      },
+      "process": {
+        "name": "sudo"
+      }
+    },
+    "class_uid": 1007,
+    "activity_id": 1,
+    "severity_id": 1,
+    "time": 1796651052650,
+    "raw_data": "2026-12-07T10:44:12.650901-03:00 web-02 sudo: deploy :  PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/true",
+    "class_name": "Process Activity",
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 100701
+  },
+  {
+    "severity": "Informational",
+    "activity_name": "Launch",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.system",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.1"
+      }
+    },
+    "process": {
+      "cmd_line": "/usr/bin/psql -c select\\ 1",
+      "user": {
+        "name": "postgres"
+      },
+      "working_directory": "/srv"
+    },
+    "category_uid": 1,
+    "category_name": "System Activity",
+    "message": "deploy :  PWD=/srv ; USER=postgres ; COMMAND=/usr/bin/psql -c select\\ 1",
+    "actor": {
+      "user": {
+        "name": "deploy"
+      },
+      "process": {
+        "name": "sudo"
+      }
+    },
+    "class_uid": 1007,
+    "activity_id": 1,
+    "severity_id": 1,
+    "time": 1796640260000,
+    "raw_data": "Dec  7 10:44:20 web-02 sudo: deploy :  PWD=/srv ; USER=postgres ; COMMAND=/usr/bin/psql -c select\\ 1",
+    "class_name": "Process Activity",
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 100701
+  },
+  {
+    "severity": "Informational",
+    "activity_name": "Launch",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "velox.system",
+        "vendor_name": "VeloxSearch",
+        "version": "1.0.1"
+      }
+    },
+    "process": {
+      "cmd_line": "/usr/bin/id",
+      "user": {
+        "name": "root"
+      },
+      "working_directory": "/home/alice"
+    },
+    "category_uid": 1,
+    "category_name": "System Activity",
+    "message": "alice : TTY=pts/2 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/id",
+    "unmapped": {
+      "tty": "pts/2"
+    },
+    "actor": {
+      "user": {
+        "name": "alice"
+      },
+      "process": {
+        "name": "sudo"
+      }
+    },
+    "class_uid": 1007,
+    "activity_id": 1,
+    "severity_id": 1,
+    "time": 1796640270000,
+    "raw_data": "Dec  7 10:44:30 web-02 sudo:   alice : TTY=pts/2 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/id",
+    "class_name": "Process Activity",
+    "device": {
+      "hostname": "test-host"
+    },
+    "type_uid": 100701
+  }
+]

@@ -1,0 +1,14 @@
+- version: 1.0.1
+  changes:
+    - type: bugfix
+      description:
+        en: "auth: sudo lines without TTY= (sudo-rs, Ubuntu 25.10's default sudo, run without a terminal) are parsed and classified instead of landing as OCSF class 0."
+        es: "auth: las líneas de sudo sin TTY= (sudo-rs, el sudo predeterminado de Ubuntu 25.10, ejecutado sin terminal) se analizan y clasifican en lugar de quedar como clase OCSF 0."
+        pt: "auth: linhas do sudo sem TTY= (sudo-rs, o sudo padrão do Ubuntu 25.10, executado sem terminal) são interpretadas e classificadas em vez de cair na classe OCSF 0."
+- version: 1.0.0
+  changes:
+    - type: enhancement
+      description:
+        en: "First release: syslog, journal and kernel (OpenTelemetry logs), auth (OCSF) and host_metrics streams."
+        es: "Primera versión: streams syslog, journal y kernel (logs OpenTelemetry), auth (OCSF) y host_metrics."
+        pt: "Primeira versão: streams syslog, journal e kernel (logs OpenTelemetry), auth (OCSF) e host_metrics."

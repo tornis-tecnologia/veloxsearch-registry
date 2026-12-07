@@ -1,0 +1,41 @@
+[
+  {
+    "@timestamp": "2026-11-12T10:15:02.000Z",
+    "host": "web-01",
+    "ident": "systemd",
+    "pid": 1,
+    "message": "Started Daily apt download activities.",
+    "log.file.path": "/cfg/basic.log",
+    "log": "Nov 12 10:15:02 web-01 systemd[1]: Started Daily apt download activities.",
+    "resource.attributes.host.name": "test-host",
+    "resource.attributes.os.type": "linux"
+  },
+  {
+    "@timestamp": "2026-11-03T07:00:01.000Z",
+    "host": "web-01",
+    "ident": "CRON",
+    "pid": 2231,
+    "message": "(root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)",
+    "log.file.path": "/cfg/basic.log",
+    "log": "Nov  3 07:00:01 web-01 CRON[2231]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)",
+    "resource.attributes.host.name": "test-host",
+    "resource.attributes.os.type": "linux"
+  },
+  {
+    "@timestamp": "2026-11-12T10:15:03.123Z",
+    "host": "db-01",
+    "ident": "kernel",
+    "message": "[12345.678] usb 1-1: new high-speed USB device number 4 using xhci_hcd",
+    "log.file.path": "/cfg/basic.log",
+    "log": "2026-11-12T10:15:03.123456+00:00 db-01 kernel: [12345.678] usb 1-1: new high-speed USB device number 4 using xhci_hcd",
+    "resource.attributes.host.name": "test-host",
+    "resource.attributes.os.type": "linux"
+  },
+  {
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "log.file.path": "/cfg/basic.log",
+    "log": "this line has no syslog shape at all",
+    "resource.attributes.host.name": "test-host",
+    "resource.attributes.os.type": "linux"
+  }
+]

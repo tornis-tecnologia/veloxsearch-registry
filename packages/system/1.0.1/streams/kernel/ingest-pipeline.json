@@ -1,0 +1,12 @@
+{
+  "description": "system/kernel: kmsg records (already structured by the kmsg input) mapped to OpenTelemetry semantic conventions 1.45.0",
+  "processors": [
+    {
+      "script": {
+        "tag": "normalize",
+        "lang": "painless",
+        "source": "void put(Map m, String k, def v) { String[] p = k.splitOnToken('.'); Map c = m; for (int i = 0; i < p.length - 1; i++) { if (!(c.get(p[i]) instanceof Map)) { c.put(p[i], new HashMap()); } c = (Map) c.get(p[i]); } c.put(p[p.length - 1], v); } \nMap a = ctx.attributes instanceof Map ? ctx.attributes : new HashMap();\nif (ctx.containsKey('priority')) { def lv = ['0': 'emerg', '1': 'alert', '2': 'crit', '3': 'err', '4': 'warning', '5': 'notice', '6': 'info', '7': 'debug'].get(ctx.remove('priority').toString()); if (lv != null) { ctx.severity = ['text': lv]; } }\nif (ctx.containsKey('sequence')) { put(a, 'system.kernel.sequence', ((Number) ctx.remove('sequence')).longValue()); }\nctx.body = ctx.containsKey('msg') ? ctx.remove('msg') : '';\nctx.remove('sec'); ctx.remove('usec');\nif (!a.isEmpty()) { ctx.attributes = a; }"
+      }
+    }
+  ]
+}

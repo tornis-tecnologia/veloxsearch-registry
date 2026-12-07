@@ -1,0 +1,65 @@
+{
+  "template": {
+    "settings": {
+      "index": {
+        "number_of_shards": 1,
+        "number_of_replicas": 1,
+        "refresh_interval": "5s"
+      }
+    },
+    "mappings": {
+      "properties": {
+        "attributes": {
+          "properties": {
+            "process": {
+              "properties": {
+                "executable": {
+                  "properties": {
+                    "name": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                },
+                "pid": {
+                  "type": "long"
+                }
+              }
+            },
+            "log": {
+              "properties": {
+                "file": {
+                  "properties": {
+                    "path": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                },
+                "record": {
+                  "properties": {
+                    "original": {
+                      "type": "match_only_text"
+                    }
+                  }
+                }
+              }
+            },
+            "system": {
+              "properties": {
+                "syslog": {
+                  "properties": {
+                    "hostname": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

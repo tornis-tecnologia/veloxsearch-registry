@@ -1,0 +1,34 @@
+{
+  "instrumentationScope": {
+    "name": "velox.system",
+    "version": "1.0.0"
+  },
+  "@timestamp": "2026-11-12T10:15:02.000Z",
+  "resource": {
+    "attributes": {
+      "os.type": "linux",
+      "host.name": "test-host"
+    }
+  },
+  "attributes": {
+    "log": {
+      "file": {
+        "path": "/cfg/basic.log"
+      }
+    },
+    "process": {
+      "pid": 1,
+      "executable": {
+        "name": "systemd"
+      }
+    },
+    "system": {
+      "syslog": {
+        "hostname": "web-01"
+      }
+    }
+  },
+  "time": "2026-11-12T10:15:02.000Z",
+  "body": "Started Daily apt download activities.",
+  "observedTime": "2026-01-01T00:00:00.000Z"
+}

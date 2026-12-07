@@ -1,0 +1,3 @@
+2026-12-07T10:44:12.650901-03:00 web-02 sudo: deploy :  PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/true
+Dec  7 10:44:20 web-02 sudo: deploy :  PWD=/srv ; USER=postgres ; COMMAND=/usr/bin/psql -c select\ 1
+Dec  7 10:44:30 web-02 sudo:   alice : TTY=pts/2 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/id
