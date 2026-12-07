@@ -1,0 +1,126 @@
+[
+  {
+    "instrumentationScope": {
+      "name": "velox.system",
+      "version": "1.0.1"
+    },
+    "@timestamp": "2026-11-12T10:15:02.000Z",
+    "resource": {
+      "attributes": {
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "attributes": {
+      "log": {
+        "file": {
+          "path": "/cfg/basic.log"
+        }
+      },
+      "process": {
+        "pid": 1,
+        "executable": {
+          "name": "systemd"
+        }
+      },
+      "system": {
+        "syslog": {
+          "hostname": "web-01"
+        }
+      }
+    },
+    "time": "2026-11-12T10:15:02.000Z",
+    "body": "Started Daily apt download activities.",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "instrumentationScope": {
+      "name": "velox.system",
+      "version": "1.0.1"
+    },
+    "@timestamp": "2026-11-03T07:00:01.000Z",
+    "resource": {
+      "attributes": {
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "attributes": {
+      "log": {
+        "file": {
+          "path": "/cfg/basic.log"
+        }
+      },
+      "process": {
+        "pid": 2231,
+        "executable": {
+          "name": "CRON"
+        }
+      },
+      "system": {
+        "syslog": {
+          "hostname": "web-01"
+        }
+      }
+    },
+    "time": "2026-11-03T07:00:01.000Z",
+    "body": "(root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "@timestamp": "2026-11-12T10:15:03.123Z",
+    "instrumentationScope": {
+      "name": "velox.system",
+      "version": "1.0.1"
+    },
+    "resource": {
+      "attributes": {
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "attributes": {
+      "log": {
+        "file": {
+          "path": "/cfg/basic.log"
+        }
+      },
+      "process": {
+        "executable": {
+          "name": "kernel"
+        }
+      },
+      "system": {
+        "syslog": {
+          "hostname": "db-01"
+        }
+      }
+    },
+    "time": "2026-11-12T10:15:03.123Z",
+    "body": "[12345.678] usb 1-1: new high-speed USB device number 4 using xhci_hcd",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "@timestamp": "2026-01-01T00:00:00.000Z",
+    "instrumentationScope": {
+      "name": "velox.system",
+      "version": "1.0.1"
+    },
+    "resource": {
+      "attributes": {
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "attributes": {
+      "log": {
+        "file": {
+          "path": "/cfg/basic.log"
+        }
+      }
+    },
+    "time": "2026-01-01T00:00:00.000Z",
+    "body": "this line has no syslog shape at all",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  }
+]

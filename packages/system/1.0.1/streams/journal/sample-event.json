@@ -1,0 +1,59 @@
+{
+  "severity": {
+    "number": 13,
+    "text": "warning"
+  },
+  "instrumentationScope": {
+    "name": "velox.system",
+    "version": "1.0.0"
+  },
+  "@timestamp": "2026-11-12T10:15:04.000Z",
+  "resource": {
+    "attributes": {
+      "host.id": "4c4c4544004b3510",
+      "os.type": "linux",
+      "host.name": "test-host"
+    }
+  },
+  "attributes": {
+    "process": {
+      "pid": 1,
+      "user": {
+        "id": 0
+      },
+      "executable": {
+        "name": "systemd",
+        "path": "/usr/lib/systemd/systemd"
+      },
+      "command_line": "/sbin/init"
+    },
+    "code": {
+      "line": {
+        "number": 5411
+      },
+      "file": {
+        "path": "src/core/unit.c"
+      },
+      "function": {
+        "name": "unit_log_failure"
+      }
+    },
+    "system": {
+      "journal": {
+        "unit": "init.scope",
+        "syslog_identifier": "systemd",
+        "boot_id": "7d1e5c0a9b2f4e01",
+        "syslog_facility": 3,
+        "invocation_id": "5e2f",
+        "message_id": "d9b373ed55a64feb8242e02dbe79a49c",
+        "transport": "journal"
+      }
+    },
+    "thread": {
+      "id": 901
+    }
+  },
+  "time": "2026-11-12T10:15:04.000Z",
+  "body": "backup.service: Failed with result 'exit-code'.",
+  "observedTime": "2026-01-01T00:00:00.000Z"
+}

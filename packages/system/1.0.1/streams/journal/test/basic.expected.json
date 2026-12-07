@@ -1,0 +1,161 @@
+[
+  {
+    "severity": {
+      "number": 9,
+      "text": "info"
+    },
+    "instrumentationScope": {
+      "name": "velox.system",
+      "version": "1.0.1"
+    },
+    "@timestamp": "2026-11-12T10:15:02.000Z",
+    "resource": {
+      "attributes": {
+        "host.id": "4c4c4544004b3510",
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "attributes": {
+      "process": {
+        "pid": 812,
+        "user": {
+          "id": 0
+        },
+        "executable": {
+          "name": "nginx",
+          "path": "/usr/sbin/nginx"
+        },
+        "command_line": "/usr/sbin/nginx -t"
+      },
+      "system": {
+        "journal": {
+          "unit": "nginx.service",
+          "syslog_identifier": "nginx",
+          "transport": "stdout",
+          "boot_id": "7d1e5c0a9b2f4e01",
+          "syslog_facility": 3,
+          "invocation_id": "0f3c9a"
+        }
+      }
+    },
+    "time": "2026-11-12T10:15:02.000Z",
+    "body": "nginx: configuration file /etc/nginx/nginx.conf test is successful",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "severity": {
+      "number": 18,
+      "text": "crit"
+    },
+    "instrumentationScope": {
+      "name": "velox.system",
+      "version": "1.0.1"
+    },
+    "@timestamp": "2026-11-12T10:15:03.000Z",
+    "resource": {
+      "attributes": {
+        "host.id": "4c4c4544004b3510",
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "attributes": {
+      "system": {
+        "journal": {
+          "syslog_identifier": "kernel",
+          "transport": "kernel",
+          "boot_id": "7d1e5c0a9b2f4e01",
+          "syslog_facility": 0
+        }
+      }
+    },
+    "time": "2026-11-12T10:15:03.000Z",
+    "body": "Out of memory: Killed process 4321 (java)",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "severity": {
+      "number": 13,
+      "text": "warning"
+    },
+    "instrumentationScope": {
+      "name": "velox.system",
+      "version": "1.0.1"
+    },
+    "@timestamp": "2026-11-12T10:15:04.000Z",
+    "resource": {
+      "attributes": {
+        "host.id": "4c4c4544004b3510",
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "attributes": {
+      "process": {
+        "pid": 1,
+        "user": {
+          "id": 0
+        },
+        "executable": {
+          "name": "systemd",
+          "path": "/usr/lib/systemd/systemd"
+        },
+        "command_line": "/sbin/init"
+      },
+      "code": {
+        "line": {
+          "number": 5411
+        },
+        "file": {
+          "path": "src/core/unit.c"
+        },
+        "function": {
+          "name": "unit_log_failure"
+        }
+      },
+      "system": {
+        "journal": {
+          "unit": "init.scope",
+          "syslog_identifier": "systemd",
+          "boot_id": "7d1e5c0a9b2f4e01",
+          "syslog_facility": 3,
+          "invocation_id": "5e2f",
+          "message_id": "d9b373ed55a64feb8242e02dbe79a49c",
+          "transport": "journal"
+        }
+      },
+      "thread": {
+        "id": 901
+      }
+    },
+    "time": "2026-11-12T10:15:04.000Z",
+    "body": "backup.service: Failed with result 'exit-code'.",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "@timestamp": "2026-11-12T10:15:05.000Z",
+    "instrumentationScope": {
+      "name": "velox.system",
+      "version": "1.0.1"
+    },
+    "resource": {
+      "attributes": {
+        "host.id": "4c4c4544004b3510",
+        "os.type": "linux",
+        "host.name": "test-host"
+      }
+    },
+    "attributes": {
+      "system": {
+        "journal": {
+          "syslog_identifier": "app",
+          "transport": "syslog"
+        }
+      }
+    },
+    "time": "2026-11-12T10:15:05.000Z",
+    "body": "no priority on this entry",
+    "observedTime": "2026-01-01T00:00:00.000Z"
+  }
+]

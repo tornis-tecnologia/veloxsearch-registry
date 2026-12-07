@@ -1,6 +1,6 @@
 {
   "spec_version": "2.0",
-  "generated_at": "2026-12-04T15:24:16Z",
+  "generated_at": "2026-12-07T19:35:22Z",
   "packages": [
     {
       "id": "agent-self",
@@ -1151,6 +1151,26 @@
       ],
       "versions": [
         {
+          "version": "1.0.1",
+          "release": "ga",
+          "path": "system/1.0.1/",
+          "manifest_sha256": "ebaa179289f56b3c72daa2f1e5fb37bb58bafbefa67cab7c89367b62f77cdc3a",
+          "min_mesh_version": "0.15.0",
+          "min_agent_version": "0.2.0",
+          "min_fluent_bit_version": "3.2.0",
+          "os": [
+            "linux"
+          ],
+          "signals": [
+            "logs",
+            "metrics"
+          ],
+          "event_types": [
+            "logs",
+            "metrics"
+          ]
+        },
+        {
           "version": "1.0.0",
           "release": "ga",
           "path": "system/1.0.0/",
@@ -1171,8 +1191,8 @@
           ]
         }
       ],
-      "icon": "system/1.0.0/img/icon.svg",
-      "latest": "1.0.0"
+      "icon": "system/1.0.1/img/icon.svg",
+      "latest": "1.0.1"
     },
     {
       "id": "tcp-json",

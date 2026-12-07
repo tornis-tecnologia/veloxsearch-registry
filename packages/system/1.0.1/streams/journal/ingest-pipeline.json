@@ -1,0 +1,27 @@
+{
+  "description": "system/journal: journald entries (already structured by the systemd input) mapped to OpenTelemetry semantic conventions 1.45.0",
+  "processors": [
+    {
+      "script": {
+        "tag": "normalize",
+        "lang": "painless",
+        "source": "def toLong(def v) { try { return Long.parseLong(v.toString().trim()); } catch (NumberFormatException x) { return null; } } void put(Map m, String k, def v) { String[] p = k.splitOnToken('.'); Map c = m; for (int i = 0; i < p.length - 1; i++) { if (!(c.get(p[i]) instanceof Map)) { c.put(p[i], new HashMap()); } c = (Map) c.get(p[i]); } c.put(p[p.length - 1], v); } \nMap ren = ['pid': 'process.pid', 'tid': 'thread.id', 'uid': 'process.user.id', 'comm': 'process.executable.name',\n           'exe': 'process.executable.path', 'cmdline': 'process.command_line', 'code_file': 'code.file.path',\n           'code_line': 'code.line.number', 'code_func': 'code.function.name', 'systemd_unit': 'system.journal.unit',\n           'systemd_user_unit': 'system.journal.user_unit', 'syslog_identifier': 'system.journal.syslog_identifier',\n           'syslog_facility': 'system.journal.syslog_facility', 'transport': 'system.journal.transport',\n           'boot_id': 'system.journal.boot_id', 'message_id': 'system.journal.message_id',\n           'invocation_id': 'system.journal.invocation_id'];\nSet ints = new HashSet(['pid', 'tid', 'uid', 'code_line', 'syslog_facility']);\nMap a = ctx.attributes instanceof Map ? ctx.attributes : new HashMap();\nfor (def e : ren.entrySet()) {\n  if (!ctx.containsKey(e.getKey())) { continue; }\n  def v = ctx.remove(e.getKey());\n  if (v == null || v == '') { continue; }\n  if (ints.contains(e.getKey())) { v = toLong(v); }\n  if (v != null) { put(a, e.getValue(), v); }\n}\nif (ctx.containsKey('priority')) { def lv = ['0': 'emerg', '1': 'alert', '2': 'crit', '3': 'err', '4': 'warning', '5': 'notice', '6': 'info', '7': 'debug'].get(ctx.remove('priority').toString()); if (lv != null) { ctx.severity = ['text': lv]; } }\nif (ctx.containsKey('machine_id')) { ctx['resource.attributes.host.id'] = ctx.remove('machine_id'); }\nctx.remove('hostname');\nctx.body = ctx.containsKey('message') ? ctx.remove('message') : '';\nif (!a.isEmpty()) { ctx.attributes = a; }\nMap raw = new HashMap();\nfor (String k : new ArrayList(ctx.keySet())) {\n  if (k.startsWith('_') || k.startsWith('@') || k.startsWith('resource.') || ['time', 'observedTime', 'severity', 'body', 'attributes', 'resource', 'instrumentationScope'].contains(k)) { continue; }\n  raw.put(k, ctx.remove(k));\n}\nif (!raw.isEmpty()) { ctx._raw = raw; }"
+      }
+    },
+    {
+      "remove": {
+        "tag": "drop_raw",
+        "field": "_raw",
+        "ignore_missing": true
+      }
+    },
+    {
+      "script": {
+        "tag": "raw_fields",
+        "lang": "painless",
+        "if": "ctx._raw != null",
+        "source": "void put(Map m, String k, def v) { String[] p = k.splitOnToken('.'); Map c = m; for (int i = 0; i < p.length - 1; i++) { if (!(c.get(p[i]) instanceof Map)) { c.put(p[i], new HashMap()); } c = (Map) c.get(p[i]); } c.put(p[p.length - 1], v); } if (ctx.attributes == null) { ctx.attributes = new HashMap(); } put(ctx.attributes, 'system.journal.fields', ctx.remove('_raw'));"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "@timestamp": "2026-12-07T13:44:12.650Z",
+    "sudo_user": "deploy",
+    "cwd": "/home/deploy",
+    "run_as": "root",
+    "command": "/usr/bin/true",
+    "host": "web-02",
+    "ident": "sudo",
+    "message": "deploy :  PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/true",
+    "log": "2026-12-07T10:44:12.650901-03:00 web-02 sudo: deploy :  PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/true",
+    "device.hostname": "test-host"
+  },
+  {
+    "@timestamp": "2026-12-07T10:44:20.000Z",
+    "sudo_user": "deploy",
+    "cwd": "/srv",
+    "run_as": "postgres",
+    "command": "/usr/bin/psql -c select\\ 1",
+    "host": "web-02",
+    "ident": "sudo",
+    "message": "deploy :  PWD=/srv ; USER=postgres ; COMMAND=/usr/bin/psql -c select\\ 1",
+    "log": "Dec  7 10:44:20 web-02 sudo: deploy :  PWD=/srv ; USER=postgres ; COMMAND=/usr/bin/psql -c select\\ 1",
+    "device.hostname": "test-host"
+  },
+  {
+    "@timestamp": "2026-12-07T10:44:30.000Z",
+    "sudo_user": "alice",
+    "tty": "pts/2",
+    "cwd": "/home/alice",
+    "run_as": "root",
+    "command": "/usr/bin/id",
+    "host": "web-02",
+    "ident": "sudo",
+    "message": "  alice : TTY=pts/2 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/id",
+    "log": "Dec  7 10:44:30 web-02 sudo:   alice : TTY=pts/2 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/id",
+    "device.hostname": "test-host"
+  }
+]
