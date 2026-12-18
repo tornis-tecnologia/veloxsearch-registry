@@ -54,9 +54,9 @@ changelog: changelog.yaml
 files:
   - {path: changelog.yaml, sha256: 7d4ec77e5ddaf9b17b688e26c2aa66e586e0f11ddf7562526a093dd546e21ecc}
   - {path: dashboards/overview.ndjson, sha256: 419fbfc13c40bbd3052f4ba549547641b8c068b7cbb60ba756dd2786ce46420d}
-  - {path: docs/README.en.md, sha256: 5607fcb9084c491e1ef17e12599383c64c6a8293ea81c8f8112cbcedfe51617a}
-  - {path: docs/README.es.md, sha256: c5af10b2e416909aa5f796149ec895a356ec1c455a21ce482bc1f43f3d1af5aa}
-  - {path: docs/README.pt.md, sha256: 527028326de47f183831f207f891e9dd78f437e12a742bbd7decf4f64d915ee8}
+  - {path: docs/README.en.md, sha256: 444ac02db1b1e8eafc27330ca423bb3bc282f084dd707173693f54da5540b647}
+  - {path: docs/README.es.md, sha256: a9b0107d1dd03643a457199ee965713ab997d5dee70f640df749361ab95a439c}
+  - {path: docs/README.pt.md, sha256: 07d8406ca5b31d898422fe024d727060d4aaf67df2aec3eb40feb545e1f39bd9}
   - {path: img/icon.svg, sha256: 7c4e9edce6b74524775ed0036105d41db77223988df03ccbea80c5c4bf618eaa}
   - {path: streams/auth/index-template.json, sha256: ee929bc71d93785fe5e97c05938fa9e4d9d728936004a5520720c748e80aef9d}
   - {path: streams/auth/ingest-pipeline.json, sha256: 6bf49c0e1d66015d7f29665bb3027fe02170b91bb2b5cc0392ef8476a6381403}

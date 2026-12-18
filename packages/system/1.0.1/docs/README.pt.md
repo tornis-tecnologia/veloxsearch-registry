@@ -35,6 +35,7 @@ Busque entre integrações com os aliases `host.name`, `user.name` e `process.pi
 ## Requisitos
 
 - Linux. O usuário do agente precisa ler os arquivos de log (normalmente grupo `adm`), `/dev/kmsg` para `kernel` e o journal (grupo `systemd-journal`) para `journal`.
+- Hosts que registram só no journald (Debian 13, Fedora, Arch, derivados recentes do RHEL) não têm `/var/log/syslog`, `/var/log/messages` nem `/var/log/auth.log`: os streams `syslog` e `auth` não leem nada e o agente continua parecendo saudável. Ligue o stream `journal`, ou instale o rsyslog (`apt install rsyslog` / `dnf install rsyslog`) para manter os streams de arquivo; o parsing OCSF do `auth` precisa do arquivo.
 - A hora syslog tradicional não traz fuso: vale o fuso do agente (o `TZ` dele, o do host).
 - `host_metrics` precisa de um endpoint OTLP na policy (deployment com a pilha OTel).
 
